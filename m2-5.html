@@ -3,79 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2.5 · Հիստոգրամ</title>
-<meta name="claude:search" content="Դինամիկ մոդել 2.5. Հիստոգրամ։ Նույն տվյալները, տարբեր միջակայքեր. ինչպես է փոխվում հիստոգրամի տեսքը։ Ինտերակտիվ վիճակագրության մոդել դպրոցականների համար, հայերեն։">
-<link rel="stylesheet" href="assets/common.css">
-<style></style>
+<title>2.5 · Քանոնի փորձ և հիստոգրամ</title>
+<meta name="claude:search" content="Սիմուլյացիա 9-րդ դասարանի համար. ընկնող քանոնը բռնելով չափում ենք ռեակցիայի ժամանակը, արդյունքներն ավելանում են դասարանի տվյալներին, և դրանցից կառուցվում է հիստոգրամ, որի միջակայքերի լայնությունը կարելի է փոխել։ Հայերեն ինտերակտիվ մոդել։">
+<link rel="stylesheet" href="assets/sim.css">
 </head>
-<body>
-<header class="top"><div class="in">
-  <span class="badge">2.5</span>
-  <div class="grow"><h1>Հիստոգրամ</h1><div class="sub">Գլուխ 2 · Տվյալներ և դիագրամներ · 9-րդ դասարան</div></div>
-  <a class="home" href="index.html">Բոլոր մոդելները →</a>
-</div></header>
-<main>
-  <div class="intro">Ընտրեք տվյալները կամ գրեք ձերը։ <b>Սահիչներով</b> փոխեք միջակայքի լայնությունը և առաջին միջակայքի սկիզբը։ Հետևեք, թե ինչպես է փոխվում հիստոգրամը, թեև տվյալները նույնն են։</div>
-  
-<div class="layout">
-  <div>
-    <div class="card">
-      <div class="stage" style="padding:0"><svg id="sv"></svg></div>
-      <label class="row">Միջակայքի լայնությունը <input type="range" id="w" min="1" max="20" value="5"> <b id="wv"></b></label>
-      <label class="row">Սկիզբը <input type="range" id="s" min="0" max="10" value="0"> <b id="sv0"></b></label>
-      <label class="row"><input type="checkbox" id="cM"> միջին <input type="checkbox" id="cMd"> մեդիան</label>
-      <div class="msg" id="note"></div>
-    </div>
-  </div>
-  <div>
-    <div class="card"><h3>Տվյալներ</h3>
-      <div class="btns"><button class="btn" id="d1">Քանոնի փորձ (սմ)</button><button class="btn" id="d2">Ձվի զանգված (գ)</button><button class="btn" id="d3">Սպասման ժամանակ (վ)</button></div>
-      <textarea id="ta" style="margin-top:8px;min-height:90px"></textarea>
-    </div>
-    <div class="card"><h3>Հաճախությունների աղյուսակ</h3><div class="scroll"><table class="t" id="tab"></table></div></div>
-  </div>
-</div>
-  <div class="qs"><h3>Հարցեր և առաջադրանքներ</h3><ol><li>«Քանոնի փորձ» տվյալների համար ընտրեք լայնությունը 1, հետո 5, հետո 15։ Ո՞ր դեպքում է բաշխման ձևն ամենալավը երևում։ Ինչո՞ւ են շատ նեղ և շատ լայն միջակայքերը վատ։</li><li>Լայնությունը թողեք 5, փոխեք միայն սկիզբը։ Փոխվո՞ւմ է հիստոգրամի ձևը։</li><li>«Սպասման ժամանակ» տվյալների համար նկարագրեք բաշխման ձևը։ Միացրեք միջինը և մեդիանը։ Ո՞րն է ավելի մեծ։ Ինչո՞ւ։</li><li>Չափեք ձեր դասարանի աշակերտների ռեակցիան քանոնով (կամ հասակը), գրեք տվյալները և կառուցեք հիստոգրամ։</li></ol></div>
-</main>
-<div class="foot">«Վիճակագրություն և հավանականություն» · Ուսուցչի ձեռնարկ, միջին դպրոց · Լ. Գրիգորյան, Ա. Մանուկյան, Մ. Սարգսյան</div>
-<script src="assets/common.js"></script>
+<body class="m">
+<div class="bar"><span class="num">2.5</span><h1>Քանոնի փորձ և հիստոգրամ</h1><span class="gr">9-րդ դասարան</span><a href="index.html">Բոլոր մոդելները →</a></div>
+<div class="app"><div class="scene"><svg id="sv" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"></svg></div><div class="panel" id="panel"></div></div>
+<div class="tabs"></div>
+<script src="assets/sim.js"></script>
 <script>
-
-const sv = $('sv');
-const DATA = {
-  d1: { v: '17 21 17 16 13 17 24 20 23 19 20 19 10 22 21 20 10 9 14 16 20 18 21 15 20 20 15 27 21 24 15 14 16 17 21 19 16 13 15 24 14 19 20 11 18 25 8 16 17 14 20 18 11 22 21 23 25 20 19 12', u: 'սմ', w: 3 },
-  d2: { v: '63 69 57 67 61 61 72 63 62 66 68 62 65 57 60 60 55 54 53 61 61 60 62 55 62 63 66 57 60 51 59 50 54 68 50 66 64 60 65 65 68 61 59 59 57 62 58 68 52 56 57 50 72 49 60 59 71 51 68 58 61 58 66 56 62 64 72 49 70 67 59 64 59 71 63 61 61 61 61 57', u: 'գ', w: 4 },
-  d3: { v: '27 38 44 80 38 72 5 18 80 29 65 5 18 8 22 24 5 7 9 69 41 5 45 5 27 5 5 57 7 7 113 58 10 91 22 32 6 79 33 95 63 10 13 5 5 5 10 26 5 32 12 10 48 18 11 18 34 5 103 5', u: 'վ', w: 10 },
-};
-let vals = [], unit = 'սմ';
-function load(id) { $('ta').value = DATA[id].v; unit = DATA[id].u; read(); $('w').value = DATA[id].w; setS(); draw(); }
-function read() { vals = parseNums($('ta').value); }
-function setS() { const w = +$('w').value, mn = Math.min(...vals); const base = Math.floor(mn / w) * w; $('s').min = base - w + 1 > 0 ? base - w + 1 : 0; $('s').max = Math.max(+$('s').min, Math.floor(mn)); $('s').value = Math.min(+$('s').max, Math.max(+$('s').min, base)); }
-function draw() {
-  const W = fitSvg(sv, 360); clear(sv);
-  if (!vals.length) return;
-  const w = +$('w').value, st = +$('s').value; $('wv').textContent = w + ' ' + unit; $('sv0').textContent = st;
-  const mx = Math.max(...vals), nb = Math.floor((mx - st) / w) + 1;
-  const f = new Array(nb).fill(0); vals.forEach((v) => { const i = Math.floor((v - st) / w); if (i >= 0 && i < nb) f[i]++; });
-  const fm = Math.max(...f), step = niceStep(fm, 5), top = Math.ceil(fm / step) * step || 1;
-  const x0 = 46, x1 = W - 14, yb = 300, yt = 30, Y = (v) => yb - v / top * (yb - yt);
-  const a = st, b = st + nb * w, X = (v) => x0 + 8 + (v - a) / (b - a) * (x1 - x0 - 16);
-  yAxis(sv, x0, x1, Y, top, step, 'հաճախություն');
-  f.forEach((c, i) => { if (c) S('rect', { x: X(a + i * w), y: Y(c), width: X(a + (i + 1) * w) - X(a + i * w), height: yb - Y(c), fill: C.p, stroke: '#fff', 'stroke-width': 1.5 }, sv); });
-  const every = Math.ceil(nb / (W < 600 ? 6 : 12));
-  for (let i = 0; i <= nb; i += every) S('text', { x: X(a + i * w), y: yb + 18, 'text-anchor': 'middle', 'font-size': 12, fill: C.mute }, sv, fmt(a + i * w));
-  S('text', { x: (x0 + x1) / 2, y: yb + 42, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: C.p2 }, sv, unit + ' · ' + vals.length + ' արժեք');
-  const mk = (v, col, t, dy) => { S('line', { x1: X(v), x2: X(v), y1: yt - 4, y2: yb, stroke: col, 'stroke-width': 3, 'stroke-dasharray': '7 4' }, sv); S('text', { x: X(v) + 6, y: yt + dy, 'font-size': 13, 'font-weight': 700, fill: col }, sv, t + ' ' + fmt(v, 1)); };
-  if ($('cM').checked) mk(St.mean(vals), C.red, 'միջին', 6);
-  if ($('cMd').checked) mk(St.median(vals), '#B07A00', 'մեդիան', 24);
-  $('tab').innerHTML = '<tr><th>Միջակայք</th><th>Հաճախ.</th></tr>' + f.map((c, i) => `<tr><td>${fmt(a + i * w)} – ${fmt(a + (i + 1) * w)}</td><td>${c}</td></tr>`).join('');
-  $('note').textContent = `Միջակայքերի թիվը՝ ${nb}։ Արժեքը, որը ընկնում է միջակայքի սահմանին, հաշվում ենք աջ միջակայքում (օրինակ՝ ${fmt(a + w)}-ը՝ ${fmt(a + w)}–${fmt(a + 2 * w)} միջակայքում)։` + (nb > 25 ? ' Միջակայքերը շատ են. ձևը «ատամնավոր» է։' : nb < 4 ? ' Միջակայքերը շատ քիչ են. ձևը չի երևում։' : '');
+{
+const CLASS = [17, 21, 17, 16, 13, 17, 24, 20, 23, 19, 20, 19, 10, 22, 21, 20, 10, 9, 14, 16, 20, 18, 21, 15, 20, 20, 15, 27, 21, 24, 15, 14, 16, 17, 21, 19, 16, 13, 15, 24, 14, 19, 20, 11, 18, 25, 8, 16, 17, 14, 20, 18, 11, 22, 21, 23, 25, 20, 19, 12];
+const OTHER = { u: 'գ', v: [63, 69, 57, 67, 61, 61, 72, 63, 62, 66, 68, 62, 65, 57, 60, 60, 55, 54, 53, 61, 61, 60, 62, 55, 62, 63, 66, 57, 60, 51, 59, 50, 54, 68, 50, 66, 64, 60, 65, 65, 68, 61, 59, 59, 57, 62, 58, 68, 52, 56, 57, 50, 72, 49, 60, 59, 71, 51, 68, 58] };
+const WAIT = { u: 'վ', v: [27, 38, 44, 80, 38, 72, 5, 18, 80, 29, 65, 5, 18, 8, 22, 24, 5, 7, 9, 69, 41, 5, 45, 5, 27, 5, 5, 57, 7, 7, 113, 58, 10, 91, 22, 32, 6, 79, 33, 95, 63, 10, 13, 5, 5, 5, 10, 26, 5, 32, 12, 10, 48, 18, 11, 18, 34, 5, 103, 5] };
+const ex = { state: 'idle', t0: 0, d: 0, mine: [], added: 0, timer: null, raf: null };
+const RX = 470, TOP = 90, CM = 11; // քանոնի դիրքը և 1 սմ = 11 պիքսել
+let rulerG = null, msgT = null;
+function drawExp() {
+  sv.innerHTML = ''; defs();
+  if (narrow()) setVB(220, 30, 560, 560, '#E9E2D6'); else setVB(0, 0, 1000, 600, '#E9E2D6');
+  S('rect', { x: 0, y: 0, width: 1000, height: 600, fill: '#ECE4D6' });
+  S('rect', { x: 0, y: 0, width: 1000, height: 40, fill: '#D9CDB8' });
+  // սեղան
+  S('rect', { x: 0, y: 520, width: 1000, height: 80, fill: 'url(#wood)' });
+  // քանոն
+  rulerG = S('g', {});
+  S('rect', { x: RX - 28, y: TOP, width: 56, height: 42 * CM, rx: 4, fill: '#F7E7A1', stroke: '#B8955A', 'stroke-width': 2 }, rulerG);
+  for (let c = 0; c <= 40; c++) { const y = TOP + 6 + c * CM, big = c % 5 === 0; S('line', { x1: RX - 28, x2: RX - 28 + (big ? 22 : 12), y1: y, y2: y, stroke: '#6B5410', 'stroke-width': big ? 2 : 1 }, rulerG); if (big) S('text', { x: RX + 16, y: y + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#6B5410' }, rulerG, c); }
+  // վերևի ձեռքը (ուսուցչի)
+  const top = S('g', {});
+  S('rect', { x: RX - 150, y: 40, width: 110, height: 40, rx: 18, fill: '#2B3A5C' }, top);
+  S('path', { d: `M${RX - 44} 48 h34 q14 0 14 14 v14 q0 10 -10 10 h-38 z`, fill: '#E8B98F', stroke: '#B07D57', 'stroke-width': 2 }, top);
+  S('rect', { x: RX - 30, y: 62, width: 60, height: 20, rx: 9, fill: '#E8B98F', stroke: '#B07D57', 'stroke-width': 2, opacity: ex.state === 'idle' || ex.state === 'ready' ? 1 : 0 }, top);
+  // ներքևի ձեռքը (աշակերտի)
+  const hy = TOP + 6;
+  S('rect', { x: RX + 50, y: hy + 10, width: 150, height: 44, rx: 20, fill: '#7553AB' });
+  S('path', { d: `M${RX + 60} ${hy + 6} h-50 q-10 0 -10 8 q0 8 10 8 h50 z`, fill: '#F6D2B4', stroke: '#C99A7A', 'stroke-width': 2 });
+  S('path', { d: `M${RX + 60} ${hy + 30} h-50 q-10 0 -10 8 q0 8 10 8 h50 z`, fill: '#F6D2B4', stroke: '#C99A7A', 'stroke-width': 2 });
+  S('path', { d: `M${RX + 56} ${hy + 4} q20 22 0 46`, fill: '#F6D2B4', stroke: '#C99A7A', 'stroke-width': 2 });
+  if (ex.state === 'caught') { S('line', { x1: RX - 40, x2: RX + 40, y1: hy + 26, y2: hy + 26, stroke: '#D2462E', 'stroke-width': 3, 'stroke-dasharray': '6 4' }); }
+  // ցուցատախտակ
+  const sc = S('g', { transform: 'translate(720 120)' });
+  S('rect', { x: 0, y: 0, width: 240, height: 150, rx: 16, fill: 'url(#screen)', filter: 'url(#sh)' }, sc);
+  S('text', { x: 120, y: 36, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#A9C7E6' }, sc, 'Ձեր արդյունքը');
+  S('text', { x: 120, y: 92, 'text-anchor': 'middle', 'font-size': 44, 'font-weight': 800, fill: '#F2B33D' }, sc, ex.state === 'caught' ? fmt(ex.d, 1) + ' սմ' : '—');
+  S('text', { x: 120, y: 128, 'text-anchor': 'middle', 'font-size': 15, fill: '#A9C7E6' }, sc, ex.state === 'caught' ? `ռեակցիա ≈ ${fmt(Math.sqrt(2 * ex.d / 981) * 1000, 0)} մվ` : '');
+  msgT = S('g', {});
+  showMsg();
+  placeRuler();
 }
-$('w').oninput = () => { setS(); draw(); }; $('s').oninput = draw; $('cM').onchange = draw; $('cMd').onchange = draw;
-$('ta').oninput = () => { read(); setS(); draw(); };
-['d1', 'd2', 'd3'].forEach((id) => $(id).onclick = () => load(id));
-load('d1'); onResize(draw);
+function showMsg() {
+  if (!msgT) return; msgT.innerHTML = '';
+  const M = { idle: ['Սեղմեք «Սկսել»', '#4A2A6E'], ready: ['Պատրաստվե՛ք…', '#8A5A00'], fall: ['ԲՌՆԵ՛Ք', '#D2462E'], caught: ['Բռնեցիք', '#1F7A4D'], miss: ['Բաց թողեցիք', '#D2462E'], early: ['Շուտ սեղմեցիք', '#D2462E'] }[ex.state];
+  pill(msgT, 230, 300, M[0], M[1], '#fff', 20);
+}
+function placeRuler() { if (rulerG) rulerG.setAttribute('transform', `translate(0 ${ex.d * CM})`); }
+function start() {
+  if (ex.state === 'ready' || ex.state === 'fall') return;
+  ex.d = 0; ex.state = 'ready'; drawExp(); expStats();
+  ex.timer = setTimeout(() => { ex.state = 'fall'; ex.t0 = performance.now(); drawExp(); loop(); }, 1000 + Math.random() * 2000);
+}
+function loop() {
+  const t = (performance.now() - ex.t0) / 1000; ex.d = 0.5 * 981 * t * t;
+  if (ex.d > 40) { ex.d = 40; ex.state = 'miss'; drawExp(); expStats(); return; }
+  placeRuler(); ex.raf = requestAnimationFrame(loop);
+}
+function catchIt() {
+  if (ex.state === 'ready') { clearTimeout(ex.timer); ex.state = 'early'; drawExp(); expStats(); return; }
+  if (ex.state !== 'fall') return;
+  cancelAnimationFrame(ex.raf); ex.d = Math.round(ex.d * 2) / 2; ex.state = 'caught'; ex.mine.push(ex.d); drawExp(); expStats();
+}
+function expPanel() {
+  panel.innerHTML = `
+  <div class="box wide"><div class="btns"><button class="btn" id="go">Սկսել</button><button class="btn" id="ct" style="background:#D2462E;color:#fff;box-shadow:0 3px 0 #9E2E1A">Բռնել</button></div><div class="hint" style="margin-top:6px">Սեղմեք «Սկսել»։ Երբ քանոնը սկսի ընկնել, որքան հնարավոր է արագ սեղմեք «Բռնել» (կամ բացատ ստեղնը, կամ տեսարանի վրա)։</div></div>
+  <div class="box"><h3>Ձեր փորձերը</h3><div class="calc" id="mn" style="color:#231A2E"></div><div class="kv" id="mk" style="margin-top:6px"></div></div>
+  <div class="box"><button class="btn alt" id="ad">Ավելացնել դասարանի տվյալներին</button><div class="hint" id="adh" style="margin-top:6px"></div></div>
+  <div class="hint">Ֆիզիկա. ազատ անկման ժամանակ քանոնը t վայրկյանում անցնում է d = ½·g·t² ճանապարհ, ուստի բռնած հեռավորությունից կարելի է գտնել ռեակցիայի ժամանակը։</div>`;
+  $('go').onclick = start; $('ct').onclick = catchIt;
+  $('ad').onclick = () => { ex.added = ex.mine.length; expStats(); };
+  resetBtn(() => { clearTimeout(ex.timer); cancelAnimationFrame(ex.raf); Object.assign(ex, { state: 'idle', d: 0, mine: [], added: 0 }); expPanel(); drawExp(); });
+  expStats();
+}
+function expStats() {
+  const m = ex.mine; $('mn').textContent = m.length ? m.map((v) => fmt(v, 1)).join('; ') + ' սմ' : 'Դեռ փորձ չկա';
+  $('mk').innerHTML = m.length ? `<span>Միջին</span><span>${fmt(St.mean(m), 1)} սմ</span><span>Լավագույն</span><span>${fmt(Math.min(...m), 1)} սմ</span>` : '';
+  $('adh').textContent = ex.added ? `Դասարանի տվյալներում կա ձեր ${ex.added} արդյունքը։ Տեսեք «Հիստոգրամ» էկրանում։` : '';
+  $('ct').disabled = !(ex.state === 'ready' || ex.state === 'fall');
+}
+sv.addEventListener('pointerdown', () => { if (curScreen === 'exp') catchIt(); });
+window.addEventListener('keydown', (e) => { if (curScreen === 'exp' && (e.code === 'Space' || e.key === ' ')) { e.preventDefault(); if (ex.state === 'ready' || ex.state === 'fall') catchIt(); else start(); } });
 
+// ---------- հիստոգրամ ----------
+const hs = { set: 'class', w: 3, s: 6, mean: false, med: false };
+function dataset() { if (hs.set === 'class') return { u: 'սմ', v: [...CLASS, ...ex.mine.slice(0, ex.added)], mine: ex.mine.slice(0, ex.added) }; const d = hs.set === 'egg' ? OTHER : WAIT; return { u: d.u, v: d.v, mine: [] }; }
+function drawHist() {
+  sv.innerHTML = ''; defs();
+  if (narrow()) setVB(20, 20, 960, 560, '#1E2535'); else setVB(0, 0, 1000, 600, '#1E2535');
+  S('rect', { x: 0, y: 0, width: 1000, height: 600, fill: '#222B40' });
+  S('rect', { x: 30, y: 30, width: 940, height: 540, rx: 20, fill: '#fff' });
+  const D = dataset(), v = D.v, w = hs.w, st = hs.s, mx = Math.max(...v), nb = Math.floor((mx - st) / w) + 1;
+  const f = new Array(nb).fill(0); v.forEach((x) => { const i = Math.floor((x - st) / w); if (i >= 0 && i < nb) f[i]++; });
+  const fm = Math.max(...f), step = niceStep(fm, 5), top = Math.ceil(fm / step) * step || 1;
+  const x0 = 100, x1 = 940, yb = 470, yt = 80, Y = (c) => yb - c / top * (yb - yt), a = st, b = st + nb * w, X = (x) => x0 + (x - a) / (b - a) * (x1 - x0);
+  for (let c = 0; c <= top; c += step) { S('line', { x1: x0, x2: x1, y1: Y(c), y2: Y(c), stroke: '#EEE8F5' }); S('text', { x: x0 - 8, y: Y(c) + 5, 'text-anchor': 'end', 'font-size': 13, fill: '#5E5470' }, sv, c); }
+  f.forEach((c, i) => { if (c) { S('rect', { x: X(a + i * w), y: Y(c), width: X(a + (i + 1) * w) - X(a + i * w), height: yb - Y(c), fill: '#7553AB', stroke: '#fff', 'stroke-width': 2 }); if (X(a + (i + 1) * w) - X(a + i * w) > 22) S('text', { x: (X(a + i * w) + X(a + (i + 1) * w)) / 2, y: Y(c) - 6, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#4A2A6E' }, sv, c); } });
+  const every = Math.ceil(nb / (narrow() ? 7 : 14));
+  for (let i = 0; i <= nb; i += every) S('text', { x: X(a + i * w), y: yb + 20, 'text-anchor': 'middle', 'font-size': 13, fill: '#5E5470' }, sv, fmt(a + i * w));
+  S('line', { x1: x0, x2: x1, y1: yb, y2: yb, stroke: '#231A2E', 'stroke-width': 2 }); S('line', { x1: x0, x2: x0, y1: yb, y2: yt, stroke: '#231A2E', 'stroke-width': 2 });
+  S('text', { x: (x0 + x1) / 2, y: yb + 48, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#4A2A6E' }, sv, `${{ class: 'քանոնի փորձ', egg: 'ձվի զանգված', wait: 'սպասման ժամանակ' }[hs.set]} (${D.u}) · ${v.length} արժեք`);
+  S('text', { x: x0, y: 64, 'font-size': 14, 'font-weight': 700, fill: '#7553AB' }, sv, 'հաճախություն');
+  D.mine.forEach((m) => { const g = S('g', { transform: `translate(${X(m)} ${yb + 6})` }); S('path', { d: 'M0 -12 l4 8 h9 l-7 6 l3 9 l-9 -5 l-9 5 l3 -9 l-7 -6 h9 z', fill: '#F2B33D', stroke: '#8A5A00' }, g); });
+  const mk = (x, col, t, dy) => { S('line', { x1: X(x), x2: X(x), y1: yt - 6, y2: yb, stroke: col, 'stroke-width': 3, 'stroke-dasharray': '8 5' }); pill(sv, X(x), yt - 16 + dy, t + ' ' + fmt(x, 1), col, '#fff', 13); };
+  if (hs.mean) mk(St.mean(v), '#D2462E', 'միջին', 0);
+  if (hs.med) mk(St.median(v), '#B07A00', 'մեդիան', hs.mean ? 30 : 0);
+  $('tb').innerHTML = '<tr><th>Միջակայք</th><th>Հաճախ.</th></tr>' + f.map((c, i) => `<tr><td>${fmt(a + i * w)} – ${fmt(a + (i + 1) * w)}</td><td><b>${c}</b></td></tr>`).join('');
+  $('wv').textContent = w; $('sv0').textContent = st;
+  $('nt').innerHTML = `Միջակայքերի թիվը՝ <b>${nb}</b>։ ` + (nb > 20 ? '<span class="warn">Չափազանց շատ միջակայքեր. ձևը «ատամնավոր» է։</span>' : nb < 4 ? '<span class="warn">Չափազանց քիչ միջակայքեր. ձևը չի երևում։</span>' : 'Սահմանին ընկած արժեքը հաշվում ենք աջ միջակայքում։');
+}
+function histPanel() {
+  const D = dataset(), mn = Math.min(...D.v);
+  panel.innerHTML = `
+  <div class="box wide"><h3>Տվյալներ</h3><div class="seg" id="ds"><button data-s="class">Քանոն</button><button data-s="egg">Ձու</button><button data-s="wait">Սպասում</button></div></div>
+  <div class="box wide"><label class="sl">Լայնություն <input type="range" id="w" min="1" max="${hs.set === 'wait' ? 30 : 10}" value="${hs.w}"><b id="wv"></b></label><label class="sl">Սկիզբ <input type="range" id="s" min="${Math.max(0, Math.floor(mn) - 10)}" max="${Math.floor(mn)}" value="${hs.s}"><b id="sv0"></b></label>
+  <label class="chk"><input type="checkbox" id="cm" ${hs.mean ? 'checked' : ''}> միջին</label><label class="chk"><input type="checkbox" id="cd" ${hs.med ? 'checked' : ''}> մեդիան</label><div class="calc" id="nt"></div></div>
+  <div class="box"><h3>Հաճախություններ</h3><div style="max-height:220px;overflow:auto"><table class="t" id="tb"></table></div></div>`;
+  document.querySelectorAll('#ds button').forEach((b) => { b.classList.toggle('on', b.dataset.s === hs.set); b.onclick = () => { hs.set = b.dataset.s; const d = dataset(); hs.w = { class: 3, egg: 4, wait: 10 }[hs.set]; hs.s = Math.floor(Math.min(...d.v) / hs.w) * hs.w; histPanel(); drawHist(); }; });
+  $('w').oninput = () => { hs.w = +$('w').value; drawHist(); }; $('s').oninput = () => { hs.s = +$('s').value; drawHist(); };
+  $('cm').onchange = (e) => { hs.mean = e.target.checked; drawHist(); }; $('cd').onchange = (e) => { hs.med = e.target.checked; drawHist(); };
+  resetBtn(() => { Object.assign(hs, { set: 'class', w: 3, s: 6, mean: false, med: false }); histPanel(); drawHist(); });
+}
+SCREENS.exp = () => { expPanel(); drawExp(); };
+SCREENS.hist = () => { clearTimeout(ex.timer); cancelAnimationFrame(ex.raf); if (ex.state === 'ready' || ex.state === 'fall') ex.state = 'idle'; histPanel(); drawHist(); };
+screens([
+  ['exp', 'Քանոնի փորձ', '<rect x="18" y="2" width="8" height="28" fill="#F7E7A1" stroke="#B8955A"/><path d="M28 18 h10 v6 h-10z" fill="#F6D2B4"/>'],
+  ['hist', 'Հիստոգրամ', '<rect x="6" y="18" width="7" height="10" fill="#7553AB"/><rect x="13" y="8" width="7" height="20" fill="#7553AB"/><rect x="20" y="4" width="7" height="24" fill="#7553AB"/><rect x="27" y="14" width="7" height="14" fill="#7553AB"/>'],
+]);
+}
 </script>
 </body>
 </html>

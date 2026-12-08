@@ -3,99 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>4.1 · Վանդակների մեթոդ</title>
-<meta name="claude:search" content="Դինամիկ մոդել 4.1. Վանդակների մեթոդ։ Վանդակներ, տարբերակների թիվը ամեն վանդակում և արտադրյալը. արտադրյալի սկզբունք։ Ինտերակտիվ վիճակագրության մոդել դպրոցականների համար, հայերեն։">
-<link rel="stylesheet" href="assets/common.css">
-<style>
-.boxes { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 10px 0 4px; }
-.bx { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.bx input.lab { width: 110px; text-align: center; font-weight: 700; color: var(--p2); border: 1.5px dashed var(--line); }
-.bx .sq { width: 92px; height: 92px; border-radius: 16px; background: var(--pl); border: 3px solid var(--p3); display: flex; align-items: center; justify-content: center; }
-.bx .sq.first { background: var(--yl); border-color: var(--y); }
-.bx .sq input { width: 70px; border: 0; background: transparent; font-size: 34px; font-weight: 800; color: var(--p); text-align: center; -moz-appearance: textfield; }
-.bx .sq input::-webkit-inner-spin-button { -webkit-appearance: none; }
-.bx .pm { display: flex; gap: 4px; }
-.bx .pm button { width: 32px; height: 28px; border-radius: 6px; border: 1.5px solid var(--p3); background: #fff; color: var(--p); font-weight: 800; cursor: pointer; }
-.times { font-size: 32px; color: var(--p3); font-weight: 800; padding-bottom: 34px; }
-.res { min-width: 110px; height: 92px; border-radius: 16px; background: var(--p); color: #fff; font-size: 34px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0 14px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; max-height: 280px; overflow: auto; }
-.chips span { background: var(--pl); border-radius: 7px; padding: 3px 8px; font-size: 14px; }
-@media (max-width: 600px) { .bx .sq { width: 70px; height: 70px; } .bx .sq input { font-size: 26px; width: 56px; } .bx input.lab { width: 84px; font-size: 13px; } .times { font-size: 24px; } .res { height: 70px; font-size: 26px; min-width: 80px; } }
-</style>
+<title>4.1 · Վանդակների մեթոդ. պահարան և փական</title>
+<meta name="claude:search" content="Նկարազարդ սիմուլյացիա 7-րդ դասարանի համար արտադրյալի սկզբունքի մասին. հագուստի պահարանից ընտրում ենք շապիկներ, տաբատներ, կոշիկներ և տեսնում բոլոր տարազները, իսկ սեյֆի կոդային փականում հաշվում ենք հնարավոր կոդերը վանդակների մեթոդով։ Հայերեն ինտերակտիվ մոդել։">
+<link rel="stylesheet" href="assets/sim.css">
 </head>
 <body>
-<header class="top"><div class="in">
-  <span class="badge">4.1</span>
-  <div class="grow"><h1>Վանդակների մեթոդ</h1><div class="sub">Գլուխ 4 · Ելքերի հաշվում · 7-րդ դասարան</div></div>
-  <a class="home" href="index.html">Բոլոր մոդելները →</a>
-</div></header>
-<main>
-  <div class="intro">Ամեն <b>վանդակ</b> մեկ ընտրություն է (շապիկ, թվանշան, տառ…)։ Վանդակի մեջ գրում ենք, թե <b>քանի տարբերակ</b> կա այդ ընտրության համար։ Բոլոր հնարավորությունների թիվը վանդակների թվերի <b>արտադրյալն</b> է։ Ընտրեք օրինակ կամ ստեղծեք ձերը։</div>
-  
-<div class="card">
-  <div class="btns" id="pre"></div>
-</div>
-<div class="card" style="margin-top:14px">
-  <h3 id="task"></h3>
-  <div class="boxes" id="boxes"></div>
-  <div class="btns" style="justify-content:center"><button class="btn" id="addb">+ Վանդակ</button><button class="btn" id="delb">− Վանդակ</button></div>
-  <div class="formula" id="calc" style="text-align:center;font-size:17px"></div>
-  <div class="msg" id="hint" style="display:none"></div>
-</div>
-<div class="card" style="margin-top:14px" id="listCard"><h3>Բոլոր հնարավորությունները</h3><div class="chips" id="list"></div></div>
-  <div class="qs"><h3>Հարցեր և առաջադրանքներ</h3><ol><li>«Հագուստ» օրինակում ավելացրեք ևս մեկ զույգ կոշիկ (երրորդ վանդակ՝ 2)։ Քանի՞ անգամ մեծացավ հնարավորությունների թիվը։ Ինչո՞ւ։</li><li>«Եռանիշ թվեր» օրինակում ինչո՞ւ առաջին վանդակում 9 է, ոչ թե 10։</li><li>«Տարբեր թվանշաններով եռանիշ թվեր» օրինակում ինչո՞ւ են վանդակների թվերը նվազում։ Ինչո՞ւ է երկրորդ վանդակում նորից 9։</li><li>Քանի՞ տարբեր 4-նիշ PIN կոդ կա։ Իսկ եթե բոլոր թվանշանները տարբեր են։ Կառուցեք վանդակները և ստուգեք։</li><li>Կազմեք ձեր սեփական խնդիրը, որի պատասխանը 60 է։</li></ol></div>
-</main>
-<div class="foot">«Վիճակագրություն և հավանականություն» · Ուսուցչի ձեռնարկ, միջին դպրոց · Լ. Գրիգորյան, Ա. Մանուկյան, Մ. Սարգսյան</div>
-<script src="assets/common.js"></script>
+<div class="bar"><span class="num">4.1</span><h1>Վանդակների մեթոդ. պահարան և փական</h1><span class="gr">7-րդ դասարան</span><a href="index.html">Բոլոր մոդելները →</a></div>
+<div class="app"><div class="scene"><svg id="sv" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"></svg></div><div class="panel" id="panel"></div></div>
+<div class="tabs"></div>
+<script src="assets/sim.js"></script>
 <script>
-
-const PRE = [
-  { n: 'Հագուստ', t: 'Քանի՞ եղանակով կարելի է հագնվել՝ ընտրելով մեկ շապիկ և մեկ տաբատ։', b: [['Շապիկ', 3], ['Տաբատ', 2]], items: [['կարմիր', 'կապույտ', 'սպիտակ'], ['ջինս', 'սև']] },
-  { n: 'Ճաշացանկ', t: 'Ճաշը կազմված է աղցանից, հիմնական ուտեստից և աղանդերից։', b: [['Աղցան', 2], ['Ուտեստ', 3], ['Աղանդեր', 2]], items: [['հունական', 'կանաչ'], ['տոլմա', 'խորոված', 'փլավ'], ['պաղպաղակ', 'միրգ']] },
-  { n: 'Փականի կոդ', t: 'Քանի՞ եռանիշ կոդ կարելի է կազմել 0–9 թվանշաններից։', b: [['1-ին թվանշան', 10], ['2-րդ թվանշան', 10], ['3-րդ թվանշան', 10]] },
-  { n: 'Եռանիշ թվեր', t: 'Քանի՞ եռանիշ թիվ կա։', b: [['Հարյուրավոր', 9], ['Տասնավոր', 10], ['Միավոր', 10]], h: 'Առաջին վանդակում 9 է, որովհետև եռանիշ թիվը չի կարող սկսվել 0-ով։ <b>Սահմանափակում ունեցող վանդակը լրացնում ենք առաջինը։</b>' },
-  { n: 'Տարբեր թվանշաններով', t: 'Քանի՞ եռանիշ թիվ կա, որի բոլոր թվանշանները տարբեր են։', b: [['Հարյուրավոր', 9], ['Տասնավոր', 9], ['Միավոր', 8]], h: 'Հարյուրավոր՝ 9 (առանց 0-ի)։ Տասնավոր՝ 9 (0-ն արդեն կարելի է, բայց առաջին թվանշանը՝ ոչ)։ Միավոր՝ 8։' },
-  { n: 'Նախագահ և տեղակալ', t: '25 աշակերտից ընտրում են նախագահ և տեղակալ։', b: [['Նախագահ', 25], ['Տեղակալ', 24]], h: 'Տեղակալը չի կարող լինել նույն մարդը, ով արդեն նախագահ է, ուստի 24։' },
-  { n: 'Գաղտնաբառ', t: 'Գաղտնաբառը մեկ մեծատառ (Ա–Ֆ՝ 38 տառ) է և երեք թվանշան։', b: [['Տառ', 38], ['Թվանշան', 10], ['Թվանշան', 10], ['Թվանշան', 10]] },
-];
-let boxes = [], items = null, first = -1;
-const pre = $('pre');
-PRE.forEach((p, i) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = p.n; b.onclick = () => load(i); pre.appendChild(b); });
-function load(i) { const p = PRE[i]; boxes = p.b.map((x) => [...x]); items = p.items ? p.items.map((a) => [...a]) : null; $('task').textContent = p.t; first = p.h && p.h.includes('Սահմանափակում') ? 0 : -1; const h = $('hint'); h.style.display = p.h ? '' : 'none'; h.innerHTML = p.h || ''; [...pre.children].forEach((b, j) => b.classList.toggle('on', j === i)); build(); }
-function build() {
-  const el = $('boxes'); el.innerHTML = '';
-  boxes.forEach((b, i) => {
-    if (i) { const t = document.createElement('div'); t.className = 'times'; t.textContent = '×'; el.appendChild(t); }
-    const d = document.createElement('div'); d.className = 'bx';
-    d.innerHTML = `<input class="lab" value="${b[0]}"><div class="sq${i === first ? ' first' : ''}"><input type="number" min="1" max="999" value="${b[1]}"></div><div class="pm"><button>−</button><button>+</button></div>`;
-    const [lab, num] = d.querySelectorAll('input'); const [mi, pl] = d.querySelectorAll('.pm button');
-    lab.oninput = () => { boxes[i][0] = lab.value; calc(); };
-    num.oninput = () => { boxes[i][1] = Math.max(1, parseInt(num.value) || 1); items = null; calc(); };
-    mi.onclick = () => { boxes[i][1] = Math.max(1, boxes[i][1] - 1); num.value = boxes[i][1]; items = null; calc(); };
-    pl.onclick = () => { boxes[i][1] = boxes[i][1] + 1; num.value = boxes[i][1]; items = null; calc(); };
-    el.appendChild(d);
+{
+// ---------- վանդակների տող ----------
+function boxRow(g, x, y, items, total, w = 74) {
+  const G = S('g', { transform: `translate(${x} ${y})` }, g); let cx = 0;
+  items.forEach(([lab, n, hi], i) => {
+    if (i) { S('text', { x: cx + 14, y: 48, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, fill: '#8E6BC4' }, G, '×'); cx += 28; }
+    S('rect', { x: cx, y: 14, width: w, height: w * .8, rx: 12, fill: hi ? '#FCE9C2' : '#F3EEFA', stroke: hi ? '#F2B33D' : '#8E6BC4', 'stroke-width': 3 }, G);
+    S('text', { x: cx + w / 2, y: 14 + w * .4 + 11, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, fill: '#4A2A6E' }, G, n);
+    S('text', { x: cx + w / 2, y: 6, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#5E5470' }, G, lab);
+    cx += w;
   });
-  const t = document.createElement('div'); t.className = 'times'; t.textContent = '='; el.appendChild(t);
-  const r = document.createElement('div'); r.className = 'res'; r.id = 'res'; el.appendChild(r);
-  $('addb').disabled = boxes.length >= 6; $('delb').disabled = boxes.length <= 1;
-  calc();
+  S('text', { x: cx + 18, y: 50, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, fill: '#8E6BC4' }, G, '=');
+  S('rect', { x: cx + 36, y: 14, width: Math.max(w, String(total).length * 19 + 24), height: w * .8, rx: 12, fill: '#4A2A6E' }, G);
+  S('text', { x: cx + 36 + Math.max(w, String(total).length * 19 + 24) / 2, y: 14 + w * .4 + 11, 'text-anchor': 'middle', 'font-size': 30, 'font-weight': 800, fill: '#fff' }, G, total.toLocaleString('en').replace(/,/g, ' '));
+  return G;
 }
-function calc() {
-  const prod = boxes.reduce((s, b) => s * b[1], 1);
-  $('res').textContent = prod.toLocaleString('hy-AM').replace(/ /g, ' ');
-  $('calc').innerHTML = boxes.map((b) => `[${b[1]}]`).join(' · ') + ` = <b>${prod.toLocaleString('hy-AM').replace(/ /g, ' ')}</b>`;
-  const lc = $('listCard'), L = $('list');
-  if (prod <= 60) {
-    lc.style.display = '';
-    const names = boxes.map((b, i) => items && items[i] && items[i].length === b[1] ? items[i] : Array.from({ length: b[1] }, (_, k) => (b[0] || 'Վ' + (i + 1)) + ' ' + (k + 1)));
-    let combos = [[]]; names.forEach((arr) => { combos = combos.flatMap((c) => arr.map((x) => [...c, x])); });
-    L.innerHTML = combos.map((c, k) => `<span><b>${k + 1}.</b> ${c.join(' + ')}</span>`).join('');
-  } else { lc.style.display = ''; L.innerHTML = `<span>Հնարավորությունները ${prod.toLocaleString('hy-AM').replace(/ /g, ' ')} են. դրանք թվարկելը շատ երկար կլիներ։ Ահա թե ինչու է պետք արտադրյալի սկզբունքը։</span>`; }
-}
-$('addb').onclick = () => { boxes.push(['Նոր', 2]); items = null; build(); };
-$('delb').onclick = () => { boxes.pop(); items = null; build(); };
-load(0);
 
+// =========== ՊԱՀԱՐԱՆ ===========
+const SHIRTS = [['Կարմիր', '#D2462E'], ['Կապույտ', '#3B6FB6'], ['Դեղին', '#F2C230'], ['Կանաչ', '#2F8F6B']];
+const PANTS = [['Ջինս', '#4C6A9A'], ['Սև', '#2A2A33'], ['Բեժ', '#C9A877']];
+const SHOES = [['Սպիտակ', '#F4F4F4'], ['Կարմիր', '#B5472F']];
+const wd = { sh: [true, true, true, false], pa: [true, true, false], so: [false, false], idx: 0 };
+function combos() {
+  const s = SHIRTS.filter((_, i) => wd.sh[i]), p = PANTS.filter((_, i) => wd.pa[i]), o = SHOES.filter((_, i) => wd.so[i]);
+  const out = []; s.forEach((a) => p.forEach((b) => (o.length ? o : [null]).forEach((c) => out.push([a, b, c])))); return out;
+}
+function shirtIcon(g, x, y, col, s = 1) { const G = S('g', { transform: `translate(${x} ${y}) scale(${s})` }, g); S('path', { d: 'M-12 -22 L-30 -14 L-24 2 L-16 -2 L-16 26 H16 V-2 L24 2 L30 -14 L12 -22 Q0 -12 -12 -22 z', fill: col, stroke: '#00000044', 'stroke-width': 2 }, G); return G; }
+function pantsIcon(g, x, y, col, s = 1) { const G = S('g', { transform: `translate(${x} ${y}) scale(${s})` }, g); S('path', { d: 'M-18 -24 H18 L20 28 H4 L0 -4 L-4 28 H-20 z', fill: col, stroke: '#00000044', 'stroke-width': 2 }, G); return G; }
+function shoeIcon(g, x, y, col, s = 1) { const G = S('g', { transform: `translate(${x} ${y}) scale(${s})` }, g); S('path', { d: 'M-22 6 V-8 Q-14 -10 -8 -4 Q4 2 20 2 Q24 4 22 8 z', fill: col, stroke: '#00000055', 'stroke-width': 2 }, G); S('rect', { x: -22, y: 6, width: 44, height: 5, rx: 2, fill: '#555' }, G); return G; }
+function drawWard() {
+  sv.innerHTML = ''; defs();
+  if (narrow()) setVB(0, 0, 1000, 600, '#F1E6F6'); else setVB(0, 0, 1000, 600, '#F1E6F6');
+  S('rect', { x: 0, y: 0, width: 1000, height: 600, fill: '#F4ECF7' });
+  S('rect', { x: 0, y: 520, width: 1000, height: 80, fill: '#C9A877' });
+  // պահարան
+  S('rect', { x: 24, y: 40, width: 420, height: 480, rx: 12, fill: '#B07440', stroke: '#7A4A22', 'stroke-width': 5 });
+  S('rect', { x: 40, y: 56, width: 388, height: 448, rx: 6, fill: '#F7EBDD' });
+  const rows = [['Շապիկներ', SHIRTS, wd.sh, shirtIcon, 140], ['Տաբատներ', PANTS, wd.pa, pantsIcon, 290], ['Կոշիկներ', SHOES, wd.so, shoeIcon, 430]];
+  rows.forEach(([lab, arr, on, icon, y]) => {
+    S('line', { x1: 50, x2: 418, y1: y - 48, y2: y - 48, stroke: '#8B5A30', 'stroke-width': 4 });
+    S('text', { x: 52, y: y - 56, 'font-size': 13, 'font-weight': 800, fill: '#8B5A30' }, sv, lab + ` (${on.filter(Boolean).length})`);
+    arr.forEach(([n, c], i) => {
+      const x = 90 + i * 92, g = S('g', { style: 'cursor:pointer', opacity: on[i] ? 1 : .3 });
+      S('path', { d: `M${x} ${y - 48} v8`, stroke: '#555', 'stroke-width': 2 }, g);
+      icon(g, x, y - 6, c, 1.15);
+      S('circle', { cx: x + 28, cy: y + 28, r: 11, fill: on[i] ? '#1F7A4D' : '#fff', stroke: '#1F7A4D', 'stroke-width': 2 }, g);
+      if (on[i]) S('path', { d: `M${x + 22} ${y + 28} l4 4 l8 -8`, stroke: '#fff', 'stroke-width': 3, fill: 'none' }, g);
+      g.addEventListener('click', () => { on[i] = !on[i]; if (lab !== 'Կոշիկներ' && !on.some(Boolean)) on[i] = true; wd.idx = 0; drawWard(); });
+    });
+  });
+  // վանդակներ
+  const s = wd.sh.filter(Boolean).length, p = wd.pa.filter(Boolean).length, o = wd.so.filter(Boolean).length;
+  const items = [['շապիկ', s], ['տաբատ', p]]; if (o) items.push(['կոշիկ', o]);
+  const cs = combos();
+  boxRow(sv, 480, 30, items, cs.length, 70);
+  // մանեկեն-երեխա
+  const cur = cs[wd.idx % cs.length], k = KIDS[3];
+  const mx = 610, my = 500;
+  S('ellipse', { cx: mx, cy: my + 4, rx: 70, ry: 12, fill: '#00000018' });
+  person(sv, mx, my, 330, k, { shirt: cur[0][1], pants: cur[1][1], shoes: cur[2] ? cur[2][1] : '#2A2230' });
+  S('text', { x: mx, y: 548, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: '#4A2A6E' }, sv, `Տարազ ${wd.idx % cs.length + 1} / ${cs.length}`);
+  const arrow = (x, d, fn) => { const b = S('g', { transform: `translate(${x} 340)`, style: 'cursor:pointer' }); S('circle', { r: 22, fill: '#fff', stroke: '#8E6BC4', 'stroke-width': 3 }, b); S('path', { d: d > 0 ? 'M-5 -9 l10 9 l-10 9' : 'M5 -9 l-10 9 l10 9', stroke: '#4A2A6E', 'stroke-width': 4, fill: 'none' }, b); b.addEventListener('click', fn); };
+  arrow(500, -1, () => { wd.idx = (wd.idx - 1 + cs.length) % cs.length; drawWard(); });
+  arrow(720, 1, () => { wd.idx = (wd.idx + 1) % cs.length; drawWard(); });
+  // պատկերասրահ
+  const gx = 770, per = cs.length > 16 ? 6 : 4, cw = 210 / per;
+  S('text', { x: 875, y: 130, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#4A2A6E' }, sv, 'Բոլոր տարազները');
+  cs.forEach((c, i) => {
+    const x = gx + (i % per) * cw + cw / 2, y = 150 + Math.floor(i / per) * (cw * 1.5);
+    const g = S('g', { style: 'cursor:pointer' });
+    if (i === wd.idx % cs.length) S('rect', { x: x - cw / 2 + 2, y: y - 2, width: cw - 4, height: cw * 1.45, rx: 6, fill: '#FCE9C2' }, g);
+    person(g, x, y + cw * 1.35, cw * 1.3, k, { shirt: c[0][1], pants: c[1][1], shoes: c[2] ? c[2][1] : '#2A2230' });
+    g.addEventListener('click', () => { wd.idx = i; drawWard(); });
+  });
+  wardStats(cs, cur);
+}
+function wardPanel() {
+  panel.innerHTML = `
+  <div class="box wide"><h3>Ինչպես աշխատել</h3><div class="hint">Սեղմեք պահարանի հագուստների վրա՝ ավելացնելու կամ հանելու համար։ Սլաքներով դիտեք բոլոր տարազները։</div></div>
+  <div class="box"><h3>Ընտրված տարազը</h3><div class="calc" id="cur" style="color:#231A2E;font-size:15px"></div></div>
+  <div class="box"><h3>Արտադրյալի սկզբունքը</h3><div class="calc" id="why"></div></div>`;
+  resetBtn(() => { Object.assign(wd, { sh: [true, true, true, false], pa: [true, true, false], so: [false, false], idx: 0 }); wardPanel(); drawWard(); });
+}
+function wardStats(cs, cur) {
+  $('cur').innerHTML = `${cur[0][0]} շապիկ, ${cur[1][0].toLowerCase()} տաբատ${cur[2] ? `, ${cur[2][0].toLowerCase()} կոշիկներ` : ''}`;
+  const s = wd.sh.filter(Boolean).length, p = wd.pa.filter(Boolean).length, o = wd.so.filter(Boolean).length;
+  $('why').innerHTML = `Ամեն շապիկի հետ կարելի է հագնել ${p} տաբատից որևէ մեկը. ${s} շապիկ × ${p} տաբատ = <b>${s * p}</b>${o ? `։ Ամեն այդպիսի զույգի հետ՝ ${o} զույգ կոշիկ. ${s * p} × ${o} = <b>${s * p * o}</b>` : ''}։`;
+}
+
+// =========== ՓԱԿԱՆ ===========
+const RULES = [['0–9', (d) => true], ['առանց 0-ի', (d) => d > 0], ['կենտ', (d) => d % 2 === 1], ['զույգ', (d) => d % 2 === 0]];
+const lk = { n: 3, rule: [1, 0, 0, 0], distinct: false, wheels: [3, 0, 7, 1] };
+function countAll() {
+  let c = 0; const sets = lk.rule.slice(0, lk.n).map((r) => [...Array(10).keys()].filter(RULES[r][1]));
+  const rec = (i, used) => { if (i === lk.n) { c++; return; } for (const d of sets[i]) { if (lk.distinct && used.has(d)) continue; used.add(d); rec(i + 1, used); used.delete(d); } };
+  if (!lk.distinct) return sets.reduce((p, s) => p * s.length, 1);
+  rec(0, new Set()); return c;
+}
+function boxesLock() {
+  const sets = lk.rule.slice(0, lk.n).map((r) => [...Array(10).keys()].filter(RULES[r][1]));
+  if (!lk.distinct) return sets.map((s, i) => [`${i + 1}-ին`, s.length, false]);
+  // սահմանափակ վանդակները լրացնում ենք առաջինը
+  const order = sets.map((s, i) => i).sort((a, b) => sets[a].length - sets[b].length);
+  const val = []; const done = [];
+  order.forEach((i) => { const sub = done.filter((j) => sets[j].every((d) => sets[i].includes(d))).length; val[i] = sets[i].length - sub; done.push(i); });
+  return sets.map((s, i) => [`${i + 1}-ին`, val[i], order[0] === i && sets[i].length < 10]);
+}
+function drawLock() {
+  sv.innerHTML = ''; defs();
+  setVB(0, 0, 1000, 600, '#2B3346');
+  S('rect', { x: 0, y: 0, width: 1000, height: 600, fill: '#2E374C' });
+  for (let i = 0; i < 20; i++) S('rect', { x: 0, y: i * 32, width: 1000, height: 2, fill: '#353F57' });
+  // սեյֆ
+  S('rect', { x: 150, y: 150, width: 700, height: 400, rx: 26, fill: 'url(#metal)', stroke: '#5A6475', 'stroke-width': 6, filter: 'url(#sh)' });
+  S('rect', { x: 180, y: 180, width: 640, height: 340, rx: 18, fill: 'none', stroke: '#7D8898', 'stroke-width': 3 });
+  [[190, 190], [810, 190], [190, 510], [810, 510]].forEach(([x, y]) => S('circle', { cx: x, cy: y, r: 7, fill: '#6F7A8A' }));
+  S('rect', { x: 760, y: 320, width: 30, height: 90, rx: 10, fill: '#5A6475' });
+  const n = lk.n, ww = 92, x0 = 470 - (n * (ww + 20)) / 2;
+  for (let i = 0; i < n; i++) {
+    const x = x0 + i * (ww + 20);
+    S('rect', { x, y: 260, width: ww, height: 140, rx: 14, fill: '#1E2535', stroke: '#0F131C', 'stroke-width': 3 });
+    const d = lk.wheels[i];
+    [-1, 0, 1].forEach((o) => S('text', { x: x + ww / 2, y: 342 + o * 46, 'text-anchor': 'middle', 'font-size': o ? 26 : 44, 'font-weight': 800, fill: o ? '#5E6A80' : (RULES[lk.rule[i]][1](d) ? '#F2B33D' : '#D2462E') }, sv, (d + o + 10) % 10));
+    S('rect', { x: x + 4, y: 306, width: ww - 8, height: 50, rx: 8, fill: 'none', stroke: '#F2B33D', 'stroke-width': 2, opacity: .5 });
+    pill(sv, x + ww / 2, 438, RULES[lk.rule[i]][0], '#4A2A6E', '#fff', 14);
+    const up = S('g', { transform: `translate(${x + ww / 2} 240)`, style: 'cursor:pointer' }); S('path', { d: 'M-16 6 l16 -16 l16 16 z', fill: '#4A5568' }, up); up.addEventListener('click', () => { lk.wheels[i] = (lk.wheels[i] + 1) % 10; drawLock(); });
+    const dn = S('g', { transform: `translate(${x + ww / 2} 478)`, style: 'cursor:pointer' }); S('path', { d: 'M-16 -6 l16 16 l16 -16 z', fill: '#4A5568' }, dn); dn.addEventListener('click', () => { lk.wheels[i] = (lk.wheels[i] + 9) % 10; drawLock(); });
+  }
+  const tot = countAll(), bx = boxesLock(), prod = bx.reduce((p, b) => p * b[1], 1);
+  boxRow(sv, 470 - (n * 102 + 120) / 2, 30, bx.map(([l, v, h]) => [l, v, h]), tot, 74);
+  const code = lk.wheels.slice(0, n), ok = code.every((d, i) => RULES[lk.rule[i]][1](d)) && (!lk.distinct || new Set(code).size === n);
+  pill(sv, 470, 128, ok ? 'Կոդը համապատասխանում է պայմաններին' : 'Այս կոդը չի համապատասխանում պայմաններին', ok ? '#1F7A4D' : '#D2462E', '#fff', 14);
+  lockStats(tot, prod);
+}
+function lockPanel() {
+  panel.innerHTML = `
+  <div class="box"><h3>Թվանշանների քանակը</h3><div class="step"><button id="m">−</button><b id="nv"></b><button id="p">+</button></div></div>
+  <div class="box wide"><h3>Պայմանները</h3><div id="rules"></div><label class="chk"><input type="checkbox" id="ds"> Թվանշանները չեն կրկնվում</label></div>
+  <div class="box"><h3>Ամեն կոդը ստուգելու համար 3 վայրկյան</h3><div class="calc" id="tm"></div></div>
+  <div class="box"><div class="hint" id="lh"></div><div class="btns" style="margin-top:6px"><button class="btn alt" id="rn">Պատահական կոդ</button></div></div>`;
+  const rr = () => { $('rules').innerHTML = lk.rule.slice(0, lk.n).map((r, i) => `<label class="sl"><span style="width:60px">${i + 1}-ին</span><select data-i="${i}">${RULES.map((R, j) => `<option value="${j}" ${j === r ? 'selected' : ''}>${R[0]}</option>`).join('')}</select></label>`).join(''); $('rules').querySelectorAll('select').forEach((s) => s.onchange = () => { lk.rule[+s.dataset.i] = +s.value; drawLock(); }); };
+  rr();
+  $('m').onclick = () => { if (lk.n > 2) { lk.n--; rr(); drawLock(); } };
+  $('p').onclick = () => { if (lk.n < 4) { lk.n++; rr(); drawLock(); } };
+  $('ds').onchange = (e) => { lk.distinct = e.target.checked; drawLock(); };
+  $('rn').onclick = () => { for (let t = 0; t < 500; t++) { const c = [...Array(4)].map(() => Math.floor(Math.random() * 10)); const s = c.slice(0, lk.n); if (s.every((d, i) => RULES[lk.rule[i]][1](d)) && (!lk.distinct || new Set(s).size === lk.n)) { lk.wheels = c; break; } } drawLock(); };
+  resetBtn(() => { Object.assign(lk, { n: 3, rule: [1, 0, 0, 0], distinct: false, wheels: [3, 0, 7, 1] }); lockPanel(); drawLock(); });
+}
+function lockStats(tot, prod) {
+  $('nv').textContent = lk.n;
+  const sec = tot * 3; $('tm').innerHTML = `${tot} կոդ × 3 վ = ${sec} վ ≈ <b>${sec < 3600 ? fmt(sec / 60, 1) + ' րոպե' : fmt(sec / 3600, 1) + ' ժամ'}</b>`;
+  $('lh').innerHTML = lk.distinct && prod !== tot ? `<span class="warn">Այստեղ վանդակներով ուղիղ հաշվել չի ստացվում. ճիշտ պատասխանը ${tot} է։ Նման դեպքերը կքննարկենք ավագ դպրոցում։</span>` : 'Սահմանափակում ունեցող վանդակը (դեղին) լրացնում ենք առաջինը։ Վերևի և ներքևի սլաքներով կարող եք փոխել թվանշանները։';
+}
+
+SCREENS.ward = () => { document.body.classList.remove('m'); wardPanel(); drawWard(); };
+SCREENS.lock = () => { document.body.classList.add('m'); lockPanel(); drawLock(); };
+screens([
+  ['ward', 'Պահարան', '<path d="M14 6 L8 9 L10 14 L13 13 V26 H22 V13 L25 14 L27 9 L21 6 Q17.5 9 14 6z" fill="#D2462E"/><path d="M28 12 H38 L39 28 H35 L33 18 L31 28 H27 z" fill="#4C6A9A"/>'],
+  ['lock', 'Կոդային փական', '<rect x="7" y="6" width="30" height="22" rx="4" fill="#8C97A5"/><rect x="11" y="12" width="6" height="10" rx="2" fill="#1E2535"/><rect x="19" y="12" width="6" height="10" rx="2" fill="#1E2535"/><rect x="27" y="12" width="6" height="10" rx="2" fill="#1E2535"/>'],
+]);
+}
 </script>
 </body>
 </html>

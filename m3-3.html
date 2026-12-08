@@ -3,108 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3.3 · Շեղումների քառակուսիներ</title>
-<meta name="claude:search" content="Դինամիկ մոդել 3.3. Շեղումների քառակուսիներ։ Յուրաքանչյուր շեղման վրա քառակուսի. դիսպերսիան՝ որպես միջին մակերես։ Ինտերակտիվ վիճակագրության մոդել դպրոցականների համար, հայերեն։">
-<link rel="stylesheet" href="assets/common.css">
-<style></style>
+<title>3.3 · Գործարանի մեքենան. շեղումների քառակուսիներ</title>
+<meta name="claude:search" content="Սիմուլյացիա 9-րդ դասարանի համար. գործարանի մեքենան լցնում է 500 գրամանոց տուփեր, տուփերի զանգվածների շեղումները միջինից պատկերված են որպես քառակուսիներ, որոնց միջին մակերեսը դիսպերսիան է, իսկ կողմը՝ միջին քառակուսային շեղումը։ Երկու բանաձև։ Հայերեն ինտերակտիվ մոդել։">
+<link rel="stylesheet" href="assets/sim.css">
 </head>
-<body>
-<header class="top"><div class="in">
-  <span class="badge">3.3</span>
-  <div class="grow"><h1>Շեղումների քառակուսիներ</h1><div class="sub">Գլուխ 3 · Ցրվածության մեծություններ · 9-րդ դասարան</div></div>
-  <a class="home" href="index.html">Բոլոր մոդելները →</a>
-</div></header>
-<main>
-  <div class="intro">Վերևում յուրաքանչյուր կետ մեկ արժեք է. <b>քաշեք կետերը վեր և վար</b>։ Կարմիր գիծը միջինն է, ուղղահայաց հատվածները՝ <b>շեղումները</b>։ Ներքևում յուրաքանչյուր շեղման վրա կառուցված է <b>քառակուսի</b>։ Դիսպերսիան այդ քառակուսիների միջին մակերեսն է (դեղին քառակուսի), իսկ σ-ն՝ դեղին քառակուսու կողմը։</div>
-  
-<div class="layout">
-  <div>
-    <div class="card stage"><svg id="sv"></svg></div>
-    <div class="card">
-      <div class="btns">
-        <button class="btn" id="add">+ Արժեք</button>
-        <button class="btn" id="del">− Արժեք</button>
-        <button class="btn" id="exA">Ա մարզիկ (6, 7, 7, 8, 7)</button>
-        <button class="btn" id="exB">Բ մարզիկ (3, 10, 9, 4, 9)</button>
-      </div>
-    </div>
-  </div>
-  <div>
-    <div class="card"><h3>Աղյուսակ</h3><div class="scroll"><table class="t" id="tab"></table></div></div>
-    <div class="card"><h3>Երկու բանաձև</h3>
-      <div class="formula" id="f1"></div>
-      <div class="formula" id="f2"></div>
-      <div class="formula" id="f3"></div>
-    </div>
-  </div>
-</div>
-  <div class="qs"><h3>Հարցեր և առաջադրանքներ</h3><ol><li>Սեղմեք «Ա մարզիկ» և «Բ մարզիկ»։ Ինչո՞ւ է Բ-ի դեղին քառակուսին շատ ավելի մեծ։</li><li>Աղյուսակում գտեք շեղումների գումարը։ Փոխեք կետերը. ինչ արժեքներ էլ վերցնեք, ի՞նչ է միշտ ստացվում։ Ինչո՞ւ ենք շեղումները քառակուսի բարձրացնում։</li><li>Բոլոր կետերը բարձրացրեք 2-ով։ Փոխվո՞ւմ են քառակուսիները։ Իսկ σ-ն։</li><li>Կազմեք արժեքներ, որոնց σ-ն 0 է։ Ինչպիսի՞ն են քառակուսիները։</li><li>Համոզվեք, որ երկու բանաձևը միշտ տալիս են նույն D-ն։ Որ դեպքում է երկրորդ բանաձևն ավելի հարմար ձեռքով հաշվելու համար։</li></ol></div>
-</main>
-<div class="foot">«Վիճակագրություն և հավանականություն» · Ուսուցչի ձեռնարկ, միջին դպրոց · Լ. Գրիգորյան, Ա. Մանուկյան, Մ. Սարգսյան</div>
-<script src="assets/common.js"></script>
+<body class="m">
+<div class="bar"><span class="num">3.3</span><h1>Գործարանի մեքենան. շեղումների քառակուսիներ</h1><span class="gr">9-րդ դասարան</span><a href="index.html">Բոլոր մոդելները →</a></div>
+<div class="app"><div class="scene"><svg id="sv" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"></svg></div><div class="panel" id="panel"></div></div>
+<div class="tabs"></div>
+<script src="assets/sim.js"></script>
 <script>
-
-const sv = $('sv'), MAX = 10;
-let vals = [3, 10, 9, 4, 9], pts = [];
-let W = 800, x0 = 50, x1 = 770; const yTop = 30, yBot = 250;
-const Y = (v) => yBot - v / MAX * (yBot - yTop), Yinv = (y) => (yBot - y) / (yBot - yTop) * MAX;
-const gAx = S('g', {}, sv), gDev = S('g', {}, sv), gPts = S('g', {}, sv), gSq = S('g', {}, sv);
-function layout() { W = fitSvg(sv, 500); x0 = 44; x1 = W - 16; clear(gAx); yAxis(gAx, x0, x1, Y, MAX, 1, 'արժեք'); rebuild(); render(); }
-const colX = (i) => x0 + (x1 - x0) * (i + 0.5) / vals.length;
-function rebuild() {
-  clear(gPts); pts = vals.map((v, i) => {
-    const c = S('circle', { r: 13, fill: '#8A5A00', stroke: '#fff', 'stroke-width': 2 }, gPts);
-    draggable(sv, c, (p) => { const nv = Math.max(0, Math.min(MAX, Math.round(Yinv(p.y)))); if (nv !== vals[i]) { vals[i] = nv; render(); } });
-    return c;
-  });
+{
+const F = { v: [498, 502, 500, 499, 501], prec: 3, n: 5, sq: true };
+const randn = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+const LO = 488, HI = 512, cy0 = 230, cy1 = 420, Y = (m) => cy1 - (m - LO) / (HI - LO) * (cy1 - cy0), Yinv = (y) => LO + (cy1 - y) / (cy1 - cy0) * (HI - LO);
+const colX = (i) => 210 + (740 / F.v.length) * (i + .5);
+function box(g, x, y, m, hi) {
+  const G = S('g', { transform: `translate(${x} ${y})` }, g);
+  S('path', { d: 'M-34 -30 h68 v54 h-68 z', fill: '#C98B55', stroke: '#8B5A30', 'stroke-width': 2 }, G);
+  S('path', { d: 'M-34 -30 l10 -10 h68 l-10 10 z', fill: '#D9A066', stroke: '#8B5A30', 'stroke-width': 2 }, G);
+  S('rect', { x: -26, y: -18, width: 52, height: 26, rx: 4, fill: '#fff' }, G);
+  S('text', { x: 0, y: 1, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: hi ? '#D2462E' : '#231A2E' }, G, m + ' գ');
+  return G;
 }
-function render() {
-  const n = vals.length, m = St.mean(vals), D = St.variance(vals), sd = Math.sqrt(D);
-  clear(gDev); clear(gSq);
-  S('line', { x1: x0, x2: x1, y1: Y(m), y2: Y(m), stroke: C.red, 'stroke-width': 2.5, 'stroke-dasharray': '7 5' }, gDev);
-  S('text', { x: x0 + 6, y: Y(m) - 8, 'text-anchor': 'start', 'font-size': 14, 'font-weight': 700, fill: C.red }, gDev, 'x̄ = ' + fmt(m));
-  vals.forEach((v, i) => {
-    const cx = colX(i); pts[i].setAttribute('cx', cx); pts[i].setAttribute('cy', Y(v));
-    const d = v - m;
-    if (Math.abs(d) > 1e-9) S('line', { x1: cx, x2: cx, y1: Y(m), y2: Y(v), stroke: d > 0 ? C.p2 : C.p3, 'stroke-width': 4 }, gDev);
-    S('text', { x: cx + 20, y: (Y(m) + Y(v)) / 2 + 5, 'font-size': 14, 'font-weight': 700, fill: C.p }, gDev, (d > 0 ? '+' : '') + fmt(d));
-    S('text', { x: cx, y: yBot + 22, 'text-anchor': 'middle', 'font-size': 13, fill: C.mute }, gDev, (i + 1) + '-րդ');
+function draw() {
+  sv.innerHTML = ''; defs();
+  if (narrow()) setVB(150, 0, 850, 600, '#3C4250'); else setVB(0, 0, 1000, 600, '#3C4250');
+  S('rect', { x: 0, y: 0, width: 1000, height: 600, fill: '#E9ECF1' });
+  S('rect', { x: 0, y: 0, width: 1000, height: 175, fill: '#C9D0DA' });
+  // մեքենա
+  S('rect', { x: 20, y: 20, width: 150, height: 150, rx: 12, fill: 'url(#metal)', stroke: '#5A6475', 'stroke-width': 4 });
+  S('path', { d: 'M50 20 L70 -10 H120 L140 20 z', fill: '#8C97A5' });
+  S('circle', { cx: 95, cy: 85, r: 34, fill: '#fff', stroke: '#5A6475', 'stroke-width': 4 });
+  const ang = -120 + (F.prec - .5) / 5.5 * 240;
+  S('line', { x1: 95, y1: 85, x2: 95 + 26 * Math.cos((ang - 90) * Math.PI / 180), y2: 85 + 26 * Math.sin((ang - 90) * Math.PI / 180), stroke: '#D2462E', 'stroke-width': 4, 'stroke-linecap': 'round' });
+  S('text', { x: 95, y: 140, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#2B3346' }, sv, 'ՑՐՎԱԾՈՒԹՅՈՒՆ');
+  // փոխակրիչ
+  S('rect', { x: 170, y: 140, width: 810, height: 22, rx: 11, fill: '#2B3346' });
+  for (let x = 185; x < 980; x += 30) S('circle', { cx: x, cy: 151, r: 6, fill: '#5A6475' });
+  const n = F.v.length, m = St.mean(F.v), D = St.variance(F.v), sd = Math.sqrt(D);
+  F.v.forEach((v, i) => box(sv, colX(i), 112, v, Math.abs(v - 500) >= 5));
+  // գծապատկեր
+  S('rect', { x: 150, y: 190, width: 830, height: 250, rx: 14, fill: '#fff' });
+  for (let g = LO; g <= HI; g += 4) { S('line', { x1: 200, x2: 960, y1: Y(g), y2: Y(g), stroke: g === 500 ? '#1F7A4D' : '#EEF0F4', 'stroke-width': g === 500 ? 1.5 : 1, 'stroke-dasharray': g === 500 ? '4 4' : '' }); S('text', { x: 192, y: Y(g) + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#5E5470' }, sv, g); }
+  S('text', { x: 205, y: Y(500) + 14, 'font-size': 11, fill: '#1F7A4D' }, sv, 'նպատակ 500 գ');
+  S('line', { x1: 200, x2: 960, y1: Y(m), y2: Y(m), stroke: '#D2462E', 'stroke-width': 2.5, 'stroke-dasharray': '8 5' });
+  pill(sv, 915, 208, 'կարմիր գիծ՝ x̄ = ' + fmt(m), '#D2462E', '#fff', 12);
+  F.v.forEach((v, i) => {
+    const x = colX(i), d = v - m;
+    if (Math.abs(d) > 1e-9) S('line', { x1: x, x2: x, y1: Y(m), y2: Y(v), stroke: '#7553AB', 'stroke-width': 4 });
+    S('text', { x: x + 16, y: (Y(m) + Y(v)) / 2 + 4, 'font-size': 13, 'font-weight': 800, fill: '#4A2A6E' }, sv, (d > 0 ? '+' : '') + fmt(d));
+    const c = S('circle', { cx: x, cy: Y(v), r: 12, fill: '#C98B55', stroke: '#8B5A30', 'stroke-width': 3 });
+    drag(c, null, (p) => { const nv = clamp(Math.round(Yinv(p.y)), LO, HI); if (nv !== F.v[i]) { F.v[i] = nv; draw(); } });
   });
   // քառակուսիներ
-  const abs = vals.map((v) => Math.abs(v - m)), GAP = W < 600 ? 12 : 24, ARR = W < 600 ? 30 : 44;
-  const sumSides = abs.reduce((s, a) => s + a, 0) + sd + 0.001;
-  const u = Math.max(4, Math.min(30, (W - 40 - ARR - GAP * (n + 1)) / sumSides, 200 / Math.max(...abs, sd, 1)));
-  const base = yBot + 80 + Math.max(...abs, sd) * u;
-  fitSvg(sv, base + 40);
-  let x = 20;
-  S('text', { x: W / 2, y: base - Math.max(...abs, sd) * u - 30, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: C.p2 }, gSq, W < 600 ? 'Շեղումների քառակուսիներ' : 'Շեղումների վրա կառուցված քառակուսիներ');
-  abs.forEach((a) => {
-    const sz = a * u;
-    S('rect', { x, y: base - sz, width: Math.max(sz, 0.5), height: Math.max(sz, 0.5), fill: C.pl2, stroke: C.p, 'stroke-width': 2, rx: 2 }, gSq);
-    S('text', { x: x + sz / 2, y: sz > 26 ? base - sz / 2 + 5 : base - sz - 6, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: C.p }, gSq, fmt(a * a));
-    x += sz + GAP;
-  });
-  S('text', { x: x + 2, y: base - 12, 'font-size': 24, 'font-weight': 700, fill: C.p3 }, gSq, '→');
-  x += ARR; const sz = sd * u;
-  S('rect', { x, y: base - sz, width: Math.max(sz, 0.5), height: Math.max(sz, 0.5), fill: C.y, stroke: C.p, 'stroke-width': 3, rx: 2 }, gSq);
-  S('text', { x: x + sz / 2, y: sz > 26 ? base - sz / 2 + 5 : base - sz - 6, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: C.ink }, gSq, fmt(D));
-  S('text', { x: x + sz / 2, y: base + 22, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: C.red }, gSq, 'σ ≈ ' + fmt(sd));
-  // աղյուսակ
-  const rows = vals.map((v) => `<tr><td>${fmt(v)}</td><td>${fmt(v - m)}</td><td>${fmt((v - m) ** 2)}</td><td>${fmt(v * v)}</td></tr>`).join('');
-  const sd2 = St.sum(vals.map((v) => (v - m) ** 2)), sx2 = St.sum(vals.map((v) => v * v));
-  $('tab').innerHTML = `<tr><th>x</th><th>x − x̄</th><th>(x − x̄)²</th><th>x²</th></tr>${rows}<tr><td><b>Σ = ${fmt(St.sum(vals))}</b></td><td><b>${fmt(St.sum(vals.map((v) => v - m)))}</b></td><td><b>${fmt(sd2)}</b></td><td><b>${fmt(sx2)}</b></td></tr>`;
-  $('f1').innerHTML = `<b>1.</b> D = Σ(x − x̄)² ÷ n = ${fmt(sd2)} ÷ ${n} = <b>${fmt(D)}</b>`;
-  $('f2').innerHTML = `<b>2.</b> D = Σx² ÷ n − x̄² = ${fmt(sx2)} ÷ ${n} − ${fmt(m)}² = ${fmt(sx2 / n)} − ${fmt(m * m)} = <b>${fmt(sx2 / n - m * m)}</b>`;
-  $('f3').innerHTML = `σ = √D = √${fmt(D)} ≈ <b>${fmt(sd)}</b>`;
-  $('add').disabled = n >= 8; $('del').disabled = n <= 2;
+  if (F.sq) {
+    const abs = F.v.map((v) => Math.abs(v - m)), sumS = abs.reduce((a, b) => a + b, 0) + sd + .01;
+    const u = Math.min(40, (780 - 14 * (n + 2)) / sumS, 120 / Math.max(...abs, sd, 1)), base = 590;
+    let x = 160;
+    abs.forEach((a) => { const z = a * u; S('rect', { x, y: base - z, width: Math.max(z, .5), height: Math.max(z, .5), fill: '#E4D8F3', stroke: '#4A2A6E', 'stroke-width': 1.5 }); if (z > 22) S('text', { x: x + z / 2, y: base - z / 2 + 5, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#4A2A6E' }, sv, fmt(a * a, 1)); x += z + 14; });
+    S('text', { x: x + 4, y: base - 8, 'font-size': 22, 'font-weight': 800, fill: '#8E6BC4' }, sv, '→'); x += 34;
+    const z = sd * u; S('rect', { x, y: base - z, width: Math.max(z, .5), height: Math.max(z, .5), fill: '#F2B33D', stroke: '#4A2A6E', 'stroke-width': 2.5 });
+    S('text', { x: x + z + 8, y: base - z / 2, 'font-size': 13, 'font-weight': 800, fill: '#231A2E' }, sv, `D = ${fmt(D)}`);
+    S('text', { x: x + z + 8, y: base - z / 2 + 18, 'font-size': 13, 'font-weight': 800, fill: '#D2462E' }, sv, `σ ≈ ${fmt(sd)} գ`);
+    S('text', { x: 160, y: 462, 'font-size': 13, 'font-weight': 700, fill: '#5E5470' }, sv, 'շեղումների քառակուսիները և դրանց միջինը (դեղին)');
+  }
+  stats();
 }
-const set = (a) => { vals = a; rebuild(); render(); };
-$('add').onclick = () => set([...vals, Math.floor(Math.random() * 11)]);
-$('del').onclick = () => set(vals.slice(0, -1));
-$('exA').onclick = () => set([6, 7, 7, 8, 7]);
-$('exB').onclick = () => set([3, 10, 9, 4, 9]);
-layout(); onResize(layout);
-
+function panelUI() {
+  panel.innerHTML = `
+  <div class="box wide"><h3>Մեքենան</h3><label class="sl">ցրվածություն <input type="range" id="pr" min="0.5" max="6" step="0.5" value="${F.prec}"><b id="pv"></b></label>
+  <div class="step"><span style="flex:1">տուփեր</span><button id="nm">−</button><b id="nv"></b><button id="np">+</button></div>
+  <div class="btns" style="margin-top:8px"><button class="btn" id="go">Նոր խմբաքանակ</button></div>
+  <label class="chk"><input type="checkbox" id="sq" ${F.sq ? 'checked' : ''}> քառակուսիները</label><div class="hint">Կարող եք նաև քաշել շագանակագույն կետերը վեր և վար։</div></div>
+  <div class="box wide"><h3>Աղյուսակ</h3><table class="t" id="tb"></table></div>
+  <div class="box wide"><h3>Երկու բանաձև</h3><div class="calc" id="f1" style="color:#231A2E"></div><div class="calc" id="f2" style="color:#231A2E;margin-top:6px"></div><div class="calc" id="f3" style="margin-top:6px"></div></div>`;
+  $('pr').oninput = () => { F.prec = +$('pr').value; $('pv').textContent = fmt(F.prec, 1); draw(); };
+  const gen = () => { F.v = Array.from({ length: F.n }, () => clamp(Math.round(500 + randn() * F.prec), LO, HI)); draw(); };
+  $('go').onclick = gen;
+  $('nm').onclick = () => { if (F.n > 3) { F.n--; F.v.pop(); draw(); } };
+  $('np').onclick = () => { if (F.n < 8) { F.n++; F.v.push(clamp(Math.round(500 + randn() * F.prec), LO, HI)); draw(); } };
+  $('sq').onchange = (e) => { F.sq = e.target.checked; draw(); };
+  resetBtn(() => { Object.assign(F, { v: [498, 502, 500, 499, 501], prec: 3, n: 5, sq: true }); panelUI(); draw(); });
+}
+function stats() {
+  const v = F.v, n = v.length, m = St.mean(v), D = St.variance(v), s2 = St.sum(v.map((x) => (x - m) ** 2)), sx2 = St.sum(v.map((x) => x * x));
+  $('pv').textContent = fmt(F.prec, 1); $('nv').textContent = n;
+  $('tb').innerHTML = '<tr><th>x</th><th>x − x̄</th><th>(x − x̄)²</th></tr>' + v.map((x) => `<tr><td>${x}</td><td>${fmt(x - m)}</td><td>${fmt((x - m) ** 2)}</td></tr>`).join('') + `<tr><td><b>Σ ${St.sum(v)}</b></td><td><b>${fmt(St.sum(v.map((x) => x - m)))}</b></td><td><b>${fmt(s2)}</b></td></tr>`;
+  $('f1').innerHTML = `<b>1.</b> D = Σ(x − x̄)² ÷ n = ${fmt(s2)} ÷ ${n} = <b>${fmt(D)}</b>`;
+  $('f2').innerHTML = `<b>2.</b> D = Σx² ÷ n − x̄² = ${fmt(sx2 / n)} − ${fmt(m * m)} = <b>${fmt(sx2 / n - m * m)}</b>`;
+  $('f3').innerHTML = `σ = √D ≈ <b>${fmt(Math.sqrt(D))} գ</b>. Մեծ թվերի դեպքում (500-ի մոտ) երկրորդ բանաձևում հանում ենք երկու մեծ թվեր, ուստի այստեղ առաջինն ավելի հարմար է։`;
+}
+SCREENS.main = () => { panelUI(); draw(); };
+screens([['main', '', '']]);
+}
 </script>
 </body>
 </html>

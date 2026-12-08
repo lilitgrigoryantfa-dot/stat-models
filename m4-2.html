@@ -3,120 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>4.2 · Երկու զառի աղյուսակ</title>
-<meta name="claude:search" content="Դինամիկ մոդել 4.2. Երկու զառի աղյուսակ։ 36 ելքերի աղյուսակ. ընտրեք պատահույթը, և նպաստավոր ելքերը կգունավորվեն։ Կա նաև նետման փորձ։ Ինտերակտիվ վիճակագրության մոդել դպրոցականների համար, հայերեն։">
-<link rel="stylesheet" href="assets/common.css">
-<style>
-.grid6 { display: grid; grid-template-columns: 44px repeat(6, minmax(36px, 1fr)); gap: 4px; max-width: 520px; margin: 8px auto; }
-.grid6 div { aspect-ratio: 1 / 1; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; transition: .2s; }
-.grid6 .h { background: var(--p); color: #fff; }
-.grid6 .h2 { background: var(--y); color: var(--ink); }
-.grid6 .c { background: #fff; border: 2px solid var(--line); color: var(--ink); }
-.grid6 .c.on { background: var(--p2); border-color: var(--p2); color: #fff; }
-.grid6 .c.hit { outline: 4px solid #B5472F; outline-offset: -2px; }
-.grid6 .corner { background: none; font-size: 13px; color: var(--mute); font-weight: 700; }
-.big { font-size: 22px; font-weight: 800; color: var(--p); }
-.bar { height: 16px; background: var(--pl); border-radius: 8px; overflow: hidden; margin: 4px 0 10px; }
-.bar i { display: block; height: 100%; background: var(--p2); }
-.bar.t i { background: var(--y); }
-.die { display: inline-flex; width: 46px; height: 46px; border-radius: 10px; background: #fff; border: 2px solid var(--p); align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: var(--p); margin-right: 6px; }
-</style>
+<title>4.2 · Երկու զառ</title>
+<meta name="claude:search" content="Նկարազարդ սիմուլյացիա 6-7-րդ դասարանների համար. խաղասեղանի վրա նետում ենք կարմիր և կապույտ զառերը, 36 ելքերի աղյուսակում գունավորվում են նպաստավոր ելքերը, իսկ բազմաթիվ նետումներից կառուցվում է գումարների դիագրամ։ Հայերեն ինտերակտիվ մոդել։">
+<link rel="stylesheet" href="assets/sim.css">
 </head>
 <body>
-<header class="top"><div class="in">
-  <span class="badge">4.2</span>
-  <div class="grow"><h1>Երկու զառի աղյուսակ</h1><div class="sub">Գլուխ 4 · Ելքերի հաշվում · 6-րդ և 7-րդ դասարաններ</div></div>
-  <a class="home" href="index.html">Բոլոր մոդելները →</a>
-</div></header>
-<main>
-  <div class="intro">Աղյուսակի տողերը առաջին զառի արդյունքներն են, սյուները՝ երկրորդինը։ Ամեն վանդակ մեկ <b>ելք</b> է, ընդամենը 6 · 6 = 36 ելք։ Ընտրեք <b>պատահույթը</b>, և մոդելը կգունավորի նպաստավոր ելքերը։ Ներքևում կարող եք «նետել» զառերը և համեմատել արդյունքը հաշվարկի հետ։</div>
-  
-<div class="layout">
-  <div>
-    <div class="card">
-      <label class="row">Վանդակներում <span class="seg" id="show"><button data-s="sum" class="on">գումար</button><button data-s="pair">զույգ</button><button data-s="prod">արտադրյալ</button></span></label>
-      <div class="grid6" id="g"></div>
-    </div>
-  </div>
-  <div>
-    <div class="card"><h3>Պատահույթ</h3>
-      <select id="ev" style="width:100%"></select>
-      <label class="row" id="kRow">k = <input type="range" id="k" min="2" max="12" value="7"> <b id="kv"></b></label>
-      <div class="big" id="res" style="margin-top:6px"></div>
-      <div class="small" id="res2"></div>
-    </div>
-    <div class="card"><h3>Նետենք զառերը</h3>
-      <div class="btns"><button class="btn primary" data-n="1">1 անգամ</button><button class="btn" data-n="10">10</button><button class="btn" data-n="100">100</button><button class="btn" data-n="1000">1000</button><button class="btn" id="clr">Զրոյացնել</button></div>
-      <div id="dice" style="margin:10px 0"></div>
-      <div class="small">Նետումներ՝ <b id="tot">0</b>, պատահույթը տեղի է ունեցել՝ <b id="hits">0</b> անգամ</div>
-      <div class="small" style="margin-top:6px">Հարաբերական հաճախություն՝ <b id="rel">—</b></div>
-      <div class="bar"><i id="barE" style="width:0"></i></div>
-      <div class="small">Հաշվարկով (նպաստավոր ելքեր / 36)՝ <b id="th"></b></div>
-      <div class="bar t"><i id="barT" style="width:0"></i></div>
-    </div>
-  </div>
-</div>
-  <div class="qs"><h3>Հարցեր և առաջադրանքներ</h3><ol><li>Ընտրեք «Գումարը հավասար է k-ի» և փոխեք k-ն 2-ից 12։ Ո՞ր գումարն ունի ամենաշատ ելքերը։ Ինչո՞ւ են նույն գումարով ելքերը դասավորված անկյունագծով։</li><li>Ինչո՞ւ (3; 4) և (4; 3) ելքերը տարբեր են։ Ի՞նչ կլինի, եթե զառերից մեկը կարմիր է, մյուսը՝ կապույտ։</li><li>Ընտրեք «Գոնե մեկ զառի վրա 6»։ Քանի՞ ելք է։ Ինչո՞ւ ոչ 12։</li><li>Նետեք զառերը 10 անգամ, ապա 1000 անգամ։ Ո՞ր դեպքում է հարաբերական հաճախությունն ավելի մոտ հաշվարկին։</li><li>Գտեք պատահույթ, որն ունի ճիշտ 9 նպաստավոր ելք։</li></ol></div>
-</main>
-<div class="foot">«Վիճակագրություն և հավանականություն» · Ուսուցչի ձեռնարկ, միջին դպրոց · Լ. Գրիգորյան, Ա. Մանուկյան, Մ. Սարգսյան</div>
-<script src="assets/common.js"></script>
+<div class="bar"><span class="num">4.2</span><h1>Երկու զառ</h1><span class="gr">6-րդ և 7-րդ դասարաններ</span><a href="index.html">Բոլոր մոդելները →</a></div>
+<div class="app"><div class="scene"><svg id="sv" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"></svg></div><div class="panel" id="panel"></div></div>
+<div class="tabs"></div>
+<script src="assets/sim.js"></script>
 <script>
-
-let show = 'sum', counts = { tot: 0, hits: 0 }, lastHit = null;
+{
+const RED = '#D2462E', BLUE = '#3B6FB6';
+const PIPS = { 1: [[0, 0]], 2: [[-1, -1], [1, 1]], 3: [[-1, -1], [0, 0], [1, 1]], 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]], 5: [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], 6: [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]] };
+function die(g, x, y, sz, v, col, rot = 0) {
+  const G = S('g', { transform: `translate(${x} ${y}) rotate(${rot})` }, g);
+  S('rect', { x: -sz / 2 + 4, y: -sz / 2 + 6, width: sz, height: sz, rx: sz * .18, fill: '#00000033' }, G);
+  S('rect', { x: -sz / 2, y: -sz / 2, width: sz, height: sz, rx: sz * .18, fill: col, stroke: '#00000044', 'stroke-width': 2 }, G);
+  S('rect', { x: -sz / 2 + 5, y: -sz / 2 + 4, width: sz - 10, height: sz * .3, rx: sz * .12, fill: '#fff', opacity: .18 }, G);
+  PIPS[v].forEach(([a, b]) => S('circle', { cx: a * sz * .27, cy: b * sz * .27, r: sz * .085, fill: '#fff' }, G));
+  return G;
+}
 const EV = [
-  ['eq', 'Գումարը հավասար է k-ի', (a, b, k) => a + b === k, [2, 12]],
-  ['ge', 'Գումարը k-ից փոքր չէ', (a, b, k) => a + b >= k, [2, 12]],
-  ['dbl', 'Դուբլ (երկու զառին նույն թիվը)', (a, b) => a === b],
+  ['eq', 'Գումարը հավասար է k-ի', (a, b, k) => a + b === k, [2, 12, 7]],
+  ['ge', 'Գումարը k-ից փոքր չէ', (a, b, k) => a + b >= k, [2, 12, 10]],
+  ['dbl', 'Դուբլ (նույն թիվը)', (a, b) => a === b],
   ['six', 'Գոնե մեկ զառի վրա 6', (a, b) => a === 6 || b === 6],
-  ['even', 'Երկու թիվն էլ զույգ են', (a, b) => a % 2 === 0 && b % 2 === 0],
-  ['peven', 'Արտադրյալը զույգ է', (a, b) => (a * b) % 2 === 0],
-  ['diff', 'Տարբերությունը (մեծից փոքր) հավասար է k-ի', (a, b, k) => Math.abs(a - b) === k, [0, 5]],
-  ['first', 'Առաջին զառի թիվը մեծ է երկրորդից', (a, b) => a > b],
+  ['ev', 'Երկու թիվն էլ զույգ', (a, b) => a % 2 === 0 && b % 2 === 0],
+  ['big', 'Կարմիրը մեծ է կապույտից', (a, b) => a > b],
+  ['df', 'Տարբերությունը k է', (a, b, k) => Math.abs(a - b) === k, [0, 5, 1]],
 ];
-const sel = $('ev'); EV.forEach((e, i) => { const o = document.createElement('option'); o.value = i; o.textContent = e[1]; sel.appendChild(o); });
-const gcd = (a, b) => (b ? gcd(b, a % b) : a);
-function cur() { return EV[+sel.value]; }
-function draw() {
-  const e = cur(), k = +$('k').value;
-  $('kRow').style.display = e[3] ? '' : 'none';
-  if (e[3]) { $('k').min = e[3][0]; $('k').max = e[3][1]; if (k < e[3][0] || k > e[3][1]) $('k').value = e[3][0]; }
-  const kk = +$('k').value; $('kv').textContent = kk;
-  const g = $('g'); let h = '<div class="corner">I \\ II</div>';
-  for (let b = 1; b <= 6; b++) h += `<div class="h2">${b}</div>`;
-  let fav = 0;
-  for (let a = 1; a <= 6; a++) {
-    h += `<div class="h">${a}</div>`;
-    for (let b = 1; b <= 6; b++) {
-      const on = e[2](a, b, kk); if (on) fav++;
-      const txt = show === 'sum' ? a + b : show === 'prod' ? a * b : `${a};${b}`;
-      h += `<div class="c${on ? ' on' : ''}${lastHit && lastHit[0] === a && lastHit[1] === b ? ' hit' : ''}" style="${show === 'pair' ? 'font-size:14px' : ''}">${txt}</div>`;
-    }
+const g = { ev: 0, k: 7, a: 3, b: 4, show: 'sum', rolls: [], hist: new Array(13).fill(0), hits: 0, rolling: false };
+const fav = (a, b) => EV[g.ev][2](a, b, g.k);
+function table(x0, y0, cs, interactive) {
+  S('rect', { x: x0 - cs - 14, y: y0 - cs - 14, width: cs * 7 + 28, height: cs * 7 + 28, rx: 18, fill: '#fff', filter: 'url(#sh)' });
+  S('text', { x: x0 - cs / 2, y: y0 - cs / 2 + 6, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#5E5470' }, sv, '＋');
+  for (let i = 1; i <= 6; i++) { die(sv, x0 - cs / 2, y0 + (i - .5) * cs, cs * .7, i, RED); die(sv, x0 + (i - .5) * cs, y0 - cs / 2, cs * .7, i, BLUE); }
+  for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) {
+    const on = fav(a, b), cx = x0 + (b - 1) * cs, cy = y0 + (a - 1) * cs, last = g.a === a && g.b === b;
+    const c = S('g', { style: interactive ? 'cursor:pointer' : '' });
+    S('rect', { x: cx + 2, y: cy + 2, width: cs - 4, height: cs - 4, rx: 8, fill: on ? '#7553AB' : '#F6F2FB', stroke: last ? '#F2B33D' : '#E4D8F3', 'stroke-width': last ? 4 : 1.5 }, c);
+    S('text', { x: cx + cs / 2, y: cy + cs / 2 + (g.show === 'pair' ? 5 : 7), 'text-anchor': 'middle', 'font-size': g.show === 'pair' ? cs * .24 : cs * .36, 'font-weight': 800, fill: on ? '#fff' : '#231A2E' }, c, g.show === 'sum' ? a + b : g.show === 'prod' ? a * b : `${a};${b}`);
+    if (interactive) c.addEventListener('click', () => { g.a = a; g.b = b; draw(); });
   }
-  g.innerHTML = h;
-  const d = gcd(fav, 36);
-  $('res').textContent = `${fav} նպաստավոր ելք 36-ից`;
-  $('res2').innerHTML = fav ? `Հավանականությունը՝ ${fav}/36${d > 1 ? ` = ${fav / d}/${36 / d}` : ''} ≈ ${fmt(fav / 36, 3)}` : 'Նպաստավոր ելքեր չկան. անհնար պատահույթ։';
-  $('th').textContent = fmt(fav / 36, 3); $('barT').style.width = (fav / 36 * 100) + '%';
-  return fav;
 }
-function stat() {
-  $('tot').textContent = counts.tot; $('hits').textContent = counts.hits;
-  const r = counts.tot ? counts.hits / counts.tot : null; $('rel').textContent = r === null ? '—' : `${counts.hits}/${counts.tot} ≈ ${fmt(r, 3)}`;
-  $('barE').style.width = (r || 0) * 100 + '%';
+function felt(x, y, w, h) {
+  S('rect', { x: x - 12, y: y - 12, width: w + 24, height: h + 24, rx: 30, fill: '#8B5A30' });
+  S('rect', { x, y, width: w, height: h, rx: 22, fill: '#2E7D4F' });
+  S('rect', { x: x + 10, y: y + 10, width: w - 20, height: h - 20, rx: 16, fill: 'none', stroke: '#ffffff22', 'stroke-width': 2 });
 }
-function roll(n) {
-  const e = cur(), k = +$('k').value; let a, b;
-  for (let i = 0; i < n; i++) { a = 1 + Math.floor(Math.random() * 6); b = 1 + Math.floor(Math.random() * 6); counts.tot++; if (e[2](a, b, k)) counts.hits++; }
-  lastHit = [a, b]; $('dice').innerHTML = `<span class="die">${a}</span><span class="die" style="border-color:#F2B33D">${b}</span> <span class="small">վերջին նետումը</span>`;
-  draw(); stat();
+// ---------- էկրան 1. աղյուսակ ----------
+function drawTable() {
+  sv.innerHTML = ''; defs();
+  if (narrow()) setVB(330, 10, 660, 580, '#E9DCC8'); else setVB(0, 0, 1000, 600, '#E9DCC8');
+  S('rect', { x: 0, y: 0, width: 1000, height: 600, fill: '#EADBC5' });
+  felt(30, 120, 300, 300);
+  die(sv, 120, 250, 90, g.a, RED, -8); die(sv, 240, 300, 90, g.b, BLUE, 10);
+  S('text', { x: 180, y: 455, 'text-anchor': 'middle', 'font-size': 18, 'font-weight': 800, fill: '#4A2A6E' }, sv, `(${g.a}; ${g.b}) → ${fav(g.a, g.b) ? 'նպաստավոր է' : 'նպաստավոր չէ'}`);
+  table(450, 90, 72, true);
+  tableStats();
 }
-document.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => roll(+b.dataset.n));
-$('clr').onclick = () => { counts = { tot: 0, hits: 0 }; lastHit = null; $('dice').innerHTML = ''; draw(); stat(); };
-sel.onchange = () => { counts = { tot: 0, hits: 0 }; lastHit = null; $('dice').innerHTML = ''; draw(); stat(); };
-$('k').oninput = () => { counts = { tot: 0, hits: 0 }; draw(); stat(); };
-document.querySelectorAll('#show button').forEach((b) => b.onclick = () => { show = b.dataset.s; document.querySelectorAll('#show button').forEach((x) => x.classList.toggle('on', x === b)); draw(); });
-draw(); stat();
+function tablePanel() {
+  panel.innerHTML = `
+  <div class="box wide"><h3>Պատահույթ</h3><select id="ev">${EV.map((e, i) => `<option value="${i}" ${i === g.ev ? 'selected' : ''}>${e[1]}</option>`).join('')}</select><label class="sl" id="kr">k = <input type="range" id="k"><b id="kv"></b></label></div>
+  <div class="box"><h3>Նպաստավոր ելքեր</h3><div class="big" id="cnt"></div><div class="calc" id="pr"></div></div>
+  <div class="box"><h3>Վանդակներում</h3><div class="seg" id="sh"><button data-s="sum">գումար</button><button data-s="pair">զույգ</button><button data-s="prod">արտադրյալ</button></div></div>
+  <div class="hint">Սեղմեք աղյուսակի ցանկացած վանդակի վրա, և զառերը ցույց կտան այդ ելքը։ Աղյուսակում 6 · 6 = 36 ելք կա։</div>`;
+  evControls();
+  document.querySelectorAll('#sh button').forEach((b) => { b.classList.toggle('on', b.dataset.s === g.show); b.onclick = () => { g.show = b.dataset.s; document.querySelectorAll('#sh button').forEach((x) => x.classList.toggle('on', x === b)); draw(); }; });
+  resetBtn(() => { Object.assign(g, { ev: 0, k: 7, a: 3, b: 4, show: 'sum' }); tablePanel(); draw(); });
+}
+function evControls() {
+  const setK = () => { const e = EV[g.ev]; $('kr').style.display = e[3] ? '' : 'none'; if (e[3]) { $('k').min = e[3][0]; $('k').max = e[3][1]; g.k = clamp(g.k, e[3][0], e[3][1]); $('k').value = g.k; $('kv').textContent = g.k; } };
+  $('ev').onchange = () => { g.ev = +$('ev').value; const e = EV[g.ev]; if (e[3]) g.k = e[3][2]; setK(); g.rolls = []; g.hits = 0; g.hist.fill(0); draw(); };
+  $('k').oninput = () => { g.k = +$('k').value; $('kv').textContent = g.k; g.hits = g.rolls.filter(([a, b]) => fav(a, b)).length; draw(); };
+  setK();
+}
+function nfav() { let c = 0; for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) if (fav(a, b)) c++; return c; }
+function tableStats() { const c = nfav(), d = gcd(c, 36) || 1; $('cnt').textContent = `${c} / 36`; $('pr').innerHTML = c ? `Հավանականությունը՝ ${c}/36${d > 1 ? ` = ${c / d}/${36 / d}` : ''} ≈ ${fmt(c / 36, 3)}` : 'Անհնար պատահույթ'; }
 
+// ---------- էկրան 2. նետումներ ----------
+function drawRolls() {
+  sv.innerHTML = ''; defs();
+  if (narrow()) setVB(0, 0, 1000, 600, '#E9DCC8'); else setVB(0, 0, 1000, 600, '#E9DCC8');
+  S('rect', { x: 0, y: 0, width: 1000, height: 600, fill: '#EADBC5' });
+  felt(30, 40, 330, 260);
+  const r = g.rolling ? [Math.random() * 30 - 15, Math.random() * 30 - 15] : [-8, 10];
+  die(sv, 130, 160, 96, g.a, RED, r[0]); die(sv, 260, 190, 96, g.b, BLUE, r[1]);
+  S('text', { x: 195, y: 330, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 800, fill: '#4A2A6E' }, sv, g.rolls.length ? `Վերջին նետումը՝ ${g.a} + ${g.b} = ${g.a + g.b}` : 'Սեղմեք «Նետել»');
+  // գումարների դիագրամ
+  const x0 = 440, x1 = 970, yb = 520, yt = 70, n = g.rolls.length;
+  S('rect', { x: x0 - 50, y: yt - 50, width: x1 - x0 + 70, height: yb - yt + 110, rx: 16, fill: '#fff', filter: 'url(#sh)' });
+  S('text', { x: (x0 + x1) / 2, y: yt - 20, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 800, fill: '#4A2A6E' }, sv, 'Գումարների հարաբերական հաճախությունները');
+  const Y = (p) => yb - p / 0.25 * (yb - yt), bw = (x1 - x0) / 11;
+  for (let p = 0; p <= 0.25001; p += 0.05) { S('line', { x1: x0, x2: x1, y1: Y(p), y2: Y(p), stroke: '#EEE8F5' }); S('text', { x: x0 - 6, y: Y(p) + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#5E5470' }, sv, fmt(p, 2)); }
+  for (let s = 2; s <= 12; s++) {
+    const cx = x0 + (s - 2 + .5) * bw, th = (6 - Math.abs(s - 7)) / 36, rf = n ? g.hist[s] / n : 0;
+    const on = EV[g.ev][0] === 'eq' && s === g.k || EV[g.ev][0] === 'ge' && s >= g.k;
+    S('rect', { x: cx - bw * .35, y: Y(rf), width: bw * .7, height: yb - Y(rf), rx: 4, fill: on ? '#7553AB' : '#C9B6E6' });
+    S('line', { x1: cx - bw * .45, x2: cx + bw * .45, y1: Y(th), y2: Y(th), stroke: '#D2462E', 'stroke-width': 3 });
+    S('text', { x: cx, y: yb + 20, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: '#231A2E' }, sv, s);
+  }
+  S('line', { x1: x0, x2: x1, y1: yb, y2: yb, stroke: '#231A2E', 'stroke-width': 2 });
+  S('line', { x1: x0 + 10, x2: x0 + 40, y1: yb + 46, y2: yb + 46, stroke: '#D2462E', 'stroke-width': 3 });
+  S('text', { x: x0 + 48, y: yb + 51, 'font-size': 13, fill: '#5E5470' }, sv, 'հաշվարկով (աղյուսակից)');
+  S('rect', { x: x0 + 250, y: yb + 38, width: 20, height: 14, rx: 3, fill: '#C9B6E6' });
+  S('text', { x: x0 + 276, y: yb + 51, 'font-size': 13, fill: '#5E5470' }, sv, `նետումներից (${n})`);
+  rollStats();
+}
+function roll(k) {
+  if (g.rolling) return;
+  const add = () => { const a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6); g.rolls.push([a, b]); g.hist[a + b]++; if (fav(a, b)) g.hits++; g.a = a; g.b = b; };
+  if (k === 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    g.rolling = true; let t = 0;
+    const step = () => { g.a = 1 + Math.floor(Math.random() * 6); g.b = 1 + Math.floor(Math.random() * 6); drawRolls(); if (++t < 9) setTimeout(step, 60); else { g.rolling = false; add(); drawRolls(); } };
+    step();
+  } else { for (let i = 0; i < k; i++) add(); drawRolls(); }
+}
+function rollPanel() {
+  panel.innerHTML = `
+  <div class="box wide"><div class="btns"><button class="btn" data-n="1">Նետել</button><button class="btn alt" data-n="10">×10</button><button class="btn alt" data-n="100">×100</button><button class="btn alt" data-n="1000">×1000</button></div></div>
+  <div class="box wide"><h3>Պատահույթ</h3><select id="ev">${EV.map((e, i) => `<option value="${i}" ${i === g.ev ? 'selected' : ''}>${e[1]}</option>`).join('')}</select><label class="sl" id="kr">k = <input type="range" id="k"><b id="kv"></b></label></div>
+  <div class="box"><div class="kv" id="rk"></div></div>
+  <div class="hint">Որքան շատ եք նետում, այնքան սյուները մոտենում են կարմիր գծերին, որոնք հաշվարկված են աղյուսակից։</div>`;
+  panel.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => roll(+b.dataset.n));
+  evControls();
+  resetBtn(() => { Object.assign(g, { rolls: [], hist: new Array(13).fill(0), hits: 0 }); rollPanel(); drawRolls(); });
+}
+function rollStats() {
+  const n = g.rolls.length, c = nfav();
+  $('rk').innerHTML = `<span>Նետումներ</span><span>${n}</span><span>Պատահույթը եղավ</span><span>${g.hits} անգամ</span><span>Հարաբերական հաճախություն</span><span>${n ? fmt(g.hits / n, 3) : '—'}</span><span>Հաշվարկով (${c}/36)</span><span>${fmt(c / 36, 3)}</span>`;
+}
+let draw = drawTable;
+SCREENS.table = () => { draw = drawTable; tablePanel(); drawTable(); };
+SCREENS.rolls = () => { draw = drawRolls; rollPanel(); drawRolls(); };
+screens([
+  ['table', 'Ելքերի աղյուսակ', '<rect x="8" y="4" width="28" height="24" rx="3" fill="#fff" stroke="#7553AB"/><rect x="12" y="8" width="6" height="6" fill="#7553AB"/><rect x="20" y="16" width="6" height="6" fill="#7553AB"/><rect x="28" y="8" width="5" height="6" fill="#E4D8F3"/>'],
+  ['rolls', 'Նետումներ', '<rect x="5" y="8" width="16" height="16" rx="4" fill="#D2462E"/><circle cx="13" cy="16" r="2" fill="#fff"/><rect x="23" y="10" width="16" height="16" rx="4" fill="#3B6FB6"/><circle cx="27" cy="14" r="2" fill="#fff"/><circle cx="35" cy="22" r="2" fill="#fff"/>'],
+]);
+}
 </script>
 </body>
 </html>

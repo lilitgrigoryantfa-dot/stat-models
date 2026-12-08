@@ -3,126 +3,214 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2.1 · Դիագրամների կառուցիչ</title>
-<meta name="claude:search" content="Դինամիկ մոդել 2.1. Դիագրամների կառուցիչ։ Մուտքագրեք աղյուսակը և ստացեք սյունակային, շրջանային և գծային դիագրամներ։ Ինտերակտիվ վիճակագրության մոդել դպրոցականների համար, հայերեն։">
-<link rel="stylesheet" href="assets/common.css">
-<style>#tab td:first-child input { min-width: 110px; } #tab td:nth-child(2) input { width: 80px; } .x { border: 0; background: none; color: #B5472F; font-size: 18px; cursor: pointer; }</style>
+<title>2.1 · Մրգային հարցում. դիագրամներ</title>
+<meta name="claude:search" content="Նկարազարդ սիմուլյացիա 6-րդ դասարանի համար. աշակերտները ասում են իրենց սիրելի միրգը, և մրգերից կառուցվում է պատկերագիր, սյունակային և շրջանային դիագրամ, իսկ եղանակային կայանում՝ գծային դիագրամ։ Հայերեն ինտերակտիվ մոդել։">
+<link rel="stylesheet" href="assets/sim.css">
 </head>
 <body>
-<header class="top"><div class="in">
-  <span class="badge">2.1</span>
-  <div class="grow"><h1>Դիագրամների կառուցիչ</h1><div class="sub">Գլուխ 2 · Տվյալներ և դիագրամներ · 6-րդ դասարան</div></div>
-  <a class="home" href="index.html">Բոլոր մոդելները →</a>
-</div></header>
-<main>
-  <div class="intro">Աղյուսակում գրեք կատեգորիաները և դրանց թվերը (կարող եք փոխել, ավելացնել կամ ջնջել տողեր)։ Ընտրեք դիագրամի տեսակը։ Շրջանային դիագրամի համար մոդելը ցույց է տալիս, թե ինչպես է հաշվվում յուրաքանչյուր սեկտորի անկյունը։</div>
-  
-<div class="layout">
-  <div>
-    <div class="card">
-      <div class="seg" id="kind"><button data-k="bar" class="on">Սյունակային</button><button data-k="pie">Շրջանային</button><button data-k="line">Գծային</button></div>
-      <div class="stage" style="padding:8px 0 0"><svg id="sv"></svg></div>
-      <div class="msg" id="note"></div>
-    </div>
-  </div>
-  <div>
-    <div class="card"><h3>Տվյալներ</h3>
-      <label class="row">Վերնագիր <input type="text" id="ttl" style="flex:1"></label>
-      <div class="scroll"><table class="t" id="tab"></table></div>
-      <div class="btns" style="margin-top:8px"><button class="btn" id="addr">+ Տող</button></div>
-      <div class="btns" style="margin-top:8px"><button class="btn" id="p1">Սիրելի միրգ</button><button class="btn" id="p2">Ջերմաստիճանը ըստ ամիսների</button><button class="btn" id="p3">Տրանսպորտ</button></div>
-    </div>
-    <div class="card"><h3 id="calcH">Հաշվարկ</h3><div class="scroll"><table class="t" id="calc"></table></div></div>
-  </div>
-</div>
-  <div class="qs"><h3>Հարցեր և առաջադրանքներ</h3><ol><li>«Սիրելի միրգ» տվյալների համար ո՞ր դիագրամից է ավելի հեշտ գտնել ամենասիրված միրգը։ Իսկ ո՞րից՝ թե բոլոր աշակերտների ո՞ր մասն է ընտրել խնձորը։</li><li>Շրջանային դիագրամում փոխեք մեկ թիվ։ Ինչո՞ւ են փոխվում բոլոր անկյունները, ոչ միայն այդ սեկտորինը։</li><li>Ընտրեք «Ջերմաստիճանը ըստ ամիսների» և միացրեք շրջանային դիագրամը։ Իմաստ ունի՞ այն։ Ինչո՞ւ է այստեղ գծային դիագրամը ճիշտ ընտրություն։</li><li>Կազմեք տվյալներ, որոնց շրջանային դիագրամում մի սեկտորը ուղիղ անկյուն է, իսկ մյուսը՝ փռված անկյուն։</li></ol></div>
-</main>
-<div class="foot">«Վիճակագրություն և հավանականություն» · Ուսուցչի ձեռնարկ, միջին դպրոց · Լ. Գրիգորյան, Ա. Մանուկյան, Մ. Սարգսյան</div>
-<script src="assets/common.js"></script>
+<div class="bar"><span class="num">2.1</span><h1>Մրգային հարցում. դիագրամներ</h1><span class="gr">6-րդ դասարան</span><a href="index.html">Բոլոր մոդելները →</a></div>
+<div class="app"><div class="scene"><svg id="sv" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"></svg></div><div class="panel" id="panel"></div></div>
+<div class="tabs"></div>
+<script src="assets/sim.js"></script>
 <script>
-
-const sv = $('sv'); let kind = 'bar';
-const PRE = {
-  fruit: { t: 'Սիրելի միրգը (24 աշակերտ)', rows: [['Խնձոր', 8], ['Բանան', 5], ['Նարինջ', 6], ['Խաղող', 3], ['Տանձ', 2]], k: 'bar' },
-  temp: { t: 'Միջին ջերմաստիճանը, °C', rows: [['Մարտ', 6], ['Ապրիլ', 13], ['Մայիս', 18], ['Հունիս', 23], ['Հուլիս', 27], ['Օգոստոս', 26]], k: 'line' },
-  trans: { t: 'Ինչպես ենք գալիս դպրոց', rows: [['Ոտքով', 12], ['Ավտոբուսով', 6], ['Մեքենայով', 4], ['Հեծանիվով', 2]], k: 'pie' },
-};
-let rows = [], title = '';
-const COLS = [C.p, C.y, C.p3, '#2E7D6B', '#C9B6E6', '#B5472F', '#3B6FB6', '#8A5A00', '#E4D8F3', '#5E5470'];
-function load(p) { rows = PRE[p].rows.map((r) => [...r]); title = PRE[p].t; setKind(PRE[p].k); buildTable(); draw(); }
-function buildTable() {
-  $('ttl').value = title;
-  $('tab').innerHTML = '<tr><th>Կատեգորիա</th><th>Թիվ</th><th></th></tr>' + rows.map((r, i) => `<tr><td><input type="text" data-i="${i}" data-c="0" value="${r[0]}"></td><td><input type="number" min="0" data-i="${i}" data-c="1" value="${r[1]}"></td><td><button class="x" data-del="${i}" title="Ջնջել">×</button></td></tr>`).join('');
-  $('tab').querySelectorAll('input').forEach((inp) => inp.oninput = () => { const i = +inp.dataset.i, c = +inp.dataset.c; rows[i][c] = c ? Math.max(0, parseFloat(inp.value.replace(',', '.')) || 0) : inp.value; draw(); });
-  $('tab').querySelectorAll('[data-del]').forEach((b) => b.onclick = () => { if (rows.length > 1) { rows.splice(+b.dataset.del, 1); buildTable(); draw(); } });
+{
+const FR = [
+  { id: 'apple', n: 'Խնձոր', c: '#D9443A' },
+  { id: 'banana', n: 'Բանան', c: '#F2C230' },
+  { id: 'orange', n: 'Նարինջ', c: '#F28C28' },
+  { id: 'grape', n: 'Խաղող', c: '#8E5CC4' },
+  { id: 'pear', n: 'Տանձ', c: '#8DBF3F' },
+];
+function fruit(g, id, x, y, s = 1) {
+  const G = S('g', { transform: `translate(${x} ${y}) scale(${s})` }, g);
+  if (id === 'apple') { S('path', { d: 'M0 -9 C-14 -18 -20 -2 -16 8 C-13 16 -6 18 0 15 C6 18 13 16 16 8 C20 -2 14 -18 0 -9 z', fill: '#D9443A', stroke: '#9E2B23', 'stroke-width': 1.5 }, G); S('path', { d: 'M0 -9 q1 -7 4 -10', stroke: '#5B3A1E', 'stroke-width': 2.2, fill: 'none' }, G); S('path', { d: 'M3 -15 q8 -6 12 0 q-6 4 -12 0z', fill: '#5DA642' }, G); S('ellipse', { cx: -7, cy: -3, rx: 3, ry: 5, fill: '#fff', opacity: .4 }, G); }
+  else if (id === 'banana') { S('path', { d: 'M-17 -6 C-12 14 12 16 19 -4 C14 4 -4 8 -12 -9 z', fill: '#F2C230', stroke: '#B88A12', 'stroke-width': 1.5 }, G); S('path', { d: 'M-17 -6 l-3 -4', stroke: '#6B4A12', 'stroke-width': 3 }, G); }
+  else if (id === 'orange') { S('circle', { r: 16, fill: '#F28C28', stroke: '#B85E12', 'stroke-width': 1.5 }, G); [[-5, -4], [4, 2], [-2, 7], [7, -7]].forEach(([a, b]) => S('circle', { cx: a, cy: b, r: 1.2, fill: '#C86A14' }, G)); S('path', { d: 'M0 -16 q6 -6 10 -2 q-5 4 -10 2z', fill: '#5DA642' }, G); }
+  else if (id === 'grape') { [[0, -10], [-7, -3], [7, -3], [-10, 5], [0, 4], [10, 5], [-5, 12], [5, 12], [0, 19]].forEach(([a, b]) => S('circle', { cx: a, cy: b - 3, r: 6, fill: '#8E5CC4', stroke: '#5E3A8A', 'stroke-width': 1 }, G)); S('path', { d: 'M0 -16 l2 -6', stroke: '#5B3A1E', 'stroke-width': 2.2 }, G); }
+  else { S('path', { d: 'M0 -16 C-6 -16 -7 -6 -10 0 C-16 10 -10 18 0 18 C10 18 16 10 10 0 C7 -6 6 -16 0 -16 z', fill: '#8DBF3F', stroke: '#5E8A22', 'stroke-width': 1.5 }, G); S('path', { d: 'M0 -16 l1 -6', stroke: '#5B3A1E', 'stroke-width': 2.2 }, G); }
+  return G;
 }
-function setKind(k) { kind = k; document.querySelectorAll('#kind button').forEach((b) => b.classList.toggle('on', b.dataset.k === k)); }
-document.querySelectorAll('#kind button').forEach((b) => b.onclick = () => { setKind(b.dataset.k); draw(); });
-$('ttl').oninput = () => { title = $('ttl').value; draw(); };
-$('addr').onclick = () => { if (rows.length < 10) { rows.push(['Նոր', 1]); buildTable(); draw(); } };
-$('p1').onclick = () => load('fruit'); $('p2').onclick = () => load('temp'); $('p3').onclick = () => load('trans');
-
-function draw() {
-  const W = fitSvg(sv, 380); clear(sv);
-  const tot = St.sum(rows.map((r) => r[1])), n = rows.length;
-  S('text', { x: W / 2, y: 22, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 800, fill: C.p }, sv, title);
-  const note = $('note'); note.className = 'msg'; note.textContent = '';
-  if (kind === 'pie') {
-    const cx = Math.min(W / 2, 170), cy = 200, r = Math.min(140, W / 2 - 30);
-    let a = -Math.PI / 2;
-    if (tot <= 0) { note.textContent = 'Բոլոր թվերը 0 են. շրջանային դիագրամ կառուցել հնարավոր չէ։'; return; }
-    rows.forEach((row, i) => {
-      const ang = row[1] / tot * 2 * Math.PI; if (ang <= 0) return;
-      const a2 = a + ang, large = ang > Math.PI ? 1 : 0;
-      const p1 = [cx + r * Math.cos(a), cy + r * Math.sin(a)], p2 = [cx + r * Math.cos(a2), cy + r * Math.sin(a2)];
-      const d = ang >= 2 * Math.PI - 1e-9 ? `M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0` : `M${cx} ${cy} L${p1[0]} ${p1[1]} A${r} ${r} 0 ${large} 1 ${p2[0]} ${p2[1]} Z`;
-      S('path', { d, fill: COLS[i % 10], stroke: '#fff', 'stroke-width': 2 }, sv);
-      const mid = a + ang / 2, deg = row[1] / tot * 360;
-      if (deg >= 14) S('text', { x: cx + r * 0.64 * Math.cos(mid), y: cy + r * 0.64 * Math.sin(mid) + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: [1, 4, 8].includes(i % 10) ? C.ink : '#fff' }, sv, fmt(deg, 1) + '°');
-      a = a2;
-    });
-    // լեգենդ
-    const lx = W > 520 ? cx + r + 30 : 12, ly0 = W > 520 ? 70 : cy + r + 22;
-    if (W <= 520) fitSvg(sv, ly0 + Math.ceil(n / 2) * 24 + 10);
-    rows.forEach((row, i) => {
-      const x = W > 520 ? lx : lx + (i % 2) * (W / 2), y = W > 520 ? ly0 + i * 26 : ly0 + Math.floor(i / 2) * 24;
-      S('rect', { x, y: y - 11, width: 14, height: 14, rx: 3, fill: COLS[i % 10] }, sv);
-      S('text', { x: x + 20, y: y + 1, 'font-size': 14, fill: C.ink }, sv, `${row[0]} (${fmt(row[1])})`);
-    });
+// ---------- հարցում ----------
+const BASECOUNTS = [8, 5, 6, 3, 2];
+function makeQueue(counts) { const q = []; counts.forEach((c, i) => { for (let k = 0; k < c; k++) q.push(i); }); for (let i = q.length - 1; i > 0; i--) { const j = Math.floor(((i * 7919) % 97) / 97 * (i + 1)); [q[i], q[j]] = [q[j], q[i]]; } return q; }
+const sv1 = { queue: makeQueue(BASECOUNTS), asked: 0, counts: [0, 0, 0, 0, 0], mode: 'pic', fly: null };
+const CX = (i) => 450 + i * 105, CB = 520;
+function drawSurvey() {
+  sv.innerHTML = ''; defs();
+  if (narrow()) setVB(110, 40, 890, 560, '#CFE8F7'); else setVB(0, 0, 1000, 600, '#D6ECF8');
+  S('rect', { x: 0, y: 0, width: 1000, height: 600, fill: 'url(#sky)' });
+  cloud(sv, 140, 70); cloud(sv, 700, 50, .8);
+  S('rect', { x: 0, y: 470, width: 1000, height: 130, fill: 'url(#grass)' });
+  // դպրոցի բակ՝ ձախում
+  S('rect', { x: 20, y: 150, width: 320, height: 330, rx: 8, fill: '#F4E3C9', stroke: '#C9A877', 'stroke-width': 3 });
+  S('path', { d: 'M10 160 L180 70 L350 160 z', fill: '#B5472F' });
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) S('rect', { x: 50 + c * 95, y: 190 + r * 90, width: 64, height: 58, rx: 4, fill: '#9ED3F5', stroke: '#fff', 'stroke-width': 4 });
+  S('rect', { x: 150, y: 390, width: 60, height: 90, rx: 4, fill: '#8B5A30' });
+  // ներկայիս աշակերտը
+  const done = sv1.asked >= sv1.queue.length;
+  if (!done) {
+    const k = KIDS[sv1.asked % 8], f = sv1.queue[sv1.asked];
+    person(sv, 200, 560, 150, k);
+    const b = S('g', { transform: 'translate(226 318)' });
+    S('path', { d: 'M0 0 h110 a14 14 0 0 1 14 14 v46 a14 14 0 0 1 -14 14 h-70 l-22 18 l4 -18 h-22 a14 14 0 0 1 -14 -14 v-46 a14 14 0 0 1 14 -14z', fill: '#fff', stroke: '#8E6BC4', 'stroke-width': 2.5, transform: 'translate(-14 -14)' }, b);
+    fruit(b, FR[f].id, 26, 24, 1.3);
+    S('text', { x: 58, y: 30, 'font-size': 15, 'font-weight': 800, fill: '#4A2A6E' }, b, FR[f].n);
+    S('text', { x: 200, y: 588, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: '#fff' }, sv, k.n);
   } else {
-    const vmax = Math.max(...rows.map((r) => r[1]), 0), vmin = Math.min(...rows.map((r) => r[1]), 0);
-    const step = niceStep(Math.max(vmax, 1), 5), top = Math.ceil(Math.max(vmax, 1) / step) * step;
-    const x0 = 50, x1 = W - 12, yb = 320, yt = 50, Y = (v) => yb - v / top * (yb - yt);
-    yAxis(sv, x0, x1, Y, top, step, '');
-    const slot = (x1 - x0) / n;
-    rows.forEach((row, i) => {
-      const cx = x0 + slot * (i + 0.5);
-      S('text', { x: cx, y: yb + 20, 'text-anchor': 'middle', 'font-size': n > 6 && W < 600 ? 11 : 13, fill: C.ink }, sv, row[0]);
-    });
-    if (kind === 'bar') rows.forEach((row, i) => {
-      const cx = x0 + slot * (i + 0.5), bw = Math.min(70, slot * 0.6);
-      S('rect', { x: cx - bw / 2, y: Y(row[1]), width: bw, height: yb - Y(row[1]), rx: 4, fill: C.p }, sv);
-      S('text', { x: cx, y: Y(row[1]) - 7, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: C.p }, sv, fmt(row[1]));
-    });
-    else {
-      const pts = rows.map((row, i) => [x0 + slot * (i + 0.5), Y(row[1])]);
-      S('polyline', { points: pts.map((p) => p.join(',')).join(' '), fill: 'none', stroke: C.p, 'stroke-width': 3 }, sv);
-      pts.forEach((p, i) => { S('circle', { cx: p[0], cy: p[1], r: 6, fill: C.y, stroke: C.p, 'stroke-width': 2 }, sv); S('text', { x: p[0], y: p[1] - 12, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: C.p }, sv, fmt(rows[i][1])); });
-      note.textContent = 'Գծային դիագրամը ցույց է տալիս, թե ինչպես է մեծությունը փոխվում ժամանակի ընթացքում։ Եթե կատեգորիաները ժամանակի կետեր չեն (օրինակ՝ մրգեր), գծով միացնելը իմաստ չունի։';
-    }
+    pill(sv, 180, 540, 'Բոլորը պատասխանեցին', '#4A2A6E', '#fff', 15);
   }
-  if (kind === 'pie' && $('note').textContent === '') note.textContent = 'Շրջանային դիագրամը ցույց է տալիս ամբողջի մասերը։ Այն իմաստ ունի, երբ թվերը միասին կազմում են մեկ ամբողջ (օրինակ՝ բոլոր աշակերտները)։';
-  // հաշվարկի աղյուսակ
-  if (kind === 'pie') {
-    $('calcH').textContent = 'Սեկտորների անկյունները';
-    $('calc').innerHTML = '<tr><th>Կատեգորիա</th><th>Մասը</th><th>Անկյուն</th></tr>' + rows.map((r) => `<tr><td>${r[0]}</td><td>${fmt(r[1])}/${fmt(tot)} = ${fmt(r[1] / tot * 100, 1)}%</td><td>${fmt(r[1])} ÷ ${fmt(tot)} × 360° = <b>${fmt(r[1] / tot * 360, 1)}°</b></td></tr>`).join('') + `<tr><td><b>Ընդամենը</b></td><td><b>100%</b></td><td><b>360°</b></td></tr>`;
-  } else {
-    $('calcH').textContent = 'Հաճախություններ';
-    $('calc').innerHTML = '<tr><th>Կատեգորիա</th><th>Թիվ</th><th>Մասը</th></tr>' + rows.map((r) => `<tr><td>${r[0]}</td><td>${fmt(r[1])}</td><td>${fmt(r[1] / tot * 100, 1)}%</td></tr>`).join('') + `<tr><td><b>Ընդամենը</b></td><td><b>${fmt(tot)}</b></td><td><b>100%</b></td></tr>`;
+  // գրատախտակ-դիագրամ
+  S('rect', { x: 380, y: 40, width: 600, height: 540, rx: 16, fill: '#fff', stroke: '#E4D8F3', 'stroke-width': 3, filter: 'url(#sh)' });
+  S('text', { x: 680, y: 74, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, fill: '#4A2A6E' }, sv, 'Մեր սիրելի միրգը');
+  const mx = Math.max(10, ...sv1.counts), top = Math.ceil(mx / 2) * 2, Y = (v) => CB - v / top * 400;
+  if (sv1.mode === 'bar') {
+    for (let v = 0; v <= top; v += 2) { S('line', { x1: 410, x2: 960, y1: Y(v), y2: Y(v), stroke: '#EEE8F5' }); S('text', { x: 402, y: Y(v) + 5, 'text-anchor': 'end', 'font-size': 13, fill: '#5E5470' }, sv, v); }
+    S('line', { x1: 410, x2: 410, y1: Y(0), y2: Y(top), stroke: '#231A2E', 'stroke-width': 2 });
   }
+  S('line', { x1: 410, x2: 960, y1: CB, y2: CB, stroke: '#231A2E', 'stroke-width': 2 });
+  FR.forEach((f, i) => {
+    const x = CX(i), c = sv1.counts[i];
+    if (sv1.mode === 'bar') fruit(sv, f.id, x, CB + 24, .8);
+    S('text', { x, y: sv1.mode === 'bar' ? CB + 60 : CB + 26, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#231A2E' }, sv, f.n);
+    if (sv1.mode === 'pic') { const sz = Math.min(1, 400 / (Math.max(mx, 10) * 34)); for (let j = 0; j < c; j++) fruit(sv, f.id, x, CB - 20 - j * 36 * sz, sz); }
+    else { S('rect', { x: x - 30, y: Y(c), width: 60, height: CB - Y(c), rx: 5, fill: f.c, stroke: '#00000022' }); }
+    S('text', { x, y: sv1.mode === 'pic' ? CB - 34 - c * 36 * Math.min(1, 400 / (Math.max(mx, 10) * 34)) : Y(c) - 8, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 800, fill: '#4A2A6E' }, sv, c);
+  });
+  if (sv1.mode === 'pic') { fruit(sv, 'apple', 420, 100, .6); S('text', { x: 436, y: 105, 'font-size': 13, fill: '#5E5470' }, sv, '= 1 աշակերտ'); }
+  surveyStats();
 }
-load('fruit'); onResize(draw);
+function surveyPanel() {
+  panel.innerHTML = `
+  <div class="box wide"><div class="btns"><button class="btn" id="nx">Հաջորդ աշակերտը ▸</button><button class="btn alt" id="al">Բոլորը ▸▸</button></div><div class="hint" id="qh" style="margin-top:6px"></div></div>
+  <div class="box"><h3>Ինչպես ցույց տալ</h3><div class="seg" id="md"><button data-m="pic" class="on">Պատկերագիր</button><button data-m="bar">Սյունակային</button></div></div>
+  <div class="box"><h3>Հաճախությունների աղյուսակ</h3><table class="t" id="tb"></table></div>`;
+  $('nx').onclick = () => { if (sv1.asked < sv1.queue.length) { sv1.counts[sv1.queue[sv1.asked]]++; sv1.asked++; drawSurvey(); } };
+  $('al').onclick = () => { while (sv1.asked < sv1.queue.length) { sv1.counts[sv1.queue[sv1.asked]]++; sv1.asked++; } drawSurvey(); };
+  document.querySelectorAll('#md button').forEach((b) => b.onclick = () => { sv1.mode = b.dataset.m; document.querySelectorAll('#md button').forEach((x) => x.classList.toggle('on', x === b)); drawSurvey(); });
+  resetBtn(() => { Object.assign(sv1, { asked: 0, counts: [0, 0, 0, 0, 0], mode: 'pic' }); surveyPanel(); drawSurvey(); });
+}
+function surveyStats() {
+  const tot = St.sum(sv1.counts);
+  $('qh').textContent = `Հարցվել է ${sv1.asked} աշակերտ ${sv1.queue.length}-ից։`;
+  $('nx').disabled = $('al').disabled = sv1.asked >= sv1.queue.length;
+  $('tb').innerHTML = '<tr><th>Միրգ</th><th>Գծիկներ</th><th>Թիվ</th></tr>' + FR.map((f, i) => `<tr><td>${f.n}</td><td style="letter-spacing:1px;color:#7553AB">${'<s style="margin-right:6px">||||</s>'.repeat(Math.floor(sv1.counts[i] / 5))}${'|'.repeat(sv1.counts[i] % 5)}</td><td><b>${sv1.counts[i]}</b></td></tr>`).join('') + `<tr><td><b>Ընդամենը</b></td><td></td><td><b>${tot}</b></td></tr>`;
+}
 
+// ---------- շրջանային ----------
+const pie = { counts: [...BASECOUNTS], sel: -1 };
+function drawPie() {
+  sv.innerHTML = ''; defs();
+  if (narrow()) setVB(60, 60, 560, 520, '#F6EBDD'); else setVB(0, 0, 1000, 600, '#F6EBDD');
+  S('rect', { x: 0, y: 0, width: 1000, height: 600, fill: '#F6EBDD' });
+  for (let i = 0; i < 12; i++) S('rect', { x: i * 90, y: 0, width: 45, height: 600, fill: '#F1E2CF' });
+  // սեղան և ափսե
+  S('ellipse', { cx: 340, cy: 330, rx: 250, ry: 250, fill: '#fff', stroke: '#E3D3BE', 'stroke-width': 6, filter: 'url(#sh)' });
+  const tot = St.sum(pie.counts), cx = 340, cy = 330, r = 205;
+  let a = -Math.PI / 2;
+  pie.counts.forEach((c, i) => {
+    if (!tot || !c) return;
+    const ang = c / tot * 2 * Math.PI, a2 = a + ang, mid = a + ang / 2, off = pie.sel === i ? 14 : 0;
+    const ox = off * Math.cos(mid), oy = off * Math.sin(mid);
+    const p1 = [cx + ox + r * Math.cos(a), cy + oy + r * Math.sin(a)], p2 = [cx + ox + r * Math.cos(a2), cy + oy + r * Math.sin(a2)];
+    const d = ang > 2 * Math.PI - 1e-6 ? `M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0` : `M${cx + ox} ${cy + oy} L${p1[0]} ${p1[1]} A${r} ${r} 0 ${ang > Math.PI ? 1 : 0} 1 ${p2[0]} ${p2[1]} Z`;
+    const sl = S('path', { d, fill: FR[i].c, stroke: '#fff', 'stroke-width': 4, style: 'cursor:pointer' });
+    sl.addEventListener('click', () => { pie.sel = pie.sel === i ? -1 : i; drawPie(); pieStats(); });
+    const lx = cx + ox + r * .62 * Math.cos(mid), ly = cy + oy + r * .62 * Math.sin(mid);
+    if (ang > 0.35) { fruit(sv, FR[i].id, lx, ly - 14, .9); S('text', { x: lx, y: ly + 22, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 800, fill: '#fff', stroke: '#00000055', 'stroke-width': 3, 'paint-order': 'stroke' }, sv, fmt(c / tot * 360, 1) + '°'); }
+    a = a2;
+  });
+  // ձախ՝ պատահական «անկյունաչափ» սլաք ընտրված սեկտորի համար
+  if (pie.sel >= 0 && tot) {
+    let st = -Math.PI / 2; for (let i = 0; i < pie.sel; i++) st += pie.counts[i] / tot * 2 * Math.PI;
+    const ang = pie.counts[pie.sel] / tot * 2 * Math.PI, rr = 70;
+    S('path', { d: `M${cx} ${cy} L${cx + rr * Math.cos(st)} ${cy + rr * Math.sin(st)} A${rr} ${rr} 0 ${ang > Math.PI ? 1 : 0} 1 ${cx + rr * Math.cos(st + ang)} ${cy + rr * Math.sin(st + ang)} Z`, fill: '#ffffffaa', stroke: '#231A2E', 'stroke-width': 2, 'pointer-events': 'none' });
+  }
+  // լեգենդ և քանակներ
+  if (!narrow()) FR.forEach((f, i) => {
+    const y = 110 + i * 86, g = S('g', { transform: `translate(640 ${y})` });
+    S('rect', { x: 0, y: -30, width: 320, height: 66, rx: 14, fill: pie.sel === i ? '#F3EEFA' : '#fff', stroke: pie.sel === i ? '#7553AB' : '#E3D3BE', 'stroke-width': 2 }, g);
+    fruit(g, f.id, 34, 2, 1);
+    S('text', { x: 64, y: 8, 'font-size': 17, 'font-weight': 700, fill: '#231A2E' }, g, f.n);
+    const mk = (x, t, fn) => { const b = S('g', { transform: `translate(${x} 2)`, style: 'cursor:pointer' }, g); S('circle', { r: 15, fill: '#fff', stroke: '#8E6BC4', 'stroke-width': 2 }, b); S('text', { y: 7, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, fill: '#4A2A6E' }, b, t); b.addEventListener('click', fn); };
+    mk(200, '−', () => { if (pie.counts[i] > 0) { pie.counts[i]--; drawPie(); pieStats(); } });
+    S('text', { x: 240, y: 9, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 800, fill: '#4A2A6E' }, g, pie.counts[i]);
+    mk(280, '+', () => { if (pie.counts[i] < 30) { pie.counts[i]++; drawPie(); pieStats(); } });
+  });
+}
+function piePanel() {
+  panel.innerHTML = `
+  <div class="box wide"><h3>Սեկտորների անկյունները</h3><table class="t" id="pt"></table></div>
+  <div class="box" id="pnar" style="display:none"><h3>Փոխել թվերը</h3><div id="pst"></div></div>
+  <div class="box"><h3 id="ph">Սեղմեք սեկտորի վրա</h3><div class="calc" id="pc"></div></div>
+  <div class="hint">Ամբողջ շրջանը 360° է։ Յուրաքանչյուր միրգ ստանում է այնքան մաս, որքան աշակերտներ է ընտրել։</div>`;
+  if (narrow()) { $('pnar').style.display = ''; $('pst').innerHTML = FR.map((f, i) => `<div class="step" style="margin:4px 0"><span style="flex:1">${f.n}</span><button data-i="${i}" data-d="-1">−</button><b id="pv${i}"></b><button data-i="${i}" data-d="1">+</button></div>`).join(''); $('pst').querySelectorAll('button').forEach((b) => b.onclick = () => { const i = +b.dataset.i; pie.counts[i] = clamp(pie.counts[i] + +b.dataset.d, 0, 30); drawPie(); pieStats(); }); }
+  resetBtn(() => { pie.counts = [...BASECOUNTS]; pie.sel = -1; piePanel(); drawPie(); });
+  pieStats();
+}
+function pieStats() {
+  const tot = St.sum(pie.counts);
+  $('pt').innerHTML = '<tr><th>Միրգ</th><th>Մասը</th><th>Անկյուն</th></tr>' + FR.map((f, i) => `<tr style="${pie.sel === i ? 'background:#F3EEFA' : ''}"><td>${f.n}</td><td>${pie.counts[i]}/${tot}</td><td><b>${tot ? fmt(pie.counts[i] / tot * 360, 1) : 0}°</b></td></tr>`).join('') + `<tr><td><b>Ընդամենը</b></td><td>${tot}/${tot}</td><td><b>360°</b></td></tr>`;
+  FR.forEach((f, i) => { const e = $('pv' + i); if (e) e.textContent = pie.counts[i]; });
+  if (pie.sel >= 0 && tot) { const c = pie.counts[pie.sel]; $('ph').textContent = FR[pie.sel].n; $('pc').innerHTML = `${c} աշակերտ ${tot}-ից, այսինքն՝ շրջանի ${c}/${tot}-ը։<br>${c} ÷ ${tot} × 360° = <b>${fmt(c / tot * 360, 1)}°</b><br>Տոկոսով՝ ${fmt(c / tot * 100, 1)}%`; }
+  else { $('ph').textContent = 'Սեղմեք սեկտորի վրա'; $('pc').textContent = 'և կտեսնեք, թե ինչպես է հաշվվել նրա անկյունը։'; }
+}
+
+// ---------- գծային ----------
+const MON = ['Մարտ', 'Ապր', 'Մայիս', 'Հունիս', 'Հուլիս', 'Օգոստ', 'Սեպտ'];
+const ln = { v: [6, 13, 18, 23, 27, 26, 21], bars: false };
+const LX = (i) => 140 + i * 125, LY = (t) => 470 - (t + 10) / 45 * 400;
+function drawLine() {
+  sv.innerHTML = ''; defs();
+  if (narrow()) setVB(40, 20, 940, 560, '#CFE6F5'); else setVB(0, 0, 1000, 600, '#CFE6F5');
+  S('rect', { x: 0, y: 0, width: 1000, height: 600, fill: 'url(#sky)' });
+  S('rect', { x: 0, y: 520, width: 1000, height: 80, fill: 'url(#grass)' });
+  // ջերմաչափ ձախում
+  S('rect', { x: 30, y: 60, width: 34, height: 420, rx: 17, fill: '#fff', stroke: '#8C97A5', 'stroke-width': 3 });
+  const cur = ln.v[ln.v.length - 1];
+  S('rect', { x: 40, y: LY(cur), width: 14, height: 470 - LY(cur), rx: 7, fill: '#D2462E' });
+  S('circle', { cx: 47, cy: 492, r: 22, fill: '#D2462E', stroke: '#8C97A5', 'stroke-width': 3 });
+  for (let t = -10; t <= 35; t += 5) { S('line', { x1: 100, x2: 940, y1: LY(t), y2: LY(t), stroke: t === 0 ? '#5E5470' : '#ffffff', 'stroke-width': t === 0 ? 2 : 1.5, opacity: t === 0 ? 1 : .8 }); S('text', { x: 92, y: LY(t) + 5, 'text-anchor': 'end', 'font-size': 14, 'font-weight': 700, fill: '#2B3A55' }, sv, t + '°'); }
+  S('line', { x1: 100, x2: 100, y1: LY(-10), y2: LY(35), stroke: '#2B3A55', 'stroke-width': 2 });
+  if (ln.bars) ln.v.forEach((t, i) => S('rect', { x: LX(i) - 22, y: Math.min(LY(t), LY(0)), width: 44, height: Math.abs(LY(t) - LY(0)), rx: 4, fill: '#8E6BC4', opacity: .45 }));
+  S('polyline', { points: ln.v.map((t, i) => `${LX(i)},${LY(t)}`).join(' '), fill: 'none', stroke: '#4A2A6E', 'stroke-width': 4, 'stroke-linejoin': 'round' });
+  ln.v.forEach((t, i) => {
+    const g = S('g', {});
+    // եղանակի նշան
+    const ic = S('g', { transform: `translate(${LX(i)} 548)` });
+    if (t >= 20) { S('circle', { r: 12, fill: '#FFD95A' }, ic); for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; S('line', { x1: 15 * Math.cos(a), y1: 15 * Math.sin(a), x2: 20 * Math.cos(a), y2: 20 * Math.sin(a), stroke: '#F2B33D', 'stroke-width': 3 }, ic); } }
+    else if (t >= 8) { S('circle', { cx: -6, cy: -2, r: 10, fill: '#FFD95A' }, ic); cloud(ic, 6, 4, .35); }
+    else cloud(ic, 0, 0, .45);
+    S('text', { x: LX(i), y: 590, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#fff' }, sv, MON[i]);
+    const c = S('circle', { cx: LX(i), cy: LY(t), r: 13, fill: '#F2B33D', stroke: '#4A2A6E', 'stroke-width': 3 }, g);
+    S('text', { x: LX(i), y: LY(t) - 20, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: '#231A2E' }, g, t + '°');
+    drag(c, null, (p) => { const nt = clamp(Math.round((470 - p.y) / 400 * 45 - 10), -10, 35); if (nt !== ln.v[i]) { ln.v[i] = nt; drawLine(); } });
+  });
+  lineStats();
+}
+function linePanel() {
+  panel.innerHTML = `
+  <div class="box"><h3>Եղանակային կայան</h3><div class="hint">Քաշեք դեղին կետերը վեր և վար՝ ջերմաստիճանը փոխելու համար։</div><label class="chk"><input type="checkbox" id="lb"> ցույց տալ նաև սյուներով</label></div>
+  <div class="box"><div class="kv" id="lk"></div></div>
+  <div class="box wide"><div class="hint">Գծային դիագրամը ցույց է տալիս, թե ինչպես է մեծությունը <b>փոխվում ժամանակի ընթացքում</b>։ Թեք հատվածը ցույց է տալիս արագ փոփոխություն։</div></div>`;
+  $('lb').onchange = (e) => { ln.bars = e.target.checked; drawLine(); };
+  resetBtn(() => { ln.v = [6, 13, 18, 23, 27, 26, 21]; ln.bars = false; linePanel(); drawLine(); });
+}
+function lineStats() {
+  let up = -1e9, ui = 0, dn = 1e9, di = 0;
+  for (let i = 1; i < ln.v.length; i++) { const d = ln.v[i] - ln.v[i - 1]; if (d > up) { up = d; ui = i; } if (d < dn) { dn = d; di = i; } }
+  const mx = Math.max(...ln.v), mi = ln.v.indexOf(mx);
+  $('lk').innerHTML = `<span>Ամենատաք ամիսը</span><span>${MON[mi]} (${mx}°)</span><span>Ամենաշատ տաքացավ</span><span>${MON[ui - 1]} → ${MON[ui]} (${up > 0 ? '+' : ''}${up}°)</span><span>Ամենաշատ սառեց</span><span>${dn < 0 ? `${MON[di - 1]} → ${MON[di]} (${fmt(dn)}°)` : 'չի սառել'}</span>`;
+}
+
+SCREENS.survey = () => { surveyPanel(); drawSurvey(); };
+SCREENS.pie = () => { piePanel(); drawPie(); };
+SCREENS.line = () => { linePanel(); drawLine(); };
+screens([
+  ['survey', 'Հարցում և սյուներ', '<rect x="6" y="16" width="8" height="12" rx="2" fill="#D9443A"/><rect x="18" y="8" width="8" height="20" rx="2" fill="#F2C230"/><rect x="30" y="12" width="8" height="16" rx="2" fill="#8E5CC4"/>'],
+  ['pie', 'Շրջանային', '<circle cx="22" cy="16" r="12" fill="#D9443A"/><path d="M22 16 V4 A12 12 0 0 1 33 20 z" fill="#F2C230"/><path d="M22 16 L33 20 A12 12 0 0 1 16 27 z" fill="#8DBF3F"/>'],
+  ['line', 'Գծային', '<polyline points="5,25 14,18 23,12 32,8 40,12" fill="none" stroke="#4A2A6E" stroke-width="3"/><circle cx="23" cy="12" r="3" fill="#F2B33D"/>'],
+]);
+}
 </script>
 </body>
 </html>
