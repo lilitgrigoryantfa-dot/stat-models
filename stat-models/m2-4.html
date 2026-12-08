@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.4 · Գումարային հաճախություն</title>
+<meta name="claude:search" content="Սիմուլյացիա 8-րդ դասարանի համար. աշակերտների ճանապարհը դեպի դպրոց, գումարային հաճախության սյուները աճում են մարդկանցով, իսկ սյուների անկյուններից ստացվում է գումարային գիծը, որից կարդում ենք մեդիանն ու քվարտիլները։ Հայերեն ինտերակտիվ մոդել։">
+<link rel="stylesheet" href="assets/sim.css">
+</head>
+<body class="m">
+<div class="bar"><span class="num">2.4</span><h1>Գումարային հաճախություն</h1><span class="gr">8-րդ դասարան</span><a href="index.html">Բոլոր մոդելները →</a></div>
+<div class="app"><div class="scene"><svg id="sv" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"></svg></div><div class="panel" id="panel"></div></div>
+<div class="tabs"></div>
+<script src="assets/sim.js"></script>
+<script>
+{
+const D = {
+  g: { f: [8, 14, 10, 6, 2], w: 10, u: 'րոպե', k: 5, line: true, freq: false, read: null, rx: 25 },
+  d: { f: [3, 7, 9, 6, 3, 2], vals: [0, 1, 2, 3, 4, 5], u: 'գիրք', k: 6, freq: true },
+};
+const cum = (f) => { let s = 0; return f.map((v) => (s += v)); };
+function patterns() {
+  const d = sv.querySelector('defs');
+  const mk = (id, body, bg) => { const p = S('pattern', { id, width: 18, height: 22, patternUnits: 'userSpaceOnUse' }, d); S('rect', { width: 18, height: 22, fill: bg }, p); S('circle', { cx: 9, cy: 6, r: 4, fill: body }, p); S('path', { d: 'M3 20 q0 -9 6 -9 q6 0 6 9 z', fill: body }, p); };
+  mk('pOld', '#B9A5D6', '#E9E1F4'); mk('pNew', '#fff', '#7553AB'); mk('pFreq', '#8A5A00', '#F2B33D');
+}
+function morning(x0) {
+  S('rect', { x: 0, y: 0, width: 1000, height: 600, fill: 'url(#sky)' });
+  cloud(sv, 120, 70, .8);
+  S('rect', { x: 0, y: 520, width: 1000, height: 80, fill: '#9AA3AE' });
+  // դպրոց
+  S('rect', { x: 20, y: 220, width: 240, height: 300, fill: '#E8D3B4', stroke: '#B8955A', 'stroke-width': 3 });
+  S('path', { d: 'M10 225 L140 160 L270 225 z', fill: '#B5472F' });
+  S('circle', { cx: 140, cy: 260, r: 30, fill: '#fff', stroke: '#4A2A6E', 'stroke-width': 4 });
+  S('line', { x1: 140, y1: 260, x2: 140, y2: 238, stroke: '#231A2E', 'stroke-width': 3 }); S('line', { x1: 140, y1: 260, x2: 154, y2: 266, stroke: '#231A2E', 'stroke-width': 3 });
+  S('text', { x: 140, y: 312, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#4A2A6E' }, sv, 'ԴՊՐՈՑ');
+  for (let i = 0; i < 4; i++) S('rect', { x: 40 + i * 55, y: 340, width: 36, height: 40, fill: '#9ED3F5', stroke: '#fff', 'stroke-width': 3 });
+  S('rect', { x: 115, y: 430, width: 50, height: 90, fill: '#8B5A30' });
+  [0, 1, 2].forEach((i) => person(sv, 210 + i * 34, 540, 70, KIDS[i + 2]));
+}
+// ---------- խմբավորված ----------
+function drawG() {
+  sv.innerHTML = ''; defs(); patterns();
+  if (narrow()) setVB(300, 20, 700, 570, '#CFE6F5'); else setVB(0, 0, 1000, 600, '#CFE6F5');
+  morning();
+  const s = D.g, cf = cum(s.f), n = cf[cf.length - 1] || 1, k = s.k;
+  const x0 = 370, x1 = 960, yb = 470, yt = 60;
+  S('rect', { x: x0 - 60, y: yt - 40, width: x1 - x0 + 90, height: yb - yt + 110, rx: 16, fill: '#fff', opacity: .96, filter: 'url(#sh)' });
+  const step = niceStep(n, 6), top = Math.ceil(n / step) * step, Y = (v) => yb - v / top * (yb - yt);
+  for (let v = 0; v <= top; v += step) { S('line', { x1: x0, x2: x1, y1: Y(v), y2: Y(v), stroke: '#EEE8F5' }); S('text', { x: x0 - 8, y: Y(v) + 5, 'text-anchor': 'end', 'font-size': 13, fill: '#5E5470' }, sv, v); }
+  S('text', { x: x0 - 40, y: yt - 16, 'font-size': 13, 'font-weight': 700, fill: '#7553AB' }, sv, 'աշակերտներ (գումարային)');
+  const a = 0, b = s.w * s.f.length, X = (v) => x0 + 8 + (v - a) / (b - a) * (x1 - x0 - 16);
+  for (let i = 0; i <= s.f.length; i++) S('text', { x: X(i * s.w), y: yb + 20, 'text-anchor': 'middle', 'font-size': 13, fill: '#5E5470' }, sv, i * s.w);
+  S('text', { x: (x0 + x1) / 2, y: yb + 44, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#4A2A6E' }, sv, 'ճանապարհի տևողությունը (' + s.u + ')');
+  for (let i = 0; i < k; i++) {
+    const xa = X(i * s.w) + 2, xb = X((i + 1) * s.w) - 2, prev = i ? cf[i - 1] : 0;
+    S('rect', { x: xa, y: Y(prev), width: xb - xa, height: yb - Y(prev), fill: 'url(#pOld)', stroke: '#B9A5D6' });
+    S('rect', { x: xa, y: Y(cf[i]), width: xb - xa, height: Y(prev) - Y(cf[i]), fill: 'url(#pNew)', stroke: '#4A2A6E', 'stroke-width': 1.5 });
+    S('text', { x: (xa + xb) / 2, y: Y(cf[i]) - 8, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: '#4A2A6E' }, sv, cf[i]);
+    if (s.freq) { S('rect', { x: (xa + xb) / 2 - 12, y: Y(s.f[i]), width: 24, height: yb - Y(s.f[i]), fill: 'url(#pFreq)', stroke: '#8A5A00' }); }
+  }
+  S('line', { x1: x0, x2: x1, y1: yb, y2: yb, stroke: '#231A2E', 'stroke-width': 2 }); S('line', { x1: x0, x2: x0, y1: yb, y2: yt, stroke: '#231A2E', 'stroke-width': 2 });
+  if (s.line && k > 0) {
+    const pts = [[X(0), Y(0)], ...cf.slice(0, k).map((c, i) => [X((i + 1) * s.w), Y(c)])];
+    S('polyline', { points: pts.map((p) => p.join(',')).join(' '), fill: 'none', stroke: '#D2462E', 'stroke-width': 4 });
+    pts.forEach((p) => S('circle', { cx: p[0], cy: p[1], r: 6, fill: '#F2B33D', stroke: '#D2462E', 'stroke-width': 2.5 }));
+  }
+  // կարդալ գծից
+  const full = k === s.f.length && s.line;
+  if (full) {
+    const inv = (c) => { let pv = 0; for (let i = 0; i < cf.length; i++) { if (c <= cf[i] + 1e-9) return i * s.w + (s.f[i] ? (c - pv) / s.f[i] : 0) * s.w; pv = cf[i]; } return b; };
+    const fwd = (x) => { const i = Math.min(Math.floor(x / s.w), cf.length - 1), pv = i ? cf[i - 1] : 0; return pv + (x - i * s.w) / s.w * s.f[i]; };
+    let xv, cv;
+    if (s.read) { cv = n * { q1: .25, me: .5, q3: .75 }[s.read]; xv = inv(cv); } else { xv = s.rx; cv = fwd(xv); }
+    S('path', { d: `M${x0} ${Y(cv)} H${X(xv)} V${yb}`, fill: 'none', stroke: '#1F7A4D', 'stroke-width': 2.5, 'stroke-dasharray': '7 5' });
+    S('circle', { cx: X(xv), cy: Y(cv), r: 7, fill: '#1F7A4D' });
+    const h = S('g', { transform: `translate(${X(xv)} ${yb + 2})` });
+    S('path', { d: 'M0 0 l-13 22 h26 z', fill: '#1F7A4D' }, h);
+    drag(h, () => { s.read = null; }, (p) => { s.rx = clamp(Math.round((p.x - x0 - 8) / (x1 - x0 - 16) * b * 2) / 2, 0, b); drawG(); });
+    pill(sv, X(xv), Y(cv) - 26, s.read ? `${{ q1: 'Q₁', me: 'մեդիան', q3: 'Q₃' }[s.read]} ≈ ${fmt(xv, 1)}` : `≈ ${fmt(cv, 1)} աշակ.`, '#1F7A4D', '#fff', 14);
+    $('rd').innerHTML = s.read ? `${{ q1: 'n/4', me: 'n/2', q3: '3n/4' }[s.read]} = ${fmt(cv, 1)}. ուղղահայաց առանցքից գնում ենք մինչև գիծը և իջնում. <b>${fmt(xv, 1)} ${s.u}</b>` : `Մինչև ${fmt(xv, 1)} ${s.u}՝ մոտ <b>${fmt(cv, 1)}</b> աշակերտ (${fmt(cv / n * 100, 0)}%)։ Քաշեք կանաչ սլաքը։`;
+  } else $('rd').textContent = 'Ցույց տվեք բոլոր սյուները և գիծը, որ կարողանաք կարդալ։';
+  $('kv').textContent = `${k} / ${s.f.length}`;
+  tableUI('g');
+}
+function panelG() {
+  const s = D.g;
+  panel.innerHTML = `
+  <div class="box wide"><h3>Սյուները մեկ առ մեկ</h3><label class="sl"><input type="range" id="k" min="0" max="${s.f.length}" value="${s.k}"><b id="kv"></b></label>
+  <label class="chk"><input type="checkbox" id="cl" ${s.line ? 'checked' : ''}> գումարային գիծը</label><label class="chk"><input type="checkbox" id="cf" ${s.freq ? 'checked' : ''}> սովորական հաճախությունները</label>
+  <div class="hint">Բաց մանուշակագույնը՝ նախորդ սյունը, մուգը՝ նոր ավելացածները։</div></div>
+  <div class="box"><h3>Կարդում ենք գծից</h3><div class="btns"><button class="btn alt" data-r="q1">Q₁</button><button class="btn alt" data-r="me">Մեդիան</button><button class="btn alt" data-r="q3">Q₃</button></div><div class="calc" id="rd" style="margin-top:6px"></div></div>
+  <div class="box"><h3>Աղյուսակ</h3><table class="t" id="tb"></table></div>`;
+  $('k').oninput = () => { s.k = +$('k').value; drawG(); };
+  $('cl').onchange = (e) => { s.line = e.target.checked; drawG(); };
+  $('cf').onchange = (e) => { s.freq = e.target.checked; drawG(); };
+  panel.querySelectorAll('[data-r]').forEach((b) => b.onclick = () => { s.read = b.dataset.r; drawG(); });
+  resetBtn(() => { Object.assign(D.g, { f: [8, 14, 10, 6, 2], k: 5, line: true, freq: false, read: null, rx: 25 }); panelG(); drawG(); });
+}
+function tableUI(kind) {
+  const s = D[kind], cf = cum(s.f), L = kind === 'g' ? s.f.map((_, i) => `${i * s.w}–${(i + 1) * s.w}`) : s.vals.map(String);
+  const tb = $('tb'); if (tb.dataset.k === kind + s.f.length && document.activeElement && tb.contains(document.activeElement)) { tb.querySelectorAll('td.c').forEach((td, i) => td.textContent = cf[i]); return; }
+  tb.dataset.k = kind + s.f.length;
+  tb.innerHTML = `<tr><th>${kind === 'g' ? 'Միջակայք' : 'Արժեք'}</th><th>Հաճախ.</th><th>Գումար.</th></tr>` + L.map((l, i) => `<tr><td>${l}</td><td><input type="number" min="0" max="40" value="${s.f[i]}" data-i="${i}" style="width:58px;padding:3px;border:2px solid #E4D8F3;border-radius:6px"></td><td class="c"><b>${cf[i]}</b></td></tr>`).join('');
+  tb.querySelectorAll('input').forEach((inp) => inp.oninput = () => { s.f[+inp.dataset.i] = clamp(parseInt(inp.value) || 0, 0, 40); (kind === 'g' ? drawG : drawD)(); });
+}
+// ---------- ընդհատ ----------
+function drawD() {
+  sv.innerHTML = ''; defs(); patterns();
+  if (narrow()) setVB(300, 20, 700, 570, '#CFE6F5'); else setVB(0, 0, 1000, 600, '#CFE6F5');
+  morning();
+  const s = D.d, cf = cum(s.f), n = cf[cf.length - 1] || 1;
+  const x0 = 370, x1 = 960, yb = 470, yt = 60;
+  S('rect', { x: x0 - 60, y: yt - 40, width: x1 - x0 + 90, height: yb - yt + 110, rx: 16, fill: '#fff', opacity: .96, filter: 'url(#sh)' });
+  const step = niceStep(n, 6), top = Math.ceil(n / step) * step, Y = (v) => yb - v / top * (yb - yt);
+  for (let v = 0; v <= top; v += step) { S('line', { x1: x0, x2: x1, y1: Y(v), y2: Y(v), stroke: '#EEE8F5' }); S('text', { x: x0 - 8, y: Y(v) + 5, 'text-anchor': 'end', 'font-size': 13, fill: '#5E5470' }, sv, v); }
+  const slot = (x1 - x0) / s.vals.length;
+  s.vals.forEach((v, i) => {
+    const cx = x0 + slot * (i + .5), bw = Math.min(40, slot * .36);
+    if (i < s.k) {
+      const prev = i ? cf[i - 1] : 0;
+      S('rect', { x: cx + 2, y: Y(prev), width: bw, height: yb - Y(prev), fill: 'url(#pOld)', stroke: '#B9A5D6' });
+      S('rect', { x: cx + 2, y: Y(cf[i]), width: bw, height: Y(prev) - Y(cf[i]), fill: 'url(#pNew)', stroke: '#4A2A6E' });
+      S('text', { x: cx + 2 + bw / 2, y: Y(cf[i]) - 7, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#4A2A6E' }, sv, cf[i]);
+    }
+    if (s.freq) { S('rect', { x: cx - 2 - bw, y: Y(s.f[i]), width: bw, height: yb - Y(s.f[i]), fill: 'url(#pFreq)', stroke: '#8A5A00' }); S('text', { x: cx - 2 - bw / 2, y: Y(s.f[i]) - 7, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: '#8A5A00' }, sv, s.f[i]); }
+    S('text', { x: cx, y: yb + 22, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 800, fill: '#231A2E' }, sv, v);
+  });
+  S('line', { x1: x0, x2: x1, y1: yb, y2: yb, stroke: '#231A2E', 'stroke-width': 2 }); S('line', { x1: x0, x2: x0, y1: yb, y2: yt, stroke: '#231A2E', 'stroke-width': 2 });
+  S('text', { x: (x0 + x1) / 2, y: yb + 46, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#4A2A6E' }, sv, 'մեկ ամսում կարդացած գրքերի թիվը');
+  $('kv').textContent = `${s.k} / ${s.f.length}`;
+  const c3 = cf[3] - cf[2], ge3 = n - cf[2];
+  $('q').innerHTML = `Ճիշտ 3 գիրք՝ ${cf[3]} − ${cf[2]} = <b>${c3}</b><br>Առնվազն 3 գիրք՝ ${n} − ${cf[2]} = <b>${ge3}</b><br>Առավելագույնը 2 գիրք՝ <b>${cf[2]}</b>`;
+  tableUI('d');
+}
+function panelD() {
+  const s = D.d;
+  panel.innerHTML = `
+  <div class="box wide"><h3>Սյուները մեկ առ մեկ</h3><label class="sl"><input type="range" id="k" min="0" max="${s.f.length}" value="${s.k}"><b id="kv"></b></label><label class="chk"><input type="checkbox" id="cf" ${s.freq ? 'checked' : ''}> սովորական հաճախությունները (դեղին)</label></div>
+  <div class="box"><h3>Սյուներից</h3><div class="calc" id="q" style="color:#231A2E"></div></div>
+  <div class="box"><h3>Աղյուսակ</h3><table class="t" id="tb"></table></div>
+  <div class="hint">Ընդհատ արժեքների դեպքում (գրքերի, երեխաների թիվ) գիծ չենք գծում. 2,5 գիրք չի լինում։</div>`;
+  $('k').oninput = () => { s.k = +$('k').value; drawD(); };
+  $('cf').onchange = (e) => { s.freq = e.target.checked; drawD(); };
+  resetBtn(() => { Object.assign(D.d, { f: [3, 7, 9, 6, 3, 2], k: 6, freq: true }); panelD(); drawD(); });
+}
+SCREENS.g = () => { panelG(); drawG(); };
+SCREENS.d = () => { panelD(); drawD(); };
+screens([
+  ['g', 'Խմբավորված տվյալներ', '<rect x="5" y="20" width="8" height="8" fill="#7553AB"/><rect x="14" y="12" width="8" height="16" fill="#7553AB"/><rect x="23" y="7" width="8" height="21" fill="#7553AB"/><polyline points="5,28 13,20 22,12 31,7 40,5" fill="none" stroke="#D2462E" stroke-width="2.5"/>'],
+  ['d', 'Ընդհատ արժեքներ', '<rect x="6" y="20" width="5" height="8" fill="#F2B33D"/><rect x="12" y="18" width="5" height="10" fill="#7553AB"/><rect x="20" y="14" width="5" height="14" fill="#F2B33D"/><rect x="26" y="8" width="5" height="20" fill="#7553AB"/>'],
+]);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.2 · Կենդանի տուփ-բեղ</title>
+<meta name="claude:search" content="Սիմուլյացիա 8-րդ դասարանի համար. աշակերտները շարվում են ըստ հասակի, գտնում ենք մեդիանը և քվարտիլները, և նրանցից կառուցվում է տուփ-բեղ դիագրամ։ Երկրորդ էկրանում համեմատում ենք երկու դասարանի տուփ-բեղ դիագրամները։ Հայերեն ինտերակտիվ մոդել։">
+<link rel="stylesheet" href="assets/sim.css">
+<style>.kid { transition: transform .9s cubic-bezier(.4,1.2,.5,1); }</style>
+</head>
+<body class="m">
+<div class="bar"><span class="num">3.2</span><h1>Կենդանի տուփ-բեղ</h1><span class="gr">8-րդ դասարան ★</span><a href="index.html">Բոլոր մոդելները →</a></div>
+<div class="app"><div class="scene"><svg id="sv" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"></svg></div><div class="panel" id="panel"></div></div>
+<div class="tabs"></div>
+<script src="assets/sim.js"></script>
+<script>
+{
+const L = { h: [152, 168, 147, 160, 171, 155, 163, 149, 158, 174, 161], step: 0 };
+const STAGE = 330, AX = 470, HX = (v) => 110 + (v - 140) / 40 * 800;
+let kidEls = [];
+function order() { const idx = L.h.map((_, i) => i); if (L.step >= 1) idx.sort((a, b) => L.h[a] - L.h[b] || a - b); return idx; }
+function slotX(j, n) { return 90 + (820 / n) * (j + .5); }
+function drawLine() {
+  sv.innerHTML = ''; defs(); kidEls = [];
+  if (narrow()) setVB(40, 40, 940, 560, '#2B1F44'); else setVB(0, 0, 1000, 600, '#2B1F44');
+  S('rect', { x: 0, y: 0, width: 1000, height: 600, fill: '#2E2447' });
+  // բեմ և լույսեր
+  for (let i = 0; i < 5; i++) S('path', { d: `M${120 + i * 190} 0 L${60 + i * 190} ${STAGE} H${180 + i * 190} z`, fill: '#ffffff0d' });
+  S('rect', { x: 40, y: STAGE, width: 920, height: 26, rx: 6, fill: '#8B5A30' });
+  S('rect', { x: 40, y: STAGE + 26, width: 920, height: 244, fill: '#F4EEE4' });
+  // հասակի սանդղակ ձախում
+  for (let v = 140; v <= 180; v += 10) { const y = STAGE - v * 1.25 + 0; S('line', { x1: 40, x2: 960, y1: y, y2: y, stroke: '#ffffff18', 'stroke-dasharray': '4 6' }); S('text', { x: 36, y: y + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#B9A5D6' }, sv, v); }
+  const n = L.h.length, ord = order(), s = St.sorted(L.h), [q1, q2, q3] = St.quartiles(s);
+  const half = Math.floor(n / 2);
+  // երեխաներ
+  const lay = S('g', {});
+  L.h.forEach((h, i) => {
+    const g = S('g', { class: 'kid' }, lay);
+    person(g, 0, 0, h * 1.25, KIDS[i % 8], { shirt: KIDS[i % 8].shirt });
+    S('text', { x: 0, y: 20, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: '#fff' }, g, h);
+    kidEls[i] = g;
+  });
+  ord.forEach((i, j) => { kidEls[i].style.transform = `translate(${slotX(j, n)}px, ${STAGE}px)`; });
+  // մեդիան և քվարտիլներ
+  const mark = (pos, txt, col) => { const x = Number.isInteger(pos) ? slotX(pos, n) : (slotX(Math.floor(pos), n) + slotX(Math.ceil(pos), n)) / 2; S('line', { x1: x, x2: x, y1: 70, y2: STAGE + 26, stroke: col, 'stroke-width': 3, 'stroke-dasharray': '8 6' }); pill(sv, x, 56, txt, col, col === '#F2B33D' ? '#231A2E' : '#fff', 14); };
+  if (L.step >= 2) mark((n - 1) / 2, 'մեդիան ' + fmt(q2), '#F2B33D');
+  if (L.step >= 3) { mark((half - 1) / 2, 'Q₁ ' + fmt(q1), '#8E6BC4'); mark(n - 1 - (half - 1) / 2, 'Q₃ ' + fmt(q3), '#8E6BC4'); }
+  // թվային առանցք և տուփ-բեղ
+  S('line', { x1: HX(140), x2: HX(180), y1: AX + 40, y2: AX + 40, stroke: '#231A2E', 'stroke-width': 2 });
+  for (let v = 140; v <= 180; v += 5) { S('line', { x1: HX(v), x2: HX(v), y1: AX + 34, y2: AX + 46, stroke: '#231A2E', 'stroke-width': 1.5 }); S('text', { x: HX(v), y: AX + 64, 'text-anchor': 'middle', 'font-size': 13, fill: '#5E5470' }, sv, v); }
+  S('text', { x: HX(180) + 14, y: AX + 45, 'font-size': 13, fill: '#5E5470' }, sv, 'սմ');
+  if (L.step >= 4) {
+    ord.forEach((i, j) => S('line', { x1: slotX(j, n), x2: HX(L.h[i]), y1: STAGE + 34, y2: AX + 36, stroke: '#8E6BC466', 'stroke-width': 1.5 }));
+    L.h.forEach((h) => S('circle', { cx: HX(h), cy: AX + 40, r: 5, fill: '#D2462E' }));
+    const y = AX - 6;
+    S('line', { x1: HX(s[0]), x2: HX(q1), y1: y, y2: y, stroke: '#231A2E', 'stroke-width': 3 }); S('line', { x1: HX(q3), x2: HX(s[n - 1]), y1: y, y2: y, stroke: '#231A2E', 'stroke-width': 3 });
+    [s[0], s[n - 1]].forEach((v) => S('line', { x1: HX(v), x2: HX(v), y1: y - 12, y2: y + 12, stroke: '#231A2E', 'stroke-width': 3 }));
+    S('rect', { x: HX(q1), y: y - 20, width: HX(q3) - HX(q1), height: 40, fill: '#E4D8F3', stroke: '#231A2E', 'stroke-width': 3 });
+    S('line', { x1: HX(q2), x2: HX(q2), y1: y - 20, y2: y + 20, stroke: '#F2B33D', 'stroke-width': 5 });
+  }
+  lineStats();
+}
+const STEPS = ['Աշակերտները կանգնած են պատահական կարգով։', 'Աշակերտները շարվեցին ըստ հասակի։', 'Մեջտեղում կանգնածը մեդիանն է։', 'Ձախ և աջ կեսերի մեջտեղները Q₁-ն ու Q₃-ն են։', 'Տուփ-բեղ դիագրամ. ամեն մասում աշակերտների մոտ քառորդն է։'];
+const BTN = ['Կարգավորել ըստ հասակի', 'Գտնել մեդիանը', 'Գտնել Q₁ և Q₃', 'Կառուցել տուփ-բեղ', ''];
+function linePanel() {
+  panel.innerHTML = `
+  <div class="box wide"><h3 id="sh"></h3><div class="hint" id="st"></div><div class="btns" style="margin-top:8px"><button class="btn" id="nx"></button></div></div>
+  <div class="box"><h3>Աշակերտների թիվը</h3><div class="step"><button id="m">−</button><b id="nv"></b><button id="p">+</button></div><div class="btns" style="margin-top:8px"><button class="btn alt" id="rn">Նոր դասարան</button></div></div>
+  <div class="box"><div class="kv" id="kv"></div></div>`;
+  $('nx').onclick = () => { if (L.step < 4) { L.step++; drawLine(); } };
+  $('m').onclick = () => { if (L.h.length > 5) { L.h.pop(); L.step = 0; drawLine(); } };
+  $('p').onclick = () => { if (L.h.length < 15) { L.h.push(145 + Math.floor(Math.random() * 30)); L.step = 0; drawLine(); } };
+  $('rn').onclick = () => { L.h = L.h.map(() => 142 + Math.floor(Math.random() * 34)); L.step = 0; drawLine(); };
+  resetBtn(() => { L.h = [152, 168, 147, 160, 171, 155, 163, 149, 158, 174, 161]; L.step = 0; linePanel(); drawLine(); });
+}
+function lineStats() {
+  $('sh').textContent = `Քայլ ${L.step + 1} / 5`; $('st').textContent = STEPS[L.step];
+  $('nx').textContent = BTN[L.step] || 'Պատրաստ է'; $('nx').disabled = L.step >= 4; $('nv').textContent = L.h.length;
+  const s = St.sorted(L.h), [q1, q2, q3] = St.quartiles(s);
+  $('kv').innerHTML = L.step >= 3 ? `<span>Ամենացածր</span><span>${s[0]}</span><span>Q₁</span><span>${fmt(q1)}</span><span>Մեդիան</span><span>${fmt(q2)}</span><span>Q₃</span><span>${fmt(q3)}</span><span>Ամենաբարձր</span><span>${s[s.length - 1]}</span><span>Միջքվարտ. լայնք</span><span>${fmt(q3 - q1)}</span>` : `<span>Կարգավորված</span><span>${L.step >= 1 ? 'այո' : 'ոչ'}</span>`;
+}
+
+// ---------- երկու դասարան ----------
+const C2 = { a: '35 48 52 54 56 58 60 62 62 64 66 68 69 71 74 78 85', b: '20 31 40 44 46 52 58 63 65 67 70 74 79 81 86 92 98', na: 'Ա դասարան', nb: 'Բ դասարան', dots: true };
+const parse = (t) => t.replace(/(\d),(\d)/g, '$1.$2').split(/[\s;,]+/).map(Number).filter((x) => Number.isFinite(x));
+function drawTwo() {
+  sv.innerHTML = ''; defs();
+  if (narrow()) setVB(0, 40, 1000, 540, '#2B1F44'); else setVB(0, 0, 1000, 600, '#2B1F44');
+  S('rect', { x: 0, y: 0, width: 1000, height: 600, fill: '#2E2447' });
+  S('rect', { x: 30, y: 60, width: 940, height: 500, rx: 20, fill: '#fff' });
+  const G = [[C2.na, parse(C2.a), '#E4D8F3', '#7553AB'], [C2.nb, parse(C2.b), '#FCE9C2', '#B07A00']].filter((g) => g[1].length >= 2);
+  if (!G.length) return;
+  const all = G.flatMap((g) => g[1]), lo0 = Math.min(...all), hi0 = Math.max(...all), st = niceStep(hi0 - lo0 || 1, 10), lo = Math.floor(lo0 / st) * st, hi = Math.ceil(hi0 / st) * st;
+  const X = (v) => 160 + (v - lo) / (hi - lo || 1) * 760;
+  const ay = 500;
+  S('line', { x1: X(lo), x2: X(hi), y1: ay, y2: ay, stroke: '#231A2E', 'stroke-width': 2 });
+  for (let v = lo; v <= hi + 1e-9; v += st) { S('line', { x1: X(v), x2: X(v), y1: ay - 6, y2: ay + 6, stroke: '#231A2E', 'stroke-width': 1.5 }); S('text', { x: X(v), y: ay + 24, 'text-anchor': 'middle', 'font-size': 14, fill: '#5E5470' }, sv, fmt(v)); S('line', { x1: X(v), x2: X(v), y1: 90, y2: ay, stroke: '#F1ECF7' }); }
+  G.forEach(([nm, a, fill, col], gi) => {
+    const y = 180 + gi * 170, s = St.sorted(a), [q1, q2, q3] = St.quartiles(s), mn = s[0], mx = s[s.length - 1];
+    S('text', { x: 60, y: y - 52, 'font-size': 16, 'font-weight': 800, fill: col }, sv, nm);
+    S('line', { x1: X(mn), x2: X(q1), y1: y, y2: y, stroke: '#231A2E', 'stroke-width': 3 }); S('line', { x1: X(q3), x2: X(mx), y1: y, y2: y, stroke: '#231A2E', 'stroke-width': 3 });
+    [mn, mx].forEach((v) => S('line', { x1: X(v), x2: X(v), y1: y - 14, y2: y + 14, stroke: '#231A2E', 'stroke-width': 3 }));
+    S('rect', { x: X(q1), y: y - 26, width: Math.max(2, X(q3) - X(q1)), height: 52, fill, stroke: '#231A2E', 'stroke-width': 3 });
+    S('line', { x1: X(q2), x2: X(q2), y1: y - 26, y2: y + 26, stroke: col, 'stroke-width': 5 });
+    [[mn, 0], [q1, 1], [q2, 0], [q3, 1], [mx, 0]].forEach(([v, up]) => S('text', { x: X(v), y: up ? y - 34 : y + 46, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#4A2A6E' }, sv, fmt(v)));
+    if (C2.dots) { const c = {}; s.forEach((v) => { const k = c[v] || 0; c[v] = k + 1; S('circle', { cx: X(v), cy: y + 70 + k * 9, r: 4.5, fill: col, opacity: .8 }); }); }
+  });
+  twoStats(G);
+}
+function twoPanel() {
+  panel.innerHTML = `
+  <div class="box wide"><h3>Տվյալներ</h3><input type="text" id="na" value="${esc(C2.na)}"><input type="text" id="ta" value="${esc(C2.a)}" style="margin-top:4px"><input type="text" id="nb" value="${esc(C2.nb)}" style="margin-top:10px"><input type="text" id="tb2" value="${esc(C2.b)}" style="margin-top:4px">
+  <label class="chk"><input type="checkbox" id="dt" ${C2.dots ? 'checked' : ''}> ցույց տալ կետերը</label></div>
+  <div class="box wide"><table class="t" id="tt"></table></div>`;
+  [['na', 'na'], ['ta', 'a'], ['nb', 'nb'], ['tb2', 'b']].forEach(([id, k]) => $(id).oninput = () => { C2[k] = $(id).value; drawTwo(); });
+  $('dt').onchange = (e) => { C2.dots = e.target.checked; drawTwo(); };
+  resetBtn(() => { Object.assign(C2, { a: '35 48 52 54 56 58 60 62 62 64 66 68 69 71 74 78 85', b: '20 31 40 44 46 52 58 63 65 67 70 74 79 81 86 92 98', na: 'Ա դասարան', nb: 'Բ դասարան', dots: true }); twoPanel(); drawTwo(); });
+}
+function twoStats(G) {
+  const rows = G.map(([nm, a]) => { const s = St.sorted(a), [q1, q2, q3] = St.quartiles(s); return [nm, s.length, s[0], q1, q2, q3, s[s.length - 1], q3 - q1]; });
+  const L2 = ['Արժեքներ', 'Ամենափոքր', 'Q₁', 'Մեդիան', 'Q₃', 'Ամենամեծ', 'Միջքվարտ. լայնք'];
+  $('tt').innerHTML = '<tr><th></th>' + rows.map((r) => `<th>${esc(r[0])}</th>`).join('') + '</tr>' + L2.map((l, i) => `<tr><td>${l}</td>${rows.map((r) => `<td><b>${fmt(r[i + 1])}</b></td>`).join('')}</tr>`).join('');
+}
+SCREENS.line = () => { linePanel(); drawLine(); };
+SCREENS.two = () => { twoPanel(); drawTwo(); };
+screens([
+  ['line', 'Շարվենք ըստ հասակի', '<rect x="6" y="16" width="5" height="12" fill="#7553AB"/><rect x="14" y="12" width="5" height="16" fill="#F2B33D"/><rect x="22" y="9" width="5" height="19" fill="#7553AB"/><rect x="30" y="5" width="5" height="23" fill="#7553AB"/>'],
+  ['two', 'Երկու դասարան', '<line x1="4" y1="10" x2="40" y2="10" stroke="#231A2E"/><rect x="14" y="5" width="14" height="10" fill="#E4D8F3" stroke="#231A2E"/><line x1="4" y1="24" x2="40" y2="24" stroke="#231A2E"/><rect x="10" y="19" width="20" height="10" fill="#FCE9C2" stroke="#231A2E"/>'],
+]);
+}
+</script>
+</body>
+</html>

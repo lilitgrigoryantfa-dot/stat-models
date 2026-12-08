@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1 · Ո՞վ է ավելի կայուն. ցրվածություն</title>
+<meta name="claude:search" content="Սիմուլյացիա 8-9-րդ դասարանների համար. երկու բասկետբոլիստի միավորները խաղերում ներկայացված են գնդակներով թվային առանցքի վրա, և համեմատում ենք նրանց լայնքը, քվարտիլները, միջքվարտիլային լայնքը և միջին քառակուսային շեղումը։ Հայերեն ինտերակտիվ մոդել։">
+<link rel="stylesheet" href="assets/sim.css">
+</head>
+<body class="m">
+<div class="bar"><span class="num">3.1</span><h1>Ո՞վ է ավելի կայուն. ցրվածություն</h1><span class="gr">8-րդ և 9-րդ դասարաններ</span><a href="index.html">Բոլոր մոդելները →</a></div>
+<div class="app"><div class="scene"><svg id="sv" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet"></svg></div><div class="panel" id="panel"></div></div>
+<div class="tabs"></div>
+<script src="assets/sim.js"></script>
+<script>
+{
+const START = { A: [14, 15, 16, 16, 17, 18, 18, 20], B: [6, 9, 12, 16, 18, 22, 25, 28] };
+const P = { A: { n: 'Արամ', k: KIDS[5], c: '#F28C28', v: [...START.A] }, B: { n: 'Տիգրան', k: KIDS[7], c: '#3B6FB6', v: [...START.B] } };
+const ov = { range: true, box: true, sd: false, sel: 'A' };
+const X = (v) => 150 + v / 32 * 800, Xinv = (x) => (x - 150) / 800 * 32;
+const ROWY = { A: 215, B: 445 };
+function ball(g, x, y, col, r = 12) {
+  const G = S('g', { transform: `translate(${x} ${y})` }, g);
+  S('circle', { r, fill: col, stroke: '#00000055', 'stroke-width': 1.5 }, G);
+  S('path', { d: `M${-r} 0 H${r} M0 ${-r} V${r}`, stroke: '#00000066', 'stroke-width': 1.3 }, G);
+  S('path', { d: `M${-r * .7} ${-r * .7} Q0 0 ${-r * .7} ${r * .7} M${r * .7} ${-r * .7} Q0 0 ${r * .7} ${r * .7}`, stroke: '#00000066', 'stroke-width': 1.3, fill: 'none' }, G);
+  return G;
+}
+function draw() {
+  sv.innerHTML = ''; defs();
+  if (narrow()) setVB(120, 40, 860, 560, '#3A2A1E'); else setVB(0, 0, 1000, 600, '#3A2A1E');
+  // սպորտդահլիճ
+  S('rect', { x: 0, y: 0, width: 1000, height: 600, fill: '#E2B477' });
+  for (let i = 0; i < 25; i++) S('rect', { x: i * 42, y: 0, width: 2, height: 600, fill: '#C9985A' });
+  S('rect', { x: 0, y: 0, width: 1000, height: 70, fill: '#2B1F44' });
+  S('rect', { x: 380, y: 10, width: 240, height: 50, rx: 8, fill: '#111' });
+  S('text', { x: 440, y: 44, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 800, fill: '#F28C28' }, sv, fmt(St.mean(P.A.v), 1));
+  S('text', { x: 560, y: 44, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 800, fill: '#5A92DC' }, sv, fmt(St.mean(P.B.v), 1));
+  S('text', { x: 500, y: 42, 'text-anchor': 'middle', 'font-size': 14, fill: '#aaa' }, sv, 'միջ.');
+  ['A', 'B'].forEach((id) => {
+    const p = P[id], y = ROWY[id], g = S('g', {});
+    S('rect', { x: 20, y: y - 130, width: 960, height: 205, rx: 16, fill: '#ffffffd9', stroke: ov.sel === id ? p.c : 'transparent', 'stroke-width': 4 }, g);
+    person(g, 72, y + 50, 150, p.k, { shirt: p.c, pants: '#222', shoes: '#fff' });
+    S('text', { x: 72, y: y + 64, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 800, fill: '#231A2E' }, g, p.n);
+    g.addEventListener('pointerdown', () => { if (ov.sel !== id) { ov.sel = id; draw(); } });
+    // առանցք
+    S('line', { x1: X(0), x2: X(32), y1: y, y2: y, stroke: '#231A2E', 'stroke-width': 2 }, g);
+    for (let v = 0; v <= 32; v += 2) { S('line', { x1: X(v), x2: X(v), y1: y - (v % 10 ? 4 : 7), y2: y + (v % 10 ? 4 : 7), stroke: '#231A2E', 'stroke-width': 1.5 }, g); if (v % 4 === 0) S('text', { x: X(v), y: y + 22, 'text-anchor': 'middle', 'font-size': 13, fill: '#5E5470' }, g, v); }
+    const s = St.sorted(p.v), m = St.mean(s), [q1, q2, q3] = St.quartiles(s), sd = St.sd(s);
+    // ծածկույթներ
+    let oy = y + 54;
+    if (ov.sd) { S('rect', { x: X(Math.max(0, m - sd)), y: oy - 7, width: X(m + sd) - X(Math.max(0, m - sd)), height: 14, rx: 7, fill: '#D2462E', opacity: .3 }, g); S('circle', { cx: X(m), cy: oy, r: 5, fill: '#D2462E' }, g); S('text', { x: X(Math.max(0, m - sd)) - 10, y: oy + 5, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 800, fill: '#D2462E' }, g, `σ = ${fmt(sd)}`); oy += 22; }
+    if (ov.box) {
+      const by = y - 100;
+      S('line', { x1: X(s[0]), x2: X(q1), y1: by, y2: by, stroke: '#231A2E', 'stroke-width': 2 }, g); S('line', { x1: X(q3), x2: X(s[s.length - 1]), y1: by, y2: by, stroke: '#231A2E', 'stroke-width': 2 }, g);
+      S('rect', { x: X(q1), y: by - 12, width: Math.max(2, X(q3) - X(q1)), height: 24, fill: '#F3EEFA', stroke: '#231A2E', 'stroke-width': 2 }, g);
+      S('line', { x1: X(q2), x2: X(q2), y1: by - 12, y2: by + 12, stroke: p.c, 'stroke-width': 4 }, g);
+      S('text', { x: X(s[0]) - 10, y: by + 5, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 800, fill: '#4A2A6E' }, g, `Q₃ − Q₁ = ${fmt(q3 - q1)}`);
+    }
+    if (ov.range) { const ry = y + 34; S('path', { d: `M${X(s[0])} ${ry - 6} V${ry} H${X(s[s.length - 1])} V${ry - 6}`, fill: 'none', stroke: '#1F7A4D', 'stroke-width': 2.5 }, g); S('text', { x: X(s[0]) - 10, y: ry + 4, 'text-anchor': 'end', 'font-size': 13, 'font-weight': 800, fill: '#1F7A4D' }, g, `լայնք = ${fmt(s[s.length - 1] - s[0])}`); }
+    // գնդակներ
+    const lvl = {};
+    p.v.forEach((v, i) => {
+      const k = lvl[v] || 0; lvl[v] = k + 1;
+      const b = ball(g, X(v), y - 14 - k * 22, p.c, 11);
+      drag(b, () => { ov.sel = id; }, (q) => { const nv = clamp(Math.round(Xinv(q.x)), 0, 32); if (nv !== p.v[i]) { p.v[i] = nv; draw(); } }, () => draw());
+    });
+  });
+  stats();
+}
+function panelUI() {
+  panel.innerHTML = `
+  <div class="box wide"><h3>Ցույց տալ</h3><label class="chk"><input type="checkbox" id="o1" ${ov.range ? 'checked' : ''}> <span style="color:#1F7A4D;font-weight:800">լայնք</span></label><label class="chk"><input type="checkbox" id="o2" ${ov.box ? 'checked' : ''}> <b>քվարտիլներ (տուփ)</b></label><label class="chk"><input type="checkbox" id="o3" ${ov.sd ? 'checked' : ''}> <span style="color:#D2462E;font-weight:800">x̄ ± σ</span> (9-րդ)</label></div>
+  <div class="box"><h3>Ընտրված խաղացողը</h3><div class="seg" id="sl"><button data-p="A">Արամ</button><button data-p="B">Տիգրան</button></div><div class="btns" style="margin-top:8px"><button class="btn alt" id="ad">+ խաղ</button><button class="btn alt" id="de">− խաղ</button><button class="btn" id="ou">Ռեկորդային խաղ (31)</button></div></div>
+  <div class="box wide"><table class="t" id="tb"></table></div>
+  <div class="hint">Քաշեք գնդակները։ Ամեն գնդակը մեկ խաղում հավաքած միավորներն են։</div>`;
+  ['o1', 'o2', 'o3'].forEach((id, i) => $(id).onchange = (e) => { ov[['range', 'box', 'sd'][i]] = e.target.checked; draw(); });
+  document.querySelectorAll('#sl button').forEach((b) => b.onclick = () => { ov.sel = b.dataset.p; draw(); });
+  $('ad').onclick = () => { const v = P[ov.sel].v; if (v.length < 14) { v.push(Math.round(St.mean(v) + (Math.random() - .5) * 8)); draw(); } };
+  $('de').onclick = () => { const v = P[ov.sel].v; if (v.length > 3) { v.pop(); draw(); } };
+  $('ou').onclick = () => { const v = P[ov.sel].v; if (v.length < 14) { v.push(31); draw(); } };
+  resetBtn(() => { P.A.v = [...START.A]; P.B.v = [...START.B]; Object.assign(ov, { range: true, box: true, sd: false, sel: 'A' }); panelUI(); draw(); });
+}
+function stats() {
+  document.querySelectorAll('#sl button').forEach((b) => b.classList.toggle('on', b.dataset.p === ov.sel));
+  const r = (id) => { const s = St.sorted(P[id].v), [q1, q2, q3] = St.quartiles(s); return [s.length, St.mean(s), q2, s[s.length - 1] - s[0], q1, q3, q3 - q1, St.variance(s), St.sd(s)]; };
+  const a = r('A'), b = r('B'), L = ['Խաղեր', 'Միջին', 'Մեդիան', 'Լայնք', 'Q₁', 'Q₃', 'Միջքվարտ. լայնք', 'Դիսպերսիա (D)', 'σ'];
+  $('tb').innerHTML = '<tr><th></th><th style="color:#B35E0F">Արամ</th><th style="color:#2B5A99">Տիգրան</th></tr>' + L.map((l, i) => `<tr><td>${l}</td><td><b>${fmt(a[i])}</b></td><td><b>${fmt(b[i])}</b></td></tr>`).join('');
+}
+SCREENS.main = () => { panelUI(); draw(); };
+screens([['main', '', '']]);
+}
+</script>
+</body>
+</html>
