@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.2 · Մոլորեցնող դիագրամ</title>
+<meta name="claude:search" content="Դինամիկ մոդել 2.2. Մոլորեցնող դիագրամ։ Սահիչով փոխեք առանցքի սկիզբը և տեսեք, թե ինչպես է փոխվում տպավորությունը։ Ինտերակտիվ վիճակագրության մոդել դպրոցականների համար, հայերեն։">
+<link rel="stylesheet" href="assets/common.css">
+<style>.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .two .card { margin-top: 0; } @media (max-width: 700px) { .two { grid-template-columns: 1fr; } } .big { font-size: 18px; font-weight: 800; }</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <span class="badge">2.2</span>
+  <div class="grow"><h1>Մոլորեցնող դիագրամ</h1><div class="sub">Գլուխ 2 · Տվյալներ և դիագրամներ · 6–9-րդ դասարաններ</div></div>
+  <a class="home" href="index.html">Բոլոր մոդելները →</a>
+</div></header>
+<main>
+  <div class="intro">Երկու դիագրամում նույն տվյալներն են։ Ձախում ուղղահայաց առանցքը սկսվում է 0-ից, աջում՝ այն թվից, որը ընտրում եք <b>սահիչով</b>։ Հետևեք, թե քանի անգամ է մի սյունը «թվում» մյուսից բարձր, և քանի անգամ է այն իրականում մեծ։</div>
+  
+<div class="card">
+  <div class="btns"><button class="btn" id="p1">Երկու դպրոց</button><button class="btn" id="p2">Հեռախոսի մարտկոց</button><button class="btn" id="p3">Վաճառք ըստ ամիսների</button></div>
+  <label class="row">Աջ դիագրամի առանցքը սկսվում է <b id="sv0"></b> <input type="range" id="s0" min="0" max="100" value="0"></label>
+</div>
+<div class="two" style="margin-top:14px">
+  <div class="card"><h3>Ազնիվ դիագրամ (առանցքը՝ 0-ից)</h3><svg id="a"></svg></div>
+  <div class="card"><h3>Դիագրամ՝ «կտրված» առանցքով</h3><svg id="b"></svg></div>
+</div>
+<div class="card" style="margin-top:14px"><div id="cmp" class="big"></div><div id="cmp2" class="small" style="margin-top:6px"></div></div>
+  <div class="qs"><h3>Հարցեր և առաջադրանքներ</h3><ol><li>Սահիչը տեղաշարժեք մինչև վերջ։ Քանի՞ անգամ է Բ սյունը թվում Ա-ից բարձր։ Իսկ իրականում քանի՞ անգամ է մեծ։</li><li>Ինչո՞ւ են գովազդներում հաճախ օգտագործում «կտրված» առանցքով դիագրամներ։</li><li>Ե՞րբ կարող է առանցքը 0-ից չսկսելը ընդունելի լինել (օրինակ՝ մարմնի ջերմաստիճանի գրաֆիկում)։ Ի՞նչ պետք է անպայման նշել այդ դեպքում։</li><li>Գտեք թերթում կամ ինտերնետում մոլորեցնող դիագրամ և պատմեք, թե ինչն է նրանում սխալ։</li></ol></div>
+</main>
+<div class="foot">«Վիճակագրություն և հավանականություն» · Ուսուցչի ձեռնարկ, միջին դպրոց · Լ. Գրիգորյան, Ա. Մանուկյան, Մ. Սարգսյան</div>
+<script src="assets/common.js"></script>
+<script>
+
+const PRE = {
+  school: { u: 'աշակերտ', rows: [['Ա դպրոց', 480], ['Բ դպրոց', 520]] },
+  bat: { u: 'ժամ', rows: [['Հեռախոս Ա', 10], ['Հեռախոս Բ', 12]] },
+  sales: { u: 'հազ. դրամ', rows: [['Հունվար', 92], ['Փետրվար', 95], ['Մարտ', 94], ['Ապրիլ', 99]] },
+};
+let rows, unit;
+function load(p) { rows = PRE[p].rows; unit = PRE[p].u; const mn = Math.min(...rows.map((r) => r[1])); const s = $('s0'); s.max = Math.floor(mn * 0.98); s.step = mn > 50 ? 1 : 0.1; s.value = 0; draw(); }
+function chart(svg, start) {
+  const W = fitSvg(svg, 300, 280); clear(svg);
+  const vmax = Math.max(...rows.map((r) => r[1]));
+  const span = vmax - start, step = niceStep(span, 5), top = start + Math.ceil(span / step) * step;
+  const x0 = 54, x1 = W - 10, yb = 260, yt = 24, Y = (v) => yb - (v - start) / (top - start) * (yb - yt);
+  for (let v = start; v <= top + 1e-9; v += step) {
+    S('line', { x1: x0, x2: x1, y1: Y(v), y2: Y(v), stroke: C.grid }, svg);
+    S('text', { x: x0 - 6, y: Y(v) + 5, 'text-anchor': 'end', 'font-size': 12, fill: C.mute }, svg, fmt(v, 1));
+  }
+  S('line', { x1: x0, x2: x0, y1: yb, y2: yt, stroke: C.ink, 'stroke-width': 2 }, svg);
+  S('line', { x1: x0, x2: x1, y1: yb, y2: yb, stroke: C.ink, 'stroke-width': 2 }, svg);
+  if (start > 0) { S('path', { d: `M${x0 - 7} ${yb - 14} l14 -5 M${x0 - 7} ${yb - 7} l14 -5`, stroke: C.red, 'stroke-width': 2 }, svg); }
+  const slot = (x1 - x0) / rows.length;
+  rows.forEach(([nm, v], i) => {
+    const cx = x0 + slot * (i + 0.5), bw = Math.min(60, slot * 0.6);
+    S('rect', { x: cx - bw / 2, y: Y(v), width: bw, height: yb - Y(v), fill: i % 2 ? C.p : C.p3, rx: 3 }, svg);
+    S('text', { x: cx, y: Y(v) - 6, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: C.p }, svg, fmt(v, 1));
+    S('text', { x: cx, y: yb + 18, 'text-anchor': 'middle', 'font-size': 12, fill: C.ink }, svg, nm);
+  });
+}
+function draw() {
+  const st = parseFloat($('s0').value); $('sv0').textContent = fmt(st, 1);
+  chart($('a'), 0); chart($('b'), st);
+  const vs = rows.map((r) => r[1]), lo = Math.min(...vs), hi = Math.max(...vs);
+  const real = hi / lo, seem = (hi - st) / (lo - st);
+  $('cmp').innerHTML = `Ամենաբարձր սյունը թվում է <span style="color:#B5472F">${fmt(seem, 1)} անգամ</span> բարձր ամենացածրից, իսկ իրականում այն <span style="color:#2E7D6B">${fmt(real, 2)} անգամ</span> է մեծ։`;
+  $('cmp2').textContent = `Իրական տարբերությունը՝ ${fmt(hi - lo, 1)} ${unit} (${fmt((hi - lo) / lo * 100, 1)}%)։`;
+}
+$('s0').oninput = draw;
+$('p1').onclick = () => load('school'); $('p2').onclick = () => load('bat'); $('p3').onclick = () => load('sales');
+load('school'); onResize(draw);
+
+</script>
+</body>
+</html>

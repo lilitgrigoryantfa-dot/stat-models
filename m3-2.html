@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.2 · Տուփ-բեղ կառուցիչ</title>
+<meta name="claude:search" content="Դինամիկ մոդել 3.2. Տուփ-բեղ կառուցիչ։ Մեկ կամ երկու խմբի տուփ-բեղ դիագրամները նույն առանցքի վրա։ Ինտերակտիվ վիճակագրության մոդել դպրոցականների համար, հայերեն։">
+<link rel="stylesheet" href="assets/common.css">
+<style></style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <span class="badge">3.2</span>
+  <div class="grow"><h1>Տուփ-բեղ կառուցիչ</h1><div class="sub">Գլուխ 3 · Ցրվածության մեծություններ · 8-րդ դասարան (★)</div></div>
+  <a class="home" href="index.html">Բոլոր մոդելները →</a>
+</div></header>
+<main>
+  <div class="intro">Գրեք մեկ կամ երկու խմբի տվյալները։ Մոդելը կգտնի <b>հինգ թվերը</b> (ամենափոքր, Q₁, մեդիան, Q₃, ամենամեծ) և կկառուցի տուփ-բեղ դիագրամները <b>նույն առանցքի վրա</b>, որ հեշտ լինի համեմատել։ Միացրեք կետերը՝ տեսնելու, թե որտեղ են իրական արժեքները։</div>
+  
+<div class="layout">
+  <div>
+    <div class="card">
+      <div class="stage" style="padding:0"><svg id="sv"></svg></div>
+      <label class="row"><input type="checkbox" id="cP" checked> ցույց տալ կետերը <input type="checkbox" id="cL" checked> ցույց տալ թվերը</label>
+    </div>
+    <div class="card"><h3>Հինգ թվերը</h3><div class="scroll"><table class="t" id="tab"></table></div></div>
+  </div>
+  <div>
+    <div class="card"><h3>Տվյալներ</h3>
+      <label class="row">Անուն <input type="text" id="na" style="flex:1"></label>
+      <textarea id="ta"></textarea>
+      <label class="row">Անուն <input type="text" id="nb" style="flex:1"></label>
+      <textarea id="tb" placeholder="Երկրորդ խումբը (կարող եք թողնել դատարկ)"></textarea>
+      <div class="btns" style="margin-top:8px"><button class="btn" id="e1">Կարդալու րոպեներ</button><button class="btn" id="e2">Երկու դասարան</button><button class="btn" id="e3">Ցատկ. տղաներ և աղջիկներ</button></div>
+    </div>
+  </div>
+</div>
+  <div class="qs"><h3>Հարցեր և առաջադրանքներ</h3><ol><li>«Կարդալու րոպեներ» տվյալներից ստուգեք Q₁-ը և Q₃-ը ձեռքով։ Համընկնո՞ւմ են մոդելի պատասխանների հետ։</li><li>Միացրեք կետերը։ Քանի՞ կետ կա տուփի ձախ և աջ մասերում, քանի՞սը՝ յուրաքանչյուր բեղի վրա։ Ի՞նչ եք նկատում։</li><li>«Երկու դասարան» տվյալների համար. ո՞ր դասարանի մեդիանն է բարձր, ո՞րն է ավելի համասեռ։</li><li>Մի խմբին ավելացրեք շատ մեծ արժեք։ Դիագրամի ո՞ր մասերն են փոխվում, որո՞նք՝ ոչ։</li><li>Կազմեք երկու խումբ նույն մեդիանով և նույն լայնքով, բայց տարբեր տուփերով։</li></ol></div>
+</main>
+<div class="foot">«Վիճակագրություն և հավանականություն» · Ուսուցչի ձեռնարկ, միջին դպրոց · Լ. Գրիգորյան, Ա. Մանուկյան, Մ. Սարգսյան</div>
+<script src="assets/common.js"></script>
+<script>
+
+const sv = $('sv');
+const EX = {
+  e1: ['Կարդալու րոպեներ', '12 20 25 30 32 35 40 48 60', '', ''],
+  e2: ['Ա դասարան', '35 48 52 54 56 58 60 62 62 64 66 68 69 71 74 78 85', 'Բ դասարան', '20 31 40 44 46 52 58 63 65 67 70 74 79 81 86 92 98'],
+  e3: ['Տղաներ', '150 162 168 170 175 180 183 185 187 190 192 195 198 205 220', 'Աղջիկներ', '140 150 156 160 163 166 168 170 172 174 176 178 181 185 190'],
+};
+function load(id) { const e = EX[id]; $('na').value = e[0]; $('ta').value = e[1]; $('nb').value = e[2]; $('tb').value = e[3]; draw(); }
+function five(a) { const s = St.sorted(a), [q1, q2, q3] = St.quartiles(s); return [s[0], q1, q2, q3, s[s.length - 1]]; }
+function draw() {
+  const groups = [[$('na').value || 'Ա', parseNums($('ta').value)], [$('nb').value || 'Բ', parseNums($('tb').value)]].filter((g) => g[1].length >= 2);
+  const H = 90 + groups.length * 120; const W = fitSvg(sv, H); clear(sv);
+  if (!groups.length) { $('tab').innerHTML = ''; return; }
+  const all = groups.flatMap((g) => g[1]), lo0 = Math.min(...all), hi0 = Math.max(...all);
+  const st = niceStep(hi0 - lo0 || 1, W < 600 ? 5 : 10), lo = Math.floor(lo0 / st) * st, hi = Math.ceil(hi0 / st) * st;
+  const L = 20, R = W - 20, X = (v) => L + (v - lo) / (hi - lo || 1) * (R - L);
+  const ya = 50 + groups.length * 120;
+  numberAxis(sv, X, lo, hi, st, ya - 20, {});
+  const cols = [C.pl2, C.yl];
+  groups.forEach(([nm, a], gi) => {
+    const y = 70 + gi * 120, [mn, q1, q2, q3, mx] = five(a);
+    S('text', { x: L, y: y - 40, 'font-size': 15, 'font-weight': 800, fill: C.p }, sv, nm);
+    S('line', { x1: X(mn), x2: X(q1), y1: y, y2: y, stroke: C.ink, 'stroke-width': 2.5 }, sv);
+    S('line', { x1: X(q3), x2: X(mx), y1: y, y2: y, stroke: C.ink, 'stroke-width': 2.5 }, sv);
+    [mn, mx].forEach((v) => S('line', { x1: X(v), x2: X(v), y1: y - 12, y2: y + 12, stroke: C.ink, 'stroke-width': 2.5 }, sv));
+    S('rect', { x: X(q1), y: y - 22, width: Math.max(1, X(q3) - X(q1)), height: 44, fill: cols[gi], stroke: C.ink, 'stroke-width': 2.5 }, sv);
+    S('line', { x1: X(q2), x2: X(q2), y1: y - 22, y2: y + 22, stroke: gi ? C.p : C.y, 'stroke-width': 4 }, sv);
+    if ($('cL').checked) {
+      const pos = [mn, q1, q2, q3, mx]; let lastX = -99;
+      pos.forEach((v, i) => { const x = X(v); const yy = (x - lastX < 34) ? y + 40 : y - 28; S('text', { x, y: yy, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: C.p2 }, sv, fmt(v)); if (yy < y) lastX = x; });
+    }
+    if ($('cP').checked) { const cnt = {}; St.sorted(a).forEach((v) => { const k = cnt[v] || 0; cnt[v] = k + 1; S('circle', { cx: X(v), cy: y + 34 + k * 0, r: 4, fill: C.red, opacity: .65 }, sv); }); }
+  });
+  const hdr = '<tr><th></th>' + groups.map((g) => `<th>${g[0]}</th>`).join('') + '</tr>';
+  const names = ['Արժեքների թիվը', 'Ամենափոքր', 'Q₁', 'Մեդիան (Q₂)', 'Q₃', 'Ամենամեծ', 'Լայնք', 'Միջքվարտիլային լայնք'];
+  const vals = groups.map(([, a]) => { const f = five(a); return [a.length, ...f, f[4] - f[0], f[3] - f[1]]; });
+  $('tab').innerHTML = hdr + names.map((nm, i) => `<tr><td>${nm}</td>${vals.map((v) => `<td><b>${fmt(v[i])}</b></td>`).join('')}</tr>`).join('');
+}
+['ta', 'tb', 'na', 'nb'].forEach((id) => $(id).oninput = draw); $('cP').onchange = draw; $('cL').onchange = draw;
+['e1', 'e2', 'e3'].forEach((id) => $(id).onclick = () => load(id));
+load('e2'); onResize(draw);
+
+</script>
+</body>
+</html>

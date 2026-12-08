@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.1 · Վանդակների մեթոդ</title>
+<meta name="claude:search" content="Դինամիկ մոդել 4.1. Վանդակների մեթոդ։ Վանդակներ, տարբերակների թիվը ամեն վանդակում և արտադրյալը. արտադրյալի սկզբունք։ Ինտերակտիվ վիճակագրության մոդել դպրոցականների համար, հայերեն։">
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.boxes { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 10px 0 4px; }
+.bx { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.bx input.lab { width: 110px; text-align: center; font-weight: 700; color: var(--p2); border: 1.5px dashed var(--line); }
+.bx .sq { width: 92px; height: 92px; border-radius: 16px; background: var(--pl); border: 3px solid var(--p3); display: flex; align-items: center; justify-content: center; }
+.bx .sq.first { background: var(--yl); border-color: var(--y); }
+.bx .sq input { width: 70px; border: 0; background: transparent; font-size: 34px; font-weight: 800; color: var(--p); text-align: center; -moz-appearance: textfield; }
+.bx .sq input::-webkit-inner-spin-button { -webkit-appearance: none; }
+.bx .pm { display: flex; gap: 4px; }
+.bx .pm button { width: 32px; height: 28px; border-radius: 6px; border: 1.5px solid var(--p3); background: #fff; color: var(--p); font-weight: 800; cursor: pointer; }
+.times { font-size: 32px; color: var(--p3); font-weight: 800; padding-bottom: 34px; }
+.res { min-width: 110px; height: 92px; border-radius: 16px; background: var(--p); color: #fff; font-size: 34px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; max-height: 280px; overflow: auto; }
+.chips span { background: var(--pl); border-radius: 7px; padding: 3px 8px; font-size: 14px; }
+@media (max-width: 600px) { .bx .sq { width: 70px; height: 70px; } .bx .sq input { font-size: 26px; width: 56px; } .bx input.lab { width: 84px; font-size: 13px; } .times { font-size: 24px; } .res { height: 70px; font-size: 26px; min-width: 80px; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <span class="badge">4.1</span>
+  <div class="grow"><h1>Վանդակների մեթոդ</h1><div class="sub">Գլուխ 4 · Ելքերի հաշվում · 7-րդ դասարան</div></div>
+  <a class="home" href="index.html">Բոլոր մոդելները →</a>
+</div></header>
+<main>
+  <div class="intro">Ամեն <b>վանդակ</b> մեկ ընտրություն է (շապիկ, թվանշան, տառ…)։ Վանդակի մեջ գրում ենք, թե <b>քանի տարբերակ</b> կա այդ ընտրության համար։ Բոլոր հնարավորությունների թիվը վանդակների թվերի <b>արտադրյալն</b> է։ Ընտրեք օրինակ կամ ստեղծեք ձերը։</div>
+  
+<div class="card">
+  <div class="btns" id="pre"></div>
+</div>
+<div class="card" style="margin-top:14px">
+  <h3 id="task"></h3>
+  <div class="boxes" id="boxes"></div>
+  <div class="btns" style="justify-content:center"><button class="btn" id="addb">+ Վանդակ</button><button class="btn" id="delb">− Վանդակ</button></div>
+  <div class="formula" id="calc" style="text-align:center;font-size:17px"></div>
+  <div class="msg" id="hint" style="display:none"></div>
+</div>
+<div class="card" style="margin-top:14px" id="listCard"><h3>Բոլոր հնարավորությունները</h3><div class="chips" id="list"></div></div>
+  <div class="qs"><h3>Հարցեր և առաջադրանքներ</h3><ol><li>«Հագուստ» օրինակում ավելացրեք ևս մեկ զույգ կոշիկ (երրորդ վանդակ՝ 2)։ Քանի՞ անգամ մեծացավ հնարավորությունների թիվը։ Ինչո՞ւ։</li><li>«Եռանիշ թվեր» օրինակում ինչո՞ւ առաջին վանդակում 9 է, ոչ թե 10։</li><li>«Տարբեր թվանշաններով եռանիշ թվեր» օրինակում ինչո՞ւ են վանդակների թվերը նվազում։ Ինչո՞ւ է երկրորդ վանդակում նորից 9։</li><li>Քանի՞ տարբեր 4-նիշ PIN կոդ կա։ Իսկ եթե բոլոր թվանշանները տարբեր են։ Կառուցեք վանդակները և ստուգեք։</li><li>Կազմեք ձեր սեփական խնդիրը, որի պատասխանը 60 է։</li></ol></div>
+</main>
+<div class="foot">«Վիճակագրություն և հավանականություն» · Ուսուցչի ձեռնարկ, միջին դպրոց · Լ. Գրիգորյան, Ա. Մանուկյան, Մ. Սարգսյան</div>
+<script src="assets/common.js"></script>
+<script>
+
+const PRE = [
+  { n: 'Հագուստ', t: 'Քանի՞ եղանակով կարելի է հագնվել՝ ընտրելով մեկ շապիկ և մեկ տաբատ։', b: [['Շապիկ', 3], ['Տաբատ', 2]], items: [['կարմիր', 'կապույտ', 'սպիտակ'], ['ջինս', 'սև']] },
+  { n: 'Ճաշացանկ', t: 'Ճաշը կազմված է աղցանից, հիմնական ուտեստից և աղանդերից։', b: [['Աղցան', 2], ['Ուտեստ', 3], ['Աղանդեր', 2]], items: [['հունական', 'կանաչ'], ['տոլմա', 'խորոված', 'փլավ'], ['պաղպաղակ', 'միրգ']] },
+  { n: 'Փականի կոդ', t: 'Քանի՞ եռանիշ կոդ կարելի է կազմել 0–9 թվանշաններից։', b: [['1-ին թվանշան', 10], ['2-րդ թվանշան', 10], ['3-րդ թվանշան', 10]] },
+  { n: 'Եռանիշ թվեր', t: 'Քանի՞ եռանիշ թիվ կա։', b: [['Հարյուրավոր', 9], ['Տասնավոր', 10], ['Միավոր', 10]], h: 'Առաջին վանդակում 9 է, որովհետև եռանիշ թիվը չի կարող սկսվել 0-ով։ <b>Սահմանափակում ունեցող վանդակը լրացնում ենք առաջինը։</b>' },
+  { n: 'Տարբեր թվանշաններով', t: 'Քանի՞ եռանիշ թիվ կա, որի բոլոր թվանշանները տարբեր են։', b: [['Հարյուրավոր', 9], ['Տասնավոր', 9], ['Միավոր', 8]], h: 'Հարյուրավոր՝ 9 (առանց 0-ի)։ Տասնավոր՝ 9 (0-ն արդեն կարելի է, բայց առաջին թվանշանը՝ ոչ)։ Միավոր՝ 8։' },
+  { n: 'Նախագահ և տեղակալ', t: '25 աշակերտից ընտրում են նախագահ և տեղակալ։', b: [['Նախագահ', 25], ['Տեղակալ', 24]], h: 'Տեղակալը չի կարող լինել նույն մարդը, ով արդեն նախագահ է, ուստի 24։' },
+  { n: 'Գաղտնաբառ', t: 'Գաղտնաբառը մեկ մեծատառ (Ա–Ֆ՝ 38 տառ) է և երեք թվանշան։', b: [['Տառ', 38], ['Թվանշան', 10], ['Թվանշան', 10], ['Թվանշան', 10]] },
+];
+let boxes = [], items = null, first = -1;
+const pre = $('pre');
+PRE.forEach((p, i) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = p.n; b.onclick = () => load(i); pre.appendChild(b); });
+function load(i) { const p = PRE[i]; boxes = p.b.map((x) => [...x]); items = p.items ? p.items.map((a) => [...a]) : null; $('task').textContent = p.t; first = p.h && p.h.includes('Սահմանափակում') ? 0 : -1; const h = $('hint'); h.style.display = p.h ? '' : 'none'; h.innerHTML = p.h || ''; [...pre.children].forEach((b, j) => b.classList.toggle('on', j === i)); build(); }
+function build() {
+  const el = $('boxes'); el.innerHTML = '';
+  boxes.forEach((b, i) => {
+    if (i) { const t = document.createElement('div'); t.className = 'times'; t.textContent = '×'; el.appendChild(t); }
+    const d = document.createElement('div'); d.className = 'bx';
+    d.innerHTML = `<input class="lab" value="${b[0]}"><div class="sq${i === first ? ' first' : ''}"><input type="number" min="1" max="999" value="${b[1]}"></div><div class="pm"><button>−</button><button>+</button></div>`;
+    const [lab, num] = d.querySelectorAll('input'); const [mi, pl] = d.querySelectorAll('.pm button');
+    lab.oninput = () => { boxes[i][0] = lab.value; calc(); };
+    num.oninput = () => { boxes[i][1] = Math.max(1, parseInt(num.value) || 1); items = null; calc(); };
+    mi.onclick = () => { boxes[i][1] = Math.max(1, boxes[i][1] - 1); num.value = boxes[i][1]; items = null; calc(); };
+    pl.onclick = () => { boxes[i][1] = boxes[i][1] + 1; num.value = boxes[i][1]; items = null; calc(); };
+    el.appendChild(d);
+  });
+  const t = document.createElement('div'); t.className = 'times'; t.textContent = '='; el.appendChild(t);
+  const r = document.createElement('div'); r.className = 'res'; r.id = 'res'; el.appendChild(r);
+  $('addb').disabled = boxes.length >= 6; $('delb').disabled = boxes.length <= 1;
+  calc();
+}
+function calc() {
+  const prod = boxes.reduce((s, b) => s * b[1], 1);
+  $('res').textContent = prod.toLocaleString('hy-AM').replace(/ /g, ' ');
+  $('calc').innerHTML = boxes.map((b) => `[${b[1]}]`).join(' · ') + ` = <b>${prod.toLocaleString('hy-AM').replace(/ /g, ' ')}</b>`;
+  const lc = $('listCard'), L = $('list');
+  if (prod <= 60) {
+    lc.style.display = '';
+    const names = boxes.map((b, i) => items && items[i] && items[i].length === b[1] ? items[i] : Array.from({ length: b[1] }, (_, k) => (b[0] || 'Վ' + (i + 1)) + ' ' + (k + 1)));
+    let combos = [[]]; names.forEach((arr) => { combos = combos.flatMap((c) => arr.map((x) => [...c, x])); });
+    L.innerHTML = combos.map((c, k) => `<span><b>${k + 1}.</b> ${c.join(' + ')}</span>`).join('');
+  } else { lc.style.display = ''; L.innerHTML = `<span>Հնարավորությունները ${prod.toLocaleString('hy-AM').replace(/ /g, ' ')} են. դրանք թվարկելը շատ երկար կլիներ։ Ահա թե ինչու է պետք արտադրյալի սկզբունքը։</span>`; }
+}
+$('addb').onclick = () => { boxes.push(['Նոր', 2]); items = null; build(); };
+$('delb').onclick = () => { boxes.pop(); items = null; build(); };
+load(0);
+
+</script>
+</body>
+</html>

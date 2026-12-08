@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.2 · Երկու զառի աղյուսակ</title>
+<meta name="claude:search" content="Դինամիկ մոդել 4.2. Երկու զառի աղյուսակ։ 36 ելքերի աղյուսակ. ընտրեք պատահույթը, և նպաստավոր ելքերը կգունավորվեն։ Կա նաև նետման փորձ։ Ինտերակտիվ վիճակագրության մոդել դպրոցականների համար, հայերեն։">
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.grid6 { display: grid; grid-template-columns: 44px repeat(6, minmax(36px, 1fr)); gap: 4px; max-width: 520px; margin: 8px auto; }
+.grid6 div { aspect-ratio: 1 / 1; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; transition: .2s; }
+.grid6 .h { background: var(--p); color: #fff; }
+.grid6 .h2 { background: var(--y); color: var(--ink); }
+.grid6 .c { background: #fff; border: 2px solid var(--line); color: var(--ink); }
+.grid6 .c.on { background: var(--p2); border-color: var(--p2); color: #fff; }
+.grid6 .c.hit { outline: 4px solid #B5472F; outline-offset: -2px; }
+.grid6 .corner { background: none; font-size: 13px; color: var(--mute); font-weight: 700; }
+.big { font-size: 22px; font-weight: 800; color: var(--p); }
+.bar { height: 16px; background: var(--pl); border-radius: 8px; overflow: hidden; margin: 4px 0 10px; }
+.bar i { display: block; height: 100%; background: var(--p2); }
+.bar.t i { background: var(--y); }
+.die { display: inline-flex; width: 46px; height: 46px; border-radius: 10px; background: #fff; border: 2px solid var(--p); align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: var(--p); margin-right: 6px; }
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <span class="badge">4.2</span>
+  <div class="grow"><h1>Երկու զառի աղյուսակ</h1><div class="sub">Գլուխ 4 · Ելքերի հաշվում · 6-րդ և 7-րդ դասարաններ</div></div>
+  <a class="home" href="index.html">Բոլոր մոդելները →</a>
+</div></header>
+<main>
+  <div class="intro">Աղյուսակի տողերը առաջին զառի արդյունքներն են, սյուները՝ երկրորդինը։ Ամեն վանդակ մեկ <b>ելք</b> է, ընդամենը 6 · 6 = 36 ելք։ Ընտրեք <b>պատահույթը</b>, և մոդելը կգունավորի նպաստավոր ելքերը։ Ներքևում կարող եք «նետել» զառերը և համեմատել արդյունքը հաշվարկի հետ։</div>
+  
+<div class="layout">
+  <div>
+    <div class="card">
+      <label class="row">Վանդակներում <span class="seg" id="show"><button data-s="sum" class="on">գումար</button><button data-s="pair">զույգ</button><button data-s="prod">արտադրյալ</button></span></label>
+      <div class="grid6" id="g"></div>
+    </div>
+  </div>
+  <div>
+    <div class="card"><h3>Պատահույթ</h3>
+      <select id="ev" style="width:100%"></select>
+      <label class="row" id="kRow">k = <input type="range" id="k" min="2" max="12" value="7"> <b id="kv"></b></label>
+      <div class="big" id="res" style="margin-top:6px"></div>
+      <div class="small" id="res2"></div>
+    </div>
+    <div class="card"><h3>Նետենք զառերը</h3>
+      <div class="btns"><button class="btn primary" data-n="1">1 անգամ</button><button class="btn" data-n="10">10</button><button class="btn" data-n="100">100</button><button class="btn" data-n="1000">1000</button><button class="btn" id="clr">Զրոյացնել</button></div>
+      <div id="dice" style="margin:10px 0"></div>
+      <div class="small">Նետումներ՝ <b id="tot">0</b>, պատահույթը տեղի է ունեցել՝ <b id="hits">0</b> անգամ</div>
+      <div class="small" style="margin-top:6px">Հարաբերական հաճախություն՝ <b id="rel">—</b></div>
+      <div class="bar"><i id="barE" style="width:0"></i></div>
+      <div class="small">Հաշվարկով (նպաստավոր ելքեր / 36)՝ <b id="th"></b></div>
+      <div class="bar t"><i id="barT" style="width:0"></i></div>
+    </div>
+  </div>
+</div>
+  <div class="qs"><h3>Հարցեր և առաջադրանքներ</h3><ol><li>Ընտրեք «Գումարը հավասար է k-ի» և փոխեք k-ն 2-ից 12։ Ո՞ր գումարն ունի ամենաշատ ելքերը։ Ինչո՞ւ են նույն գումարով ելքերը դասավորված անկյունագծով։</li><li>Ինչո՞ւ (3; 4) և (4; 3) ելքերը տարբեր են։ Ի՞նչ կլինի, եթե զառերից մեկը կարմիր է, մյուսը՝ կապույտ։</li><li>Ընտրեք «Գոնե մեկ զառի վրա 6»։ Քանի՞ ելք է։ Ինչո՞ւ ոչ 12։</li><li>Նետեք զառերը 10 անգամ, ապա 1000 անգամ։ Ո՞ր դեպքում է հարաբերական հաճախությունն ավելի մոտ հաշվարկին։</li><li>Գտեք պատահույթ, որն ունի ճիշտ 9 նպաստավոր ելք։</li></ol></div>
+</main>
+<div class="foot">«Վիճակագրություն և հավանականություն» · Ուսուցչի ձեռնարկ, միջին դպրոց · Լ. Գրիգորյան, Ա. Մանուկյան, Մ. Սարգսյան</div>
+<script src="assets/common.js"></script>
+<script>
+
+let show = 'sum', counts = { tot: 0, hits: 0 }, lastHit = null;
+const EV = [
+  ['eq', 'Գումարը հավասար է k-ի', (a, b, k) => a + b === k, [2, 12]],
+  ['ge', 'Գումարը k-ից փոքր չէ', (a, b, k) => a + b >= k, [2, 12]],
+  ['dbl', 'Դուբլ (երկու զառին նույն թիվը)', (a, b) => a === b],
+  ['six', 'Գոնե մեկ զառի վրա 6', (a, b) => a === 6 || b === 6],
+  ['even', 'Երկու թիվն էլ զույգ են', (a, b) => a % 2 === 0 && b % 2 === 0],
+  ['peven', 'Արտադրյալը զույգ է', (a, b) => (a * b) % 2 === 0],
+  ['diff', 'Տարբերությունը (մեծից փոքր) հավասար է k-ի', (a, b, k) => Math.abs(a - b) === k, [0, 5]],
+  ['first', 'Առաջին զառի թիվը մեծ է երկրորդից', (a, b) => a > b],
+];
+const sel = $('ev'); EV.forEach((e, i) => { const o = document.createElement('option'); o.value = i; o.textContent = e[1]; sel.appendChild(o); });
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+function cur() { return EV[+sel.value]; }
+function draw() {
+  const e = cur(), k = +$('k').value;
+  $('kRow').style.display = e[3] ? '' : 'none';
+  if (e[3]) { $('k').min = e[3][0]; $('k').max = e[3][1]; if (k < e[3][0] || k > e[3][1]) $('k').value = e[3][0]; }
+  const kk = +$('k').value; $('kv').textContent = kk;
+  const g = $('g'); let h = '<div class="corner">I \\ II</div>';
+  for (let b = 1; b <= 6; b++) h += `<div class="h2">${b}</div>`;
+  let fav = 0;
+  for (let a = 1; a <= 6; a++) {
+    h += `<div class="h">${a}</div>`;
+    for (let b = 1; b <= 6; b++) {
+      const on = e[2](a, b, kk); if (on) fav++;
+      const txt = show === 'sum' ? a + b : show === 'prod' ? a * b : `${a};${b}`;
+      h += `<div class="c${on ? ' on' : ''}${lastHit && lastHit[0] === a && lastHit[1] === b ? ' hit' : ''}" style="${show === 'pair' ? 'font-size:14px' : ''}">${txt}</div>`;
+    }
+  }
+  g.innerHTML = h;
+  const d = gcd(fav, 36);
+  $('res').textContent = `${fav} նպաստավոր ելք 36-ից`;
+  $('res2').innerHTML = fav ? `Հավանականությունը՝ ${fav}/36${d > 1 ? ` = ${fav / d}/${36 / d}` : ''} ≈ ${fmt(fav / 36, 3)}` : 'Նպաստավոր ելքեր չկան. անհնար պատահույթ։';
+  $('th').textContent = fmt(fav / 36, 3); $('barT').style.width = (fav / 36 * 100) + '%';
+  return fav;
+}
+function stat() {
+  $('tot').textContent = counts.tot; $('hits').textContent = counts.hits;
+  const r = counts.tot ? counts.hits / counts.tot : null; $('rel').textContent = r === null ? '—' : `${counts.hits}/${counts.tot} ≈ ${fmt(r, 3)}`;
+  $('barE').style.width = (r || 0) * 100 + '%';
+}
+function roll(n) {
+  const e = cur(), k = +$('k').value; let a, b;
+  for (let i = 0; i < n; i++) { a = 1 + Math.floor(Math.random() * 6); b = 1 + Math.floor(Math.random() * 6); counts.tot++; if (e[2](a, b, k)) counts.hits++; }
+  lastHit = [a, b]; $('dice').innerHTML = `<span class="die">${a}</span><span class="die" style="border-color:#F2B33D">${b}</span> <span class="small">վերջին նետումը</span>`;
+  draw(); stat();
+}
+document.querySelectorAll('[data-n]').forEach((b) => b.onclick = () => roll(+b.dataset.n));
+$('clr').onclick = () => { counts = { tot: 0, hits: 0 }; lastHit = null; $('dice').innerHTML = ''; draw(); stat(); };
+sel.onchange = () => { counts = { tot: 0, hits: 0 }; lastHit = null; $('dice').innerHTML = ''; draw(); stat(); };
+$('k').oninput = () => { counts = { tot: 0, hits: 0 }; draw(); stat(); };
+document.querySelectorAll('#show button').forEach((b) => b.onclick = () => { show = b.dataset.s; document.querySelectorAll('#show button').forEach((x) => x.classList.toggle('on', x === b)); draw(); });
+draw(); stat();
+
+</script>
+</body>
+</html>

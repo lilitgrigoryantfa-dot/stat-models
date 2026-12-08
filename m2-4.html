@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.4 · Գումարային հաճախություն. սյուներ և գիծ</title>
+<meta name="claude:search" content="Դինամիկ մոդել 2.4. Գումարային հաճախություն. սյուներ և գիծ։ Սյուները ավելանում են մեկ առ մեկ, իսկ դրանց անկյուններից ստացվում է գումարային գիծը։ Ինտերակտիվ վիճակագրության մոդել դպրոցականների համար, հայերեն։">
+<link rel="stylesheet" href="assets/common.css">
+<style></style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <span class="badge">2.4</span>
+  <div class="grow"><h1>Գումարային հաճախություն. սյուներ և գիծ</h1><div class="sub">Գլուխ 2 · Տվյալներ և դիագրամներ · 8-րդ դասարան</div></div>
+  <a class="home" href="index.html">Բոլոր մոդելները →</a>
+</div></header>
+<main>
+  <div class="intro">Սահիչով ավելացրեք <b>գումարային հաճախության սյուները</b> մեկ առ մեկ։ Յուրաքանչյուր սյուն հավասար է նախորդին՝ գումարած նոր հաճախությունը։ Խմբավորված տվյալների դեպքում սյուների <b>վերին աջ անկյունները</b> միացնելով ստանում ենք գումարային հաճախության գիծը։ Ներքևում կարող եք գծից «կարդալ» արժեքներ։</div>
+  
+<div class="layout">
+  <div>
+    <div class="card">
+      <div class="seg" id="kind"><button data-k="g" class="on">Խմբավորված տվյալներ</button><button data-k="d">Ընդհատ արժեքներ</button></div>
+      <div class="stage" style="padding:8px 0 0"><svg id="sv"></svg></div>
+      <label class="row">Սյուներ <input type="range" id="k" min="0" max="5" value="5"> <b id="kv"></b></label>
+      <label class="row"><input type="checkbox" id="cF"> սովորական հաճախությունները <input type="checkbox" id="cL" checked> գումարային գիծը</label>
+    </div>
+    <div class="card" id="readCard"><h3>Կարդում ենք գծից</h3>
+      <label class="row">Արժեքը <input type="range" id="rx" min="0" max="50" step="1" value="25"> <b id="rxv"></b></label>
+      <div class="btns"><button class="btn" id="bq1">Q₁ (n/4)</button><button class="btn" id="bme">Մեդիան (n/2)</button><button class="btn" id="bq3">Q₃ (3n/4)</button><button class="btn" id="boff">Մաքրել</button></div>
+      <div class="msg" id="read"></div>
+    </div>
+  </div>
+  <div>
+    <div class="card"><h3>Հաճախությունների աղյուսակ</h3><div class="scroll"><table class="t" id="tab"></table></div>
+      <div class="btns" style="margin-top:8px"><button class="btn" id="p1">Ճանապարհը դպրոց</button><button class="btn" id="p2">Կարդացած գրքեր</button><button class="btn" id="p3">Թեստի միավորներ</button></div>
+    </div>
+  </div>
+</div>
+  <div class="qs"><h3>Հարցեր և առաջադրանքներ</h3><ol><li>Ավելացրեք սյուները մեկ առ մեկ։ Ինչո՞ւ սյուները երբեք չեն կարճանում։ Ինչի՞ն է հավասար վերջին սյունը։</li><li>Միացրեք սովորական հաճախությունները։ Ինչպե՞ս գումարային սյուներից գտնել սովորական հաճախությունը։</li><li>Գծից գտեք, թե մոտավորապես քանի աշակերտի ճանապարհն է տևում մինչև 25 րոպե։ Կարո՞ղ էինք դա գտնել միայն սյուներից։</li><li>Սեղմեք «Մեդիան»։ Բացատրեք, թե ինչպես է գտնվում մեդիանը գումարային գծից։</li><li>Ընտրեք «Ընդհատ արժեքներ»։ Ինչո՞ւ այստեղ գիծ չենք գծում։</li></ol></div>
+</main>
+<div class="foot">«Վիճակագրություն և հավանականություն» · Ուսուցչի ձեռնարկ, միջին դպրոց · Լ. Գրիգորյան, Ա. Մանուկյան, Մ. Սարգսյան</div>
+<script src="assets/common.js"></script>
+<script>
+
+const sv = $('sv');
+const PRE = {
+  p1: { k: 'g', w: 10, start: 0, f: [8, 14, 10, 6, 2], u: 'րոպե', ylab: 'աշակերտներ' },
+  p2: { k: 'd', vals: [0, 1, 2, 3, 4, 5], f: [3, 7, 9, 6, 3, 2], u: 'գիրք', ylab: 'աշակերտներ' },
+  p3: { k: 'g', w: 20, start: 0, f: [4, 10, 24, 28, 14], u: 'միավոր', ylab: 'աշակերտներ' },
+};
+let D = null, kind = 'g', readMode = null;
+function load(p) { D = JSON.parse(JSON.stringify(PRE[p])); kind = D.k; document.querySelectorAll('#kind button').forEach((b) => b.classList.toggle('on', b.dataset.k === kind)); buildTable(); setup(); }
+function labels() { return kind === 'g' ? D.f.map((_, i) => `${D.start + i * D.w}–${D.start + (i + 1) * D.w}`) : D.vals.map(String); }
+function cum() { let s = 0; return D.f.map((v) => (s += v)); }
+function buildTable() {
+  const L = labels(), cf = cum();
+  $('tab').innerHTML = `<tr><th>${kind === 'g' ? 'Միջակայք' : 'Արժեք'}</th><th>Հաճախ.</th><th>Գումար.</th></tr>` + L.map((l, i) => `<tr><td>${l}</td><td><input type="number" min="0" data-i="${i}" value="${D.f[i]}" style="width:64px"></td><td><b>${cf[i]}</b></td></tr>`).join('');
+  $('tab').querySelectorAll('input').forEach((inp) => inp.oninput = () => { D.f[+inp.dataset.i] = Math.max(0, parseInt(inp.value) || 0); const cf2 = cum(); $('tab').querySelectorAll('tr').forEach((tr, j) => { if (j) tr.lastChild.innerHTML = `<b>${cf2[j - 1]}</b>`; }); draw(); });
+}
+function setup() {
+  $('k').max = D.f.length; $('k').value = D.f.length;
+  $('readCard').style.display = kind === 'g' ? '' : 'none';
+  if (kind === 'g') { $('rx').min = D.start; $('rx').max = D.start + D.w * D.f.length; $('rx').step = D.w / 10; $('rx').value = D.start + D.w * D.f.length / 2; }
+  readMode = null; draw();
+}
+function draw() {
+  const W = fitSvg(sv, 360); clear(sv);
+  const k = +$('k').value, cf = cum(), n = cf[cf.length - 1] || 1, L = labels();
+  $('kv').textContent = k + ' / ' + D.f.length;
+  const step = niceStep(n, 6), top = Math.ceil(n / step) * step;
+  const x0 = 50, x1 = W - 14, yb = 300, yt = 34, Y = (v) => yb - v / top * (yb - yt);
+  yAxis(sv, x0, x1, Y, top, step, 'գումարային հաճախ.');
+  if (kind === 'g') {
+    const a = D.start, b = D.start + D.w * D.f.length, X = (v) => x0 + 10 + (v - a) / (b - a) * (x1 - x0 - 20);
+    for (let i = 0; i <= D.f.length; i++) S('text', { x: X(a + i * D.w), y: yb + 20, 'text-anchor': 'middle', 'font-size': 13, fill: C.mute }, sv, fmt(a + i * D.w));
+    S('text', { x: (x0 + x1) / 2, y: yb + 44, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: C.p2 }, sv, D.u);
+    for (let i = 0; i < k; i++) {
+      S('rect', { x: X(a + i * D.w), y: Y(cf[i]), width: X(a + (i + 1) * D.w) - X(a + i * D.w), height: yb - Y(cf[i]), fill: '#C9B6E6', stroke: '#fff', 'stroke-width': 2 }, sv);
+      S('text', { x: (X(a + i * D.w) + X(a + (i + 1) * D.w)) / 2, y: (Y(cf[i]) + yb) / 2 + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: C.p }, sv, cf[i]);
+      if ($('cF').checked) { const xm = X(a + i * D.w), w = X(a + (i + 1) * D.w) - xm; S('rect', { x: xm + w * 0.3, y: Y(D.f[i]), width: w * 0.4, height: yb - Y(D.f[i]), fill: C.y, opacity: .9 }, sv); }
+    }
+    if ($('cL').checked && k > 0) {
+      const pts = [[X(a), Y(0)], ...cf.slice(0, k).map((c, i) => [X(a + (i + 1) * D.w), Y(c)])];
+      S('polyline', { points: pts.map((p) => p.join(',')).join(' '), fill: 'none', stroke: C.p, 'stroke-width': 3 }, sv);
+      pts.forEach((p) => S('circle', { cx: p[0], cy: p[1], r: 5.5, fill: C.y, stroke: C.p, 'stroke-width': 2 }, sv));
+    }
+    // կարդալ
+    const inv = (c) => { let prev = 0; for (let i = 0; i < cf.length; i++) { if (c <= cf[i]) { const f = cf[i] - prev; return a + i * D.w + (f ? (c - prev) / f : 0) * D.w; } prev = cf[i]; } return b; };
+    const fwd = (x) => { const i = Math.min(Math.floor((x - a) / D.w), cf.length - 1); const prev = i ? cf[i - 1] : 0; return prev + (x - a - i * D.w) / D.w * (cf[i] - prev); };
+    if (k === D.f.length && $('cL').checked) {
+      let xv, cv, txt;
+      if (readMode) { const frac = { q1: .25, me: .5, q3: .75 }[readMode]; cv = n * frac; xv = inv(cv); txt = `${{ q1: 'n/4', me: 'n/2', q3: '3n/4' }[readMode]} = ${fmt(cv)} → ուղղահայաց առանցքից գնում ենք հորիզոնական մինչև գիծը, ապա իջնում. <b>${{ q1: 'Q₁', me: 'մեդիան', q3: 'Q₃' }[readMode]} ≈ ${fmt(xv, 1)} ${D.u}</b>`; }
+      else { xv = +$('rx').value; cv = fwd(xv); txt = `Մինչև ${fmt(xv, 1)} ${D.u}՝ մոտավորապես <b>${fmt(cv, 1)}</b> արժեք (${fmt(cv / n * 100, 0)}%)։`; }
+      $('rxv').textContent = fmt(+$('rx').value, 1);
+      S('path', { d: `M${x0} ${Y(cv)} H${X(xv)} V${yb}`, fill: 'none', stroke: C.red, 'stroke-width': 2, 'stroke-dasharray': '6 4' }, sv);
+      S('circle', { cx: X(xv), cy: Y(cv), r: 6, fill: C.red }, sv);
+      $('read').innerHTML = txt;
+    } else $('read').textContent = 'Գծից կարդալու համար ցույց տվեք բոլոր սյուները և գիծը։';
+  } else {
+    const n2 = D.vals.length, slot = (x1 - x0) / n2;
+    D.vals.forEach((v, i) => {
+      const cx = x0 + slot * (i + 0.5), bw = Math.min(46, slot * 0.38);
+      S('text', { x: cx, y: yb + 20, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: C.ink }, sv, v);
+      if (i < k) {
+        S('rect', { x: cx + 2, y: Y(cf[i]), width: bw, height: yb - Y(cf[i]), rx: 3, fill: C.p }, sv);
+        S('text', { x: cx + 2 + bw / 2, y: Y(cf[i]) - 6, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: C.p }, sv, cf[i]);
+      }
+      if ($('cF').checked) { S('rect', { x: cx - 2 - bw, y: Y(D.f[i]), width: bw, height: yb - Y(D.f[i]), rx: 3, fill: '#C9B6E6' }, sv); S('text', { x: cx - 2 - bw / 2, y: Y(D.f[i]) - 6, 'text-anchor': 'middle', 'font-size': 12, fill: C.p2 }, sv, D.f[i]); }
+    });
+    S('text', { x: (x0 + x1) / 2, y: yb + 44, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: C.p2 }, sv, D.u);
+  }
+}
+document.querySelectorAll('#kind button').forEach((b) => b.onclick = () => load(b.dataset.k === 'g' ? 'p1' : 'p2'));
+$('k').oninput = draw; $('cF').onchange = draw; $('cL').onchange = draw;
+$('rx').oninput = () => { readMode = null; draw(); };
+$('bq1').onclick = () => { readMode = 'q1'; draw(); }; $('bme').onclick = () => { readMode = 'me'; draw(); }; $('bq3').onclick = () => { readMode = 'q3'; draw(); }; $('boff').onclick = () => { readMode = null; draw(); };
+$('p1').onclick = () => load('p1'); $('p2').onclick = () => load('p2'); $('p3').onclick = () => load('p3');
+load('p1'); onResize(draw);
+
+</script>
+</body>
+</html>

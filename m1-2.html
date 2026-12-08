@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1.2 · Կետեր թվային առանցքի վրա</title>
+<meta name="claude:search" content="Դինամիկ մոդել 1.2. Կետեր թվային առանցքի վրա։ Քաշեք կետերը և տեսեք, թե ինչպես են փոխվում միջինը, մեդիանը և մոդան։ Ինտերակտիվ վիճակագրության մոդել դպրոցականների համար, հայերեն։">
+<link rel="stylesheet" href="assets/common.css">
+<style></style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <span class="badge">1.2</span>
+  <div class="grow"><h1>Կետեր թվային առանցքի վրա</h1><div class="sub">Գլուխ 1 · Միջին, մեդիան, մոդա · 5-րդ և 8-րդ դասարաններ</div></div>
+  <a class="home" href="index.html">Բոլոր մոդելները →</a>
+</div></header>
+<main>
+  <div class="intro">Յուրաքանչյուր կետ մեկ արժեք է։ <b>Քաշեք կետերը</b> առանցքի երկայնքով (մկնիկով կամ մատով)։ Կարմիր եռանկյունը <b>միջինն</b> է՝ այն կետը, որտեղ «քանոնը» հավասարակշռված կլիներ, դեղինը՝ <b>մեդիանը</b>, մանուշակագույն շրջանակը՝ <b>մոդան</b>։</div>
+  
+<div class="layout">
+  <div>
+    <div class="card stage"><svg id="sv"></svg></div>
+    <div class="card">
+      <div class="btns">
+        <button class="btn" id="add">+ Կետ</button>
+        <button class="btn" id="del">− Կետ</button>
+        <button class="btn" id="out">Արտառոց արժեք (20)</button>
+        <button class="btn" id="rnd">Պատահական տվյալներ</button>
+        <button class="btn" id="rst">Սկզբնական</button>
+      </div>
+      <label class="row"><input type="checkbox" id="cMean" checked> միջին <input type="checkbox" id="cMed" checked> մեդիան <input type="checkbox" id="cMode" checked> մոդա <input type="checkbox" id="cBal"> հեռավորությունները միջինից</label>
+    </div>
+  </div>
+  <div>
+    <div class="card"><h3>Արժեքները</h3><div id="list" style="font-size:15px;word-break:break-word"></div></div>
+    <div class="card"><h3>Կենտրոնական մեծություններ</h3>
+      <div class="stats">
+        <span class="k">Արժեքների թիվը</span><span class="v" id="sN"></span>
+        <span class="k">Գումարը</span><span class="v" id="sS"></span>
+        <span class="k"><span class="dot" style="background:#B5472F"></span>Միջին</span><span class="v" id="sM"></span>
+        <span class="k"><span class="dot" style="background:#F2B33D"></span>Մեդիան</span><span class="v" id="sMd"></span>
+        <span class="k"><span class="dot" style="background:#7553AB"></span>Մոդա</span><span class="v" id="sMo"></span>
+      </div>
+      <div class="formula" id="fMean"></div>
+    </div>
+  </div>
+</div>
+  <div class="qs"><h3>Հարցեր և առաջադրանքներ</h3><ol><li>Կետերից մեկը տեղաշարժեք մեկ քայլ աջ։ Ո՞ր մեծություններն են փոխվում, որո՞նք՝ ոչ։ Ինչո՞ւ։</li><li>Սեղմեք «Արտառոց արժեք»։ Որքանո՞վ փոխվեց միջինը, իսկ մեդիանը։ Ո՞ր մեծությունն է ավելի լավ նկարագրում «տիպիկ» արժեքը այս դեպքում։</li><li>Կազմեք 5 կետ, որոնց միջինը 10 է, իսկ մեդիանը՝ 8։ Իսկ կարո՞ղ եք կազմել 5 կետ, որոնց միջինը, մեդիանը և մոդան հավասար են։</li><li>Միացրեք «հեռավորությունները միջինից»։ Համեմատեք ձախ և աջ կողմերի գումարները։ Փոխեք կետերը. միշտ հավասա՞ր են։ Ինչո՞ւ է միջինը կոչվում «հավասարակշռության կետ»։</li><li>★ Կազմեք տվյալներ, որոնք մոդա չունեն, և տվյալներ, որոնք ունեն երկու մոդա։</li></ol></div>
+</main>
+<div class="foot">«Վիճակագրություն և հավանականություն» · Ուսուցչի ձեռնարկ, միջին դպրոց · Լ. Գրիգորյան, Ա. Մանուկյան, Մ. Սարգսյան</div>
+<script src="assets/common.js"></script>
+<script>
+
+const sv = $('sv'), LO = 0, HI = 20; let Y0 = 230;
+let W = 800, X, Xinv, R = 12, STEP = 26;
+const START = [3, 5, 6, 6, 8, 9, 12];
+let vals = [...START], dots = [];
+const gAxis = S('g', {}, sv), gBal = S('g', {}, sv), gMark = S('g', {}, sv), gDots = S('g', {}, sv);
+function layout() {
+  const nar = isNarrow(); Y0 = nar ? 180 : 230; W = fitSvg(sv, nar ? 290 : 340); const L = 22, Rr = W - 22;
+  X = (v) => L + (v - LO) / (HI - LO) * (Rr - L); Xinv = (x) => LO + (x - L) / (Rr - L) * (HI - LO);
+  const u = (Rr - L) / (HI - LO); R = Math.min(12, Math.max(9, u * 0.46)); STEP = Math.max(2 * R + 2, 18);
+  clear(gAxis); numberAxis(gAxis, X, LO, HI, 1, Y0, { labelEvery: u < 26 ? 2 : 1 });
+  rebuildDots(); render();
+}
+
+function rebuildDots() {
+  clear(gDots); dots = vals.map((v, i) => {
+    const c = S('circle', { r: R, fill: C.p2, stroke: '#fff', 'stroke-width': 2 }, gDots);
+    draggable(sv, c, (p) => { const nv = Math.max(LO, Math.min(HI, Math.round(Xinv(p.x)))); if (nv !== vals[i]) { vals[i] = nv; render(); } });
+    return c;
+  });
+}
+function render() {
+  const lvl = {}; vals.forEach((v, i) => { const k = lvl[v] || 0; lvl[v] = k + 1; dots[i].setAttribute('cx', X(v)); dots[i].setAttribute('cy', Y0 - R - 6 - k * STEP); });
+  const n = vals.length, m = St.mean(vals), md = St.median(vals), mo = St.modes(vals);
+  clear(gMark); clear(gBal);
+  if ($('cBal').checked && n) {
+    // հեռավորությունները միջինից. ձախ և աջ գումարները հավասար են
+    let L = 0, R = 0;
+    vals.forEach((v, i) => { const y = +dots[i].getAttribute('cy'); if (v === m) return; S('line', { x1: X(v), x2: X(m), y1: y, y2: y, stroke: v < m ? C.p3 : C.y, 'stroke-width': 4, opacity: .8 }, gBal); if (v < m) L += m - v; else R += v - m; });
+    S('line', { x1: X(m), x2: X(m), y1: 40, y2: Y0, stroke: C.red, 'stroke-width': 2, 'stroke-dasharray': '5 4' }, gBal);
+    S('text', { x: X(m) - 10, y: 34, 'text-anchor': 'end', 'font-size': 15, 'font-weight': 700, fill: C.p2 }, gBal, 'ձախ՝ ' + fmt(L));
+    S('text', { x: X(m) + 10, y: 34, 'text-anchor': 'start', 'font-size': 15, 'font-weight': 700, fill: '#8A5A00' }, gBal, 'աջ՝ ' + fmt(R));
+  }
+  if ($('cMode').checked) mo.forEach((v) => { const k = lvl[v]; S('rect', { x: X(v) - R - 5, y: Y0 - R - 6 - (k - 1) * STEP - R - 5, width: 2 * R + 10, height: (k - 1) * STEP + 2 * R + 10, rx: R + 5, fill: 'none', stroke: C.p, 'stroke-width': 3, 'stroke-dasharray': '6 4' }, gMark); S('text', { x: X(v), y: Y0 - R - 6 - (k - 1) * STEP - R - 12, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: C.p }, gMark, 'մոդա'); });
+  if ($('cMed').checked && n) { S('path', { d: `M${X(md)} ${Y0 + 34} l-11 18 h22 z`, fill: C.y, stroke: C.ink, 'stroke-width': 1 }, gMark); S('text', { x: X(md), y: Y0 + 72, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: '#8A5A00' }, gMark, 'մեդիան ' + fmt(md)); }
+  if ($('cMean').checked && n) { S('path', { d: `M${X(m)} ${Y0 + 8} l-13 22 h26 z`, fill: C.red }, gMark); S('text', { x: X(m), y: Y0 + 94, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: C.red }, gMark, 'միջին ' + fmt(m)); }
+  const srt = St.sorted(vals);
+  $('list').innerHTML = srt.map((v) => `<b>${fmt(v)}</b>`).join(', ') || '—';
+  $('sN').textContent = n; $('sS').textContent = fmt(St.sum(vals));
+  $('sM').textContent = fmt(m); $('sMd').textContent = fmt(md); $('sMo').textContent = mo.length ? mo.map((v) => fmt(v)).join('; ') : 'չկա';
+  $('fMean').innerHTML = n ? `միջին = ${fmt(St.sum(vals))} ÷ ${n} = <b>${fmt(m)}</b>` : '';
+  $('del').disabled = n <= 1; $('add').disabled = n >= 15; $('out').disabled = n >= 15;
+}
+$('add').onclick = () => { vals.push(Math.floor(Math.random() * 15) + 2); rebuildDots(); render(); };
+$('del').onclick = () => { vals.pop(); rebuildDots(); render(); };
+$('out').onclick = () => { vals.push(20); rebuildDots(); render(); };
+$('rnd').onclick = () => { const n = 5 + Math.floor(Math.random() * 6); vals = Array.from({ length: n }, () => 2 + Math.floor(Math.random() * 14)); rebuildDots(); render(); };
+$('rst').onclick = () => { vals = [...START]; rebuildDots(); render(); };
+['cMean', 'cMed', 'cMode', 'cBal'].forEach((id) => $(id).onchange = render);
+layout(); onResize(layout);
+
+</script>
+</body>
+</html>

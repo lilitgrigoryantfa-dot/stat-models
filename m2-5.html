@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.5 · Հիստոգրամ</title>
+<meta name="claude:search" content="Դինամիկ մոդել 2.5. Հիստոգրամ։ Նույն տվյալները, տարբեր միջակայքեր. ինչպես է փոխվում հիստոգրամի տեսքը։ Ինտերակտիվ վիճակագրության մոդել դպրոցականների համար, հայերեն։">
+<link rel="stylesheet" href="assets/common.css">
+<style></style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <span class="badge">2.5</span>
+  <div class="grow"><h1>Հիստոգրամ</h1><div class="sub">Գլուխ 2 · Տվյալներ և դիագրամներ · 9-րդ դասարան</div></div>
+  <a class="home" href="index.html">Բոլոր մոդելները →</a>
+</div></header>
+<main>
+  <div class="intro">Ընտրեք տվյալները կամ գրեք ձերը։ <b>Սահիչներով</b> փոխեք միջակայքի լայնությունը և առաջին միջակայքի սկիզբը։ Հետևեք, թե ինչպես է փոխվում հիստոգրամը, թեև տվյալները նույնն են։</div>
+  
+<div class="layout">
+  <div>
+    <div class="card">
+      <div class="stage" style="padding:0"><svg id="sv"></svg></div>
+      <label class="row">Միջակայքի լայնությունը <input type="range" id="w" min="1" max="20" value="5"> <b id="wv"></b></label>
+      <label class="row">Սկիզբը <input type="range" id="s" min="0" max="10" value="0"> <b id="sv0"></b></label>
+      <label class="row"><input type="checkbox" id="cM"> միջին <input type="checkbox" id="cMd"> մեդիան</label>
+      <div class="msg" id="note"></div>
+    </div>
+  </div>
+  <div>
+    <div class="card"><h3>Տվյալներ</h3>
+      <div class="btns"><button class="btn" id="d1">Քանոնի փորձ (սմ)</button><button class="btn" id="d2">Ձվի զանգված (գ)</button><button class="btn" id="d3">Սպասման ժամանակ (վ)</button></div>
+      <textarea id="ta" style="margin-top:8px;min-height:90px"></textarea>
+    </div>
+    <div class="card"><h3>Հաճախությունների աղյուսակ</h3><div class="scroll"><table class="t" id="tab"></table></div></div>
+  </div>
+</div>
+  <div class="qs"><h3>Հարցեր և առաջադրանքներ</h3><ol><li>«Քանոնի փորձ» տվյալների համար ընտրեք լայնությունը 1, հետո 5, հետո 15։ Ո՞ր դեպքում է բաշխման ձևն ամենալավը երևում։ Ինչո՞ւ են շատ նեղ և շատ լայն միջակայքերը վատ։</li><li>Լայնությունը թողեք 5, փոխեք միայն սկիզբը։ Փոխվո՞ւմ է հիստոգրամի ձևը։</li><li>«Սպասման ժամանակ» տվյալների համար նկարագրեք բաշխման ձևը։ Միացրեք միջինը և մեդիանը։ Ո՞րն է ավելի մեծ։ Ինչո՞ւ։</li><li>Չափեք ձեր դասարանի աշակերտների ռեակցիան քանոնով (կամ հասակը), գրեք տվյալները և կառուցեք հիստոգրամ։</li></ol></div>
+</main>
+<div class="foot">«Վիճակագրություն և հավանականություն» · Ուսուցչի ձեռնարկ, միջին դպրոց · Լ. Գրիգորյան, Ա. Մանուկյան, Մ. Սարգսյան</div>
+<script src="assets/common.js"></script>
+<script>
+
+const sv = $('sv');
+const DATA = {
+  d1: { v: '17 21 17 16 13 17 24 20 23 19 20 19 10 22 21 20 10 9 14 16 20 18 21 15 20 20 15 27 21 24 15 14 16 17 21 19 16 13 15 24 14 19 20 11 18 25 8 16 17 14 20 18 11 22 21 23 25 20 19 12', u: 'սմ', w: 3 },
+  d2: { v: '63 69 57 67 61 61 72 63 62 66 68 62 65 57 60 60 55 54 53 61 61 60 62 55 62 63 66 57 60 51 59 50 54 68 50 66 64 60 65 65 68 61 59 59 57 62 58 68 52 56 57 50 72 49 60 59 71 51 68 58 61 58 66 56 62 64 72 49 70 67 59 64 59 71 63 61 61 61 61 57', u: 'գ', w: 4 },
+  d3: { v: '27 38 44 80 38 72 5 18 80 29 65 5 18 8 22 24 5 7 9 69 41 5 45 5 27 5 5 57 7 7 113 58 10 91 22 32 6 79 33 95 63 10 13 5 5 5 10 26 5 32 12 10 48 18 11 18 34 5 103 5', u: 'վ', w: 10 },
+};
+let vals = [], unit = 'սմ';
+function load(id) { $('ta').value = DATA[id].v; unit = DATA[id].u; read(); $('w').value = DATA[id].w; setS(); draw(); }
+function read() { vals = parseNums($('ta').value); }
+function setS() { const w = +$('w').value, mn = Math.min(...vals); const base = Math.floor(mn / w) * w; $('s').min = base - w + 1 > 0 ? base - w + 1 : 0; $('s').max = Math.max(+$('s').min, Math.floor(mn)); $('s').value = Math.min(+$('s').max, Math.max(+$('s').min, base)); }
+function draw() {
+  const W = fitSvg(sv, 360); clear(sv);
+  if (!vals.length) return;
+  const w = +$('w').value, st = +$('s').value; $('wv').textContent = w + ' ' + unit; $('sv0').textContent = st;
+  const mx = Math.max(...vals), nb = Math.floor((mx - st) / w) + 1;
+  const f = new Array(nb).fill(0); vals.forEach((v) => { const i = Math.floor((v - st) / w); if (i >= 0 && i < nb) f[i]++; });
+  const fm = Math.max(...f), step = niceStep(fm, 5), top = Math.ceil(fm / step) * step || 1;
+  const x0 = 46, x1 = W - 14, yb = 300, yt = 30, Y = (v) => yb - v / top * (yb - yt);
+  const a = st, b = st + nb * w, X = (v) => x0 + 8 + (v - a) / (b - a) * (x1 - x0 - 16);
+  yAxis(sv, x0, x1, Y, top, step, 'հաճախություն');
+  f.forEach((c, i) => { if (c) S('rect', { x: X(a + i * w), y: Y(c), width: X(a + (i + 1) * w) - X(a + i * w), height: yb - Y(c), fill: C.p, stroke: '#fff', 'stroke-width': 1.5 }, sv); });
+  const every = Math.ceil(nb / (W < 600 ? 6 : 12));
+  for (let i = 0; i <= nb; i += every) S('text', { x: X(a + i * w), y: yb + 18, 'text-anchor': 'middle', 'font-size': 12, fill: C.mute }, sv, fmt(a + i * w));
+  S('text', { x: (x0 + x1) / 2, y: yb + 42, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: C.p2 }, sv, unit + ' · ' + vals.length + ' արժեք');
+  const mk = (v, col, t, dy) => { S('line', { x1: X(v), x2: X(v), y1: yt - 4, y2: yb, stroke: col, 'stroke-width': 3, 'stroke-dasharray': '7 4' }, sv); S('text', { x: X(v) + 6, y: yt + dy, 'font-size': 13, 'font-weight': 700, fill: col }, sv, t + ' ' + fmt(v, 1)); };
+  if ($('cM').checked) mk(St.mean(vals), C.red, 'միջին', 6);
+  if ($('cMd').checked) mk(St.median(vals), '#B07A00', 'մեդիան', 24);
+  $('tab').innerHTML = '<tr><th>Միջակայք</th><th>Հաճախ.</th></tr>' + f.map((c, i) => `<tr><td>${fmt(a + i * w)} – ${fmt(a + (i + 1) * w)}</td><td>${c}</td></tr>`).join('');
+  $('note').textContent = `Միջակայքերի թիվը՝ ${nb}։ Արժեքը, որը ընկնում է միջակայքի սահմանին, հաշվում ենք աջ միջակայքում (օրինակ՝ ${fmt(a + w)}-ը՝ ${fmt(a + w)}–${fmt(a + 2 * w)} միջակայքում)։` + (nb > 25 ? ' Միջակայքերը շատ են. ձևը «ատամնավոր» է։' : nb < 4 ? ' Միջակայքերը շատ քիչ են. ձևը չի երևում։' : '');
+}
+$('w').oninput = () => { setS(); draw(); }; $('s').oninput = draw; $('cM').onchange = draw; $('cMd').onchange = draw;
+$('ta').oninput = () => { read(); setS(); draw(); };
+['d1', 'd2', 'd3'].forEach((id) => $(id).onclick = () => load(id));
+load('d1'); onResize(draw);
+
+</script>
+</body>
+</html>

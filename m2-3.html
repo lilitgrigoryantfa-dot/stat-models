@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2.3 · Ցողուն-տերև կառուցիչ</title>
+<meta name="claude:search" content="Դինամիկ մոդել 2.3. Ցողուն-տերև կառուցիչ։ Թվերը մեկ առ մեկ «գնում» են իրենց ցողունի մոտ. պարզ, բաժանված, տասնորդական, կլորացված, երկկողմանի։ Ինտերակտիվ վիճակագրության մոդել դպրոցականների համար, հայերեն։">
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.sl { border-collapse: collapse; margin: 6px auto; font-size: 20px; font-variant-numeric: tabular-nums; }
+.sl td { padding: 4px 10px; height: 38px; }
+.sl td.st { font-weight: 800; color: var(--p); text-align: center; border-left: 3px solid var(--p); border-right: 3px solid var(--p); min-width: 54px; }
+.sl td.lf { letter-spacing: .5em; min-width: 140px; }
+.sl td.lf.l { text-align: right; }
+.sl th { font-size: 13px; color: var(--p2); padding: 2px 10px; }
+.leaf { display: inline-block; animation: pop .45s ease; }
+.leaf.new { color: #B5472F; font-weight: 800; }
+@keyframes pop { from { transform: translateY(-14px) scale(1.6); opacity: 0; } to { transform: none; opacity: 1; } }
+.data span { display: inline-block; padding: 1px 5px; border-radius: 5px; margin: 1px; }
+.data span.done { color: #A89BB8; text-decoration: line-through; }
+.data span.cur { background: #F2B33D; font-weight: 800; }
+.key { text-align: center; font-style: italic; color: var(--mute); margin-top: 6px; }
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <span class="badge">2.3</span>
+  <div class="grow"><h1>Ցողուն-տերև կառուցիչ</h1><div class="sub">Գլուխ 2 · Տվյալներ և դիագրամներ · 7-րդ դասարան</div></div>
+  <a class="home" href="index.html">Բոլոր մոդելները →</a>
+</div></header>
+<main>
+  <div class="intro">Գրեք թվերը (բաժանեք բացատով կամ նոր տողով, տասնորդականները՝ ստորակետով, օրինակ՝ 14,5)։ Ընտրեք ցողունի տեսակը։ Սեղմեք <b>«Հաջորդ թիվ»</b>՝ տեսնելու, թե ինչպես է ամեն թվի տերևը գնում իր ցողունի մոտ (չկարգավորված դիագրամ), ապա <b>«Կարգավորել»</b>։</div>
+  
+<div class="layout">
+  <div>
+    <div class="card">
+      <div class="seg" id="mode"><button data-m="simple" class="on">Պարզ</button><button data-m="split">Բաժանված</button><button data-m="dec">Տասնորդական</button><button data-m="round">Կլորացված</button></div>
+      <div class="btns" style="margin-top:10px">
+        <button class="btn primary" id="next">Հաջորդ թիվ ▸</button>
+        <button class="btn" id="all">Բոլորը ▸▸</button>
+        <button class="btn" id="sort">Կարգավորել ↕</button>
+        <button class="btn" id="restart">Սկզբից ↺</button>
+      </div>
+      <div class="data" id="dataA" style="margin-top:10px;font-size:15px"></div>
+      <div class="data" id="dataB" style="margin-top:4px;font-size:15px"></div>
+      <div class="scroll"><table class="sl" id="tbl"></table></div>
+      <div class="key" id="key"></div>
+      <div class="msg" id="note" style="display:none"></div>
+    </div>
+  </div>
+  <div>
+    <div class="card"><h3>Տվյալներ</h3>
+      <textarea id="ta"></textarea>
+      <label class="row"><input type="checkbox" id="two"> Երկկողմանի դիագրամ (երկրորդ խումբ)</label>
+      <textarea id="tb" style="display:none"></textarea>
+      <div class="btns" style="margin-top:6px">
+        <button class="btn" id="e1">Թեստի միավորներ</button><button class="btn" id="e2">100 մ վազք</button><button class="btn" id="e3">Ակումբի անդամներ</button><button class="btn" id="e4">Թանգարան</button><button class="btn" id="e5">Աղջիկներ / տղաներ</button>
+      </div>
+    </div>
+    <div class="card"><h3>Դիագրամից կարդում ենք</h3><div class="stats" id="stats"></div></div>
+  </div>
+</div>
+  <div class="qs"><h3>Հարցեր և առաջադրանքներ</h3><ol><li>Կառուցեք դիագրամը քայլ առ քայլ։ Քանի՞ տերև կա ամեն ցողունի մոտ։ Ստուգեք, որ տերևների ընդհանուր թիվը հավասար է թվերի թվին։</li><li>«Ակումբի անդամներ» տվյալների համար համեմատեք «Պարզ» և «Բաժանված» տեսակները։ Որի՞ց է ավելի լավ երևում, թե որ տարիքում են անդամները շատ։</li><li>«Թանգարան» տվյալների համար ընտրեք «Կլորացված»։ Ի՞նչ թիվ կարող էր լինել 4 | 2-ի տեղում։ Ինչո՞ւ է բանալին այստեղ «մոտավորապես»։</li><li>Ավելացրեք տվյալներին մի թիվ, որի ցողունը չկա (օրինակ՝ 75 թեստի միավորներին)։ Ի՞նչ է կատարվում դիագրամի հետ։</li><li>Միացրեք «Աղջիկներ / տղաներ»։ Ինչպե՞ս են կարդացվում ձախ կողմի տերևները։ Ո՞ր խումբն է ավելի լավ գրել թեստը։</li></ol></div>
+</main>
+<div class="foot">«Վիճակագրություն և հավանականություն» · Ուսուցչի ձեռնարկ, միջին դպրոց · Լ. Գրիգորյան, Ա. Մանուկյան, Մ. Սարգսյան</div>
+<script src="assets/common.js"></script>
+<script>
+
+const EX = {
+  e1: { a: '12 15 18 20 23 23 26 29 31 31 34 35 37 38 40 42 42 46 50 53', m: 'simple', u: 'միավոր' },
+  e2: { a: '13,2 13,8 14,0 14,1 14,5 14,5 14,9 15,3 15,7 16,0 16,2 16,8', m: 'dec', u: 'վ' },
+  e3: { a: '31 32 32 34 35 36 36 37 38 38 39 40 41 41 43 45 47 48', m: 'split', u: 'տարեկան' },
+  e4: { a: '312 347 365 408 421 456 489 503 517 552', m: 'round', u: 'այցելու' },
+  e5: { a: '24 29 31 33 35 36 38 41 42 45 48', b: '15 19 22 26 27 28 31 34 37 40 46', m: 'simple', u: 'միավոր', la: 'Աղջիկներ', lb: 'Տղաներ' },
+};
+let mode = 'simple', unit = 'միավոր', labA = 'Ա խումբ', labB = 'Բ խումբ';
+let A = [], B = [], step = 0, sorted = false, last = null;
+function split(v) {
+  if (mode === 'dec') { const r = Math.round(v * 10); return { s: Math.floor(r / 10), l: r % 10, k: Math.floor(r / 10) }; }
+  if (mode === 'round') { const r = Math.round(v / 10); return { s: Math.floor(r / 10), l: r % 10, k: Math.floor(r / 10) }; }
+  const r = Math.round(v); const s = Math.floor(r / 10), l = r % 10;
+  if (mode === 'split') return { s, l, k: s * 2 + (l >= 5 ? 1 : 0) };
+  return { s, l, k: s };
+}
+function readData() {
+  A = parseNums($('ta').value).slice(0, 60); B = $('two').checked ? parseNums($('tb').value).slice(0, 60) : [];
+  step = 0; sorted = false; last = null; check(); draw();
+}
+function check() {
+  const n = $('note'); const all = [...A, ...B]; let t = '';
+  if (mode !== 'dec' && all.some((v) => Math.abs(v - Math.round(v)) > 1e-9)) t = 'Տվյալներում կան տասնորդական թվեր. ընտրեք «Տասնորդական» տեսակը, կամ թվերը կկլորացվեն։';
+  if (mode === 'dec' && all.some((v) => Math.abs(v * 10 - Math.round(v * 10)) > 1e-9)) t = 'Որոշ թվեր ունեն մեկից ավելի տասնորդական նիշ. դրանք կկլորացվեն մինչև տասնորդականներ։';
+  if (all.some((v) => v < 0)) t = 'Բացասական թվերի համար այս մոդելը չի աշխատում։';
+  n.style.display = t ? '' : 'none'; n.className = 'msg warn'; n.textContent = t;
+}
+function stemLabel(k) {
+  if (mode === 'split') return String(Math.floor(k / 2));
+  return String(k);
+}
+function draw() {
+  const total = A.length + B.length, shownA = Math.min(step, A.length), shownB = Math.max(0, Math.min(step - A.length, B.length));
+  const pa = A.slice(0, shownA).map(split), pb = B.slice(0, shownB).map(split);
+  const allk = [...A, ...B].map((v) => split(v).k);
+  const tbl = $('tbl');
+  if (!allk.length) { tbl.innerHTML = ''; $('key').textContent = ''; return; }
+  const kmin = Math.min(...allk), kmax = Math.max(...allk);
+  const two = B.length > 0;
+  let h = two ? `<tr><th style="text-align:right">${labA}</th><th>Ցողուն</th><th style="text-align:left">${labB}</th></tr>` : '<tr><th>Ցողուն</th><th style="text-align:left">Տերևներ</th></tr>';
+  for (let k = kmin; k <= kmax; k++) {
+    let la = pa.map((p, i) => ({ ...p, i })).filter((p) => p.k === k), lb = pb.map((p, i) => ({ ...p, i: i + A.length })).filter((p) => p.k === k);
+    if (sorted) { la.sort((x, y) => x.l - y.l); lb.sort((x, y) => x.l - y.l); }
+    const span = (p) => `<span class="leaf${p.i === last ? ' new' : ''}">${p.l}</span>`;
+    if (two) h += `<tr><td class="lf l">${[...la].reverse().map(span).join('')}</td><td class="st">${stemLabel(k)}</td><td class="lf">${lb.map(span).join('')}</td></tr>`;
+    else h += `<tr><td class="st">${stemLabel(k)}</td><td class="lf">${la.map(span).join('')}</td></tr>`;
+  }
+  tbl.innerHTML = h;
+  // տվյալների ցուցակ
+  const lst = (arr, off) => arr.map((v, i) => `<span class="${i + off < step ? (i + off === last ? 'cur' : 'done') : ''}">${fmt(v, 2)}</span>`).join('');
+  $('dataA').innerHTML = (two ? `<b>${labA}.</b> ` : '') + lst(A, 0);
+  $('dataB').innerHTML = two ? `<b>${labB}.</b> ` + lst(B, A.length) : '';
+  // բանալի
+  const ex = [...A, ...B].find(() => true); const p = split(ex);
+  let keyv;
+  if (mode === 'dec') keyv = `${p.s} | ${p.l} = ${fmt(p.s + p.l / 10)} ${unit}`;
+  else if (mode === 'round') keyv = `${p.s} | ${p.l} = ${p.s * 100 + p.l * 10} ${unit} (մոտավորապես)`;
+  else keyv = `${p.s} | ${p.l} = ${p.s * 10 + p.l} ${unit}`;
+  $('key').textContent = 'Բանալի. ' + keyv + (mode === 'split' ? '. ամեն ցողունի առաջին տողում 0–4 տերևներն են, երկրորդում՝ 5–9' : '') + (sorted ? '' : step ? ' · դիագրամը դեռ կարգավորված չէ' : '');
+  $('next').disabled = step >= total; $('all').disabled = step >= total; $('sort').disabled = step < total || sorted;
+  // վիճակագրություն
+  const st = (arr, nm) => {
+    if (!arr.length) return '';
+    const s = St.sorted(arr.map((v) => mode === 'dec' ? Math.round(v * 10) / 10 : mode === 'round' ? Math.round(v / 10) * 10 : Math.round(v)));
+    const mo = St.modes(s);
+    return `${nm ? `<span class="k" style="grid-column:1/3;color:#4A2A6E;font-weight:800">${nm}</span>` : ''}<span class="k">Թվերի քանակը</span><span class="v">${s.length}</span><span class="k">Ամենափոքր / ամենամեծ</span><span class="v">${fmt(s[0])} / ${fmt(s[s.length - 1])}</span><span class="k">Տարբերությունը</span><span class="v">${fmt(s[s.length - 1] - s[0])}</span><span class="k">Մոդա</span><span class="v">${mo.length ? mo.map((v) => fmt(v)).join('; ') : 'չկա'}</span><span class="k">★ Մեջտեղի արժեքը</span><span class="v">${fmt(St.median(s))}</span>`;
+  };
+  $('stats').innerHTML = step < total || !sorted ? '<span class="k" style="grid-column:1/3">Կառուցեք և կարգավորեք դիագրամը։</span>' : st(A, two ? labA : '') + st(B, labB);
+}
+document.querySelectorAll('#mode button').forEach((b) => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll('#mode button').forEach((x) => x.classList.toggle('on', x === b)); readData(); });
+$('next').onclick = () => { last = step; step++; if (step >= A.length + B.length) last = step - 1; draw(); };
+$('all').onclick = () => { step = A.length + B.length; last = null; draw(); };
+$('sort').onclick = () => { sorted = true; last = null; draw(); };
+$('restart').onclick = () => { step = 0; sorted = false; last = null; draw(); };
+$('ta').oninput = readData; $('tb').oninput = readData;
+$('two').onchange = () => { $('tb').style.display = $('two').checked ? '' : 'none'; if ($('two').checked && !$('tb').value) $('tb').value = '15 19 22 26 27 28 31 34 37 40 46'; readData(); };
+function loadEx(id) {
+  const e = EX[id]; $('ta').value = e.a; $('two').checked = !!e.b; $('tb').style.display = e.b ? '' : 'none'; $('tb').value = e.b || '';
+  unit = e.u; labA = e.la || 'Ա խումբ'; labB = e.lb || 'Բ խումբ'; mode = e.m;
+  document.querySelectorAll('#mode button').forEach((x) => x.classList.toggle('on', x.dataset.m === mode)); readData();
+}
+['e1', 'e2', 'e3', 'e4', 'e5'].forEach((id) => $(id).onclick = () => loadEx(id));
+loadEx('e1');
+
+</script>
+</body>
+</html>

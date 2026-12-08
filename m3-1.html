@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3.1 · Ցրվածության սահիչներ</title>
+<meta name="claude:search" content="Դինամիկ մոդել 3.1. Ցրվածության սահիչներ։ Քաշեք կետերը և հետևեք լայնքին, քվարտիլներին և միջին քառակուսային շեղմանը։ Ինտերակտիվ վիճակագրության մոդել դպրոցականների համար, հայերեն։">
+<link rel="stylesheet" href="assets/common.css">
+<style></style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <span class="badge">3.1</span>
+  <div class="grow"><h1>Ցրվածության սահիչներ</h1><div class="sub">Գլուխ 3 · Ցրվածության մեծություններ · 8-րդ և 9-րդ դասարաններ</div></div>
+  <a class="home" href="index.html">Բոլոր մոդելները →</a>
+</div></header>
+<main>
+  <div class="intro">Քաշեք կետերը առանցքի երկայնքով։ Առանցքի տակ երևում են <b>լայնքը</b>, <b>միջքվարտիլային լայնքը</b> (տուփը Q₁-ից Q₃) և <b>x̄ ± σ</b> միջակայքը։ Համեմատեք, թե որ մեծություններն են «զգայուն» արտառոց արժեքի նկատմամբ։</div>
+  
+<div class="layout">
+  <div>
+    <div class="card stage"><svg id="sv"></svg></div>
+    <div class="card">
+      <div class="btns">
+        <button class="btn" id="add">+ Կետ</button>
+        <button class="btn" id="del">− Կետ</button>
+        <button class="btn" id="out">Արտառոց արժեք (30)</button>
+        <button class="btn" id="tight">Խիտ տվյալներ</button>
+        <button class="btn" id="wide">Ցրված տվյալներ</button>
+        <button class="btn" id="rst">Սկզբնական</button>
+      </div>
+      <label class="row"><input type="checkbox" id="cR" checked> լայնք <input type="checkbox" id="cQ" checked> քվարտիլներ (տուփ) <input type="checkbox" id="cS"> x̄ ± σ</label>
+    </div>
+  </div>
+  <div>
+    <div class="card"><h3>Կարգավորված արժեքներ</h3><div id="list" style="font-size:15px;word-break:break-word"></div></div>
+    <div class="card"><h3>Մեծություններ</h3>
+      <div class="stats">
+        <span class="k">Միջին (x̄)</span><span class="v" id="sM"></span>
+        <span class="k">Մեդիան (Q₂)</span><span class="v" id="sMd"></span>
+        <span class="k">Լայնք</span><span class="v" id="sR"></span>
+        <span class="k">Q₁ / Q₃</span><span class="v" id="sQ"></span>
+        <span class="k">Միջքվարտիլային լայնք</span><span class="v" id="sI"></span>
+        <span class="k">Դիսպերսիա (D)</span><span class="v" id="sD"></span>
+        <span class="k">Միջին քառակուսային շեղում (σ)</span><span class="v" id="sS"></span>
+      </div>
+      <p class="small">Քվարտիլները հաշվվում են «կեսերի մեդիան» կանոնով, σ-ն՝ n-ի բաժանելով (ինչպես ձեռնարկում)։</p>
+    </div>
+  </div>
+</div>
+  <div class="qs"><h3>Հարցեր և առաջադրանքներ</h3><ol><li>Սեղմեք «Արտառոց արժեք»։ Լրացրեք աղյուսակը. ինչքանո՞վ փոխվեցին լայնքը, միջքվարտիլային լայնքը և σ-ն։ Ո՞րն է ամենաքիչ փոխվել։</li><li>Տեղաշարժեք ամենամեծ արժեքը դեպի աջ։ Փոխվո՞ւմ է Q₃-ը։ Իսկ մեդիանը։ Բացատրեք։</li><li>Կազմեք 8 կետ, որոնց լայնքը 20 է, իսկ միջքվարտիլային լայնքը՝ 2-ից ոչ ավելի։</li><li>Կազմեք երկու տարբեր դասավորություն նույն միջինով, բայց տարբեր σ-ով։ Ինչո՞վ են դրանք տարբերվում։</li><li>Կարո՞ղ է σ-ն լինել 0։ Ե՞րբ։ Ստուգեք մոդելում։</li></ol></div>
+</main>
+<div class="foot">«Վիճակագրություն և հավանականություն» · Ուսուցչի ձեռնարկ, միջին դպրոց · Լ. Գրիգորյան, Ա. Մանուկյան, Մ. Սարգսյան</div>
+<script src="assets/common.js"></script>
+<script>
+
+const sv = $('sv'), LO = 0, HI = 30; let Y0 = 210;
+let W = 800, X, Xinv, R = 11, STEP = 24;
+const START = [6, 9, 10, 12, 13, 15, 17, 21];
+let vals = [...START], dots = [];
+const gAxis = S('g', {}, sv), gMark = S('g', {}, sv), gDots = S('g', {}, sv);
+let LABW = 150;
+function layout() {
+  const narrow = isNarrow(); Y0 = narrow ? 150 : 210; W = fitSvg(sv, narrow ? 370 : 400); LABW = narrow ? 0 : 150; const L = 24, Rr = W - 24 - LABW;
+  X = (v) => L + (v - LO) / (HI - LO) * (Rr - L); Xinv = (x) => LO + (x - L) / (Rr - L) * (HI - LO);
+  const u = (Rr - L) / (HI - LO); R = Math.min(11, Math.max(8, u * 0.47)); STEP = Math.max(2 * R + 2, 16);
+  clear(gAxis); numberAxis(gAxis, X, LO, HI, 1, Y0, { labelEvery: 5 });
+  rebuildDots(); render();
+}
+function rebuildDots() {
+  clear(gDots); dots = vals.map((v, i) => {
+    const c = S('circle', { r: R, fill: C.p2, stroke: '#fff', 'stroke-width': 2 }, gDots);
+    draggable(sv, c, (p) => { const nv = Math.max(LO, Math.min(HI, Math.round(Xinv(p.x)))); if (nv !== vals[i]) { vals[i] = nv; render(); } });
+    return c;
+  });
+}
+function bracket(g, a, b, y, col, label) {
+  S('line', { x1: X(a), x2: X(b), y1: y, y2: y, stroke: col, 'stroke-width': 3 }, g);
+  S('line', { x1: X(a), x2: X(a), y1: y - 8, y2: y + 8, stroke: col, 'stroke-width': 3 }, g);
+  S('line', { x1: X(b), x2: X(b), y1: y - 8, y2: y + 8, stroke: col, 'stroke-width': 3 }, g);
+  if (LABW) S('text', { x: X(b) + 10, y: y + 5, 'font-size': 14, 'font-weight': 700, fill: col }, g, label);
+  else S('text', { x: (X(a) + X(b)) / 2, y: y - 10, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: col }, g, label);
+}
+function render() {
+  const lvl = {}; vals.forEach((v, i) => { const k = lvl[v] || 0; lvl[v] = k + 1; dots[i].setAttribute('cx', X(v)); dots[i].setAttribute('cy', Y0 - R - 6 - k * STEP); });
+  const s = St.sorted(vals), n = s.length, m = St.mean(s), [q1, q2, q3] = St.quartiles(s), D = St.variance(s), sd = Math.sqrt(D);
+  const mn = s[0], mx = s[n - 1];
+  clear(gMark);
+  S('path', { d: `M${X(m)} ${Y0 + 6} l-11 18 h22 z`, fill: C.red }, gMark);
+  let y = Y0 + 62;
+  if ($('cR').checked) { bracket(gMark, mn, mx, y, C.p, 'լայնք = ' + fmt(mx - mn)); y += 46; }
+  if ($('cQ').checked) {
+    S('line', { x1: X(mn), x2: X(q1), y1: y, y2: y, stroke: C.ink, 'stroke-width': 2 }, gMark);
+    S('line', { x1: X(q3), x2: X(mx), y1: y, y2: y, stroke: C.ink, 'stroke-width': 2 }, gMark);
+    S('rect', { x: X(q1), y: y - 16, width: Math.max(1, X(q3) - X(q1)), height: 32, fill: C.pl2, stroke: C.ink, 'stroke-width': 2 }, gMark);
+    S('line', { x1: X(q2), x2: X(q2), y1: y - 16, y2: y + 16, stroke: C.y, 'stroke-width': 4 }, gMark);
+    [mn, mx].forEach((v) => S('line', { x1: X(v), x2: X(v), y1: y - 10, y2: y + 10, stroke: C.ink, 'stroke-width': 2 }, gMark));
+    S('text', { x: X(q1), y: y - 22, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: C.p2 }, gMark, 'Q₁');
+    S('text', { x: X(q3), y: y - 22, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: C.p2 }, gMark, 'Q₃');
+    if (LABW) S('text', { x: X(mx) + 10, y: y + 5, 'font-size': 14, 'font-weight': 700, fill: C.p2 }, gMark, 'Q₃ − Q₁ = ' + fmt(q3 - q1));
+    else S('text', { x: (X(q1) + X(q3)) / 2, y: y + 34, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: C.p2 }, gMark, 'Q₃ − Q₁ = ' + fmt(q3 - q1));
+    y += LABW ? 56 : 66;
+  }
+  if ($('cS').checked) {
+    const a = Math.max(LO - 3, m - sd), b = m + sd;
+    S('rect', { x: X(a), y: y - 9, width: X(b) - X(a), height: 18, rx: 9, fill: C.red, opacity: .25 }, gMark);
+    S('circle', { cx: X(m), cy: y, r: 5, fill: C.red }, gMark);
+    if (LABW) S('text', { x: X(b) + 10, y: y + 5, 'font-size': 14, 'font-weight': 700, fill: C.red }, gMark, 'x̄ ± σ (σ = ' + fmt(sd) + ')');
+    else S('text', { x: X(m), y: y + 26, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: C.red }, gMark, 'x̄ ± σ (σ = ' + fmt(sd) + ')');
+  }
+  $('list').innerHTML = s.map((v) => `<b>${fmt(v)}</b>`).join(', ');
+  $('sM').textContent = fmt(m); $('sMd').textContent = fmt(q2); $('sR').textContent = fmt(mx - mn);
+  $('sQ').textContent = fmt(q1) + ' / ' + fmt(q3); $('sI').textContent = fmt(q3 - q1); $('sD').textContent = fmt(D); $('sS').textContent = fmt(sd);
+  $('del').disabled = n <= 2; $('add').disabled = n >= 16; $('out').disabled = n >= 16;
+}
+const set = (a) => { vals = a; rebuildDots(); render(); };
+$('add').onclick = () => { vals.push(5 + Math.floor(Math.random() * 18)); set(vals); };
+$('del').onclick = () => { vals.pop(); set(vals); };
+$('out').onclick = () => { vals.push(30); set(vals); };
+$('tight').onclick = () => set([12, 13, 13, 14, 14, 14, 15, 15, 16]);
+$('wide').onclick = () => set([2, 5, 8, 12, 14, 17, 21, 25, 28]);
+$('rst').onclick = () => set([...START]);
+['cR', 'cQ', 'cS'].forEach((id) => $(id).onchange = render);
+layout(); onResize(layout);
+
+</script>
+</body>
+</html>
